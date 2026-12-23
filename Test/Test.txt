@@ -1,0 +1,36 @@
+teencode,replacement,category,description
+10 điểm không có nhưng,hoàn hảo,gen_z,Khen ngợi tuyệt đối
+3 que,ba que,thu_ghet,Thù ghét chính trị
+3que,ba que,thu_ghet,Thù ghét chính trị
+gái bán dâm,xuc_pham,Ký tự teencode né kiểm duyệt
+4g,mạng di động,cong_nghe,Mạng 4G
+5 sao cho shop,đánh giá năm sao cửa hàng,thuong_mai,Đánh giá xuất sắc
+5g,mạng di động tốc độ cao,cong_nghe,Mạng 5G
+5p nua den,năm phút nữa đến,giao_tiep,Hẹn 5 phút nữa
+a c e,anh chị em,viet_tat,Viết tắt/biến thể của 'anh chị em'
+a e,anh em,viet_tat,Viết tắt/biến thể của 'anh em'
+a trai,anh trai,viet_tat,Viết tắt/biến thể của 'anh trai'
+a zai,anh trai,viet_tat,Viết tắt/biến thể của 'anh trai'
+a zai iu,anh trai,viet_tat,Viết tắt/biến thể của 'anh trai'
+a/c/e,anh chị em,viet_tat,Viết tắt/biến thể của 'anh chị em'
+a/zai,anh trai,viet_tat,Viết tắt/biến thể của 'anh trai'
+ac/e,anh chị em,viet_tat,Viết tắt/biến thể của 'anh chị em'
+acc,tài khoản,cong_nghe,Account tài khoản
+acc clone,tài khoản phụ ảo,cong_nghe,Tài khoản phụ
+ace,quét sạch đối thủ,game,Hạ gục toàn bộ kẻ địch
+ad,xạ thủ chủ lực,game,Vị trí sát thương vật lý
+ae,anh em,viet_tat,Viết tắt/biến thể của 'anh em'
+aem,anh em,viet_tat,Viết tắt/biến thể của 'anh em'
+afk,rời trận đấu,game,Treo máy không tham gia
+ai day,ai đấy,cau_hoi,Hỏi ai
+ai do,ai đó,viet_tat,Viết tắt/biến thể của 'ai đó'
+ai the,ai thế,cau_hoi,Hỏi người nào
+ai đso,ai đó,viet_tat,Viết tắt/biến thể của 'ai đó'
+alo,gọi điện,viet_tat,Viết tắt/biến thể của 'gọi điện'
+alo a oi,alo anh ơi,giao_tiep,Gọi anh
+alo b oi,alo bạn ơi,giao_tiep,Gọi bạn
+alo c oi,alo chị ơi,giao_tiep,Gọi chị
+alo e oi,alo em ơi,giao_tiep,Gọi em
+alo m oi,alo mày ơi,giao_tiep,Gọi bạn thân
+am ap,ấm áp,doi_song,Dễ chịu
+am long,ấm áp cõi lòng,cam_xuc,Ấm lòng

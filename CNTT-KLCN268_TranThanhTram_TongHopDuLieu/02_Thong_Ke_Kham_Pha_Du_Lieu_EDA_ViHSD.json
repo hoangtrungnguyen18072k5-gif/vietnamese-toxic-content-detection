@@ -1,0 +1,59 @@
+{
+  "missing_text": 2,
+  "missing_label": 0,
+  "empty_text": 0,
+  "dup_text_total_involved": 5458,
+  "dup_to_remove": 2797,
+  "cross_split_dup_train_test": 0,
+  "too_short": 2238,
+  "only_special_chars": 314,
+  "too_long": 5,
+  "invalid_labels": 0,
+  "total_samples": 33400,
+  "label_distribution": {
+    "0": {
+      "name": "CLEAN (Sạch)",
+      "count": 27624,
+      "percent": 82.71
+    },
+    "1": {
+      "name": "OFFENSIVE (Phản cảm)",
+      "count": 2262,
+      "percent": 6.77
+    },
+    "2": {
+      "name": "HATE (Thù ghét)",
+      "count": 3514,
+      "percent": 10.52
+    }
+  },
+  "split_distribution": {
+    "train": {
+      "total": 33400,
+      "labels": {
+        "0": {
+          "count": 27624,
+          "percent": 82.71
+        },
+        "1": {
+          "count": 2262,
+          "percent": 6.77
+        },
+        "2": {
+          "count": 3514,
+          "percent": 10.52
+        }
+      }
+    }
+  },
+  "text_length": {
+    "mean_words": 11.5,
+    "median_words": 8.0,
+    "min_words": 1,
+    "max_words": 1701,
+    "std_words": 18.13,
+    "pct_under_80": 99.74,
+    "pct_under_128": 99.96,
+    "pct_under_256": 99.98
+  }
+}

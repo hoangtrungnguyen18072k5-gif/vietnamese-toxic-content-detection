@@ -1,0 +1,4275 @@
+{
+  "project_title": "Khóa luận tốt nghiệp: Phát hiện ngôn từ độc hại tiếng Việt dựa trên mô hình học sâu",
+  "dataset": "ViHSD Đầy Đủ (33.400 mẫu) + Context Rules Đa Chiều (1.544 mẫu)",
+  "baseline_scores": {
+    "phobert": {
+      "f1_macro": 0.6666,
+      "accuracy": 0.8811,
+      "id": "vinai/phobert-base-v2",
+      "use_seg": true,
+      "name": "PhoBERT Gốc"
+    },
+    "xlm_r": {
+      "f1_macro": 0.6148,
+      "accuracy": 0.8695,
+      "id": "xlm-roberta-base",
+      "use_seg": false,
+      "name": "XLM-RoBERTa Gốc"
+    },
+    "vibert": {
+      "f1_macro": 0.6398,
+      "accuracy": 0.8766,
+      "id": "FPTAI/vibert-base-cased",
+      "use_seg": true,
+      "name": "viBERT Gốc"
+    },
+    "mbert": {
+      "f1_macro": 0.6229,
+      "accuracy": 0.8726,
+      "id": "bert-base-multilingual-cased",
+      "use_seg": false,
+      "name": "mBERT Gốc"
+    }
+  },
+  "champion_model": {
+    "name": "PhoBERT CT1+CT2+CT3+CT4 (Cải tiến toàn diện nhất)",
+    "model_id": "vinai/phobert-base-v2",
+    "checkpoint_file": "best_phobert_ct1_ct2_ct3_ct4.pt",
+    "accuracy": 86.6,
+    "f1_macro": 68.28,
+    "f1_weighted": 87.23,
+    "delta_f1_pct": 1.62,
+    "context_accuracy_pct": 93.33,
+    "context_correct": 28,
+    "context_total": 30,
+    "recall_clean": 91.38,
+    "recall_offensive": 53.38,
+    "recall_hate": 69.48,
+    "confusion_matrix": [
+      [
+        5070,
+        228,
+        250
+      ],
+      [
+        124,
+        237,
+        83
+      ],
+      [
+        127,
+        83,
+        478
+      ]
+    ],
+    "training_time_minutes": 6.3
+  },
+  "phase1_ablation_ct1_ct3": {
+    "description": "Nghiên cứu bóc tách 3 cải tiến kỹ thuật (CT1, CT2, CT3)",
+    "combinations": [
+      {
+        "key": "ct1",
+        "title": "Lần 1: Chỉ CT1 (Teencode)",
+        "ct1": true,
+        "ct2": false,
+        "ct3": false
+      },
+      {
+        "key": "ct2",
+        "title": "Lần 2: Chỉ CT2 (Class Weights)",
+        "ct1": false,
+        "ct2": true,
+        "ct3": false
+      },
+      {
+        "key": "ct3",
+        "title": "Lần 3: Chỉ CT3 (Enhanced Head)",
+        "ct1": false,
+        "ct2": false,
+        "ct3": true
+      },
+      {
+        "key": "ct1_ct2",
+        "title": "Lần 4: CT1 + CT2",
+        "ct1": true,
+        "ct2": true,
+        "ct3": false
+      },
+      {
+        "key": "ct2_ct3",
+        "title": "Lần 5: CT2 + CT3",
+        "ct1": false,
+        "ct2": true,
+        "ct3": true
+      },
+      {
+        "key": "ct1_ct2_ct3",
+        "title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "ct1": true,
+        "ct2": true,
+        "ct3": true
+      }
+    ],
+    "experiments": [
+      {
+        "model_name": "phobert",
+        "combo_key": "ct1",
+        "combo_title": "Lần 1: Chỉ CT1 (Teencode)",
+        "accuracy": 0.8799,
+        "f1_macro": 0.6607,
+        "f1_weighted": 0.8735,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": -0.59,
+        "is_improved": false,
+        "status": "❌ BỎ QUA (-0.59%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 5.77,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5934,
+            "dev_loss": 0.5366,
+            "gap": -0.0568,
+            "dev_f1": 0.6512
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4851,
+            "dev_loss": 0.5144,
+            "gap": 0.0294,
+            "dev_f1": 0.6832
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5294,
+            87,
+            167
+          ],
+          [
+            205,
+            148,
+            91
+          ],
+          [
+            210,
+            42,
+            436
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct1",
+        "combo_title": "Lần 1: Chỉ CT1 (Teencode)",
+        "accuracy": 0.872,
+        "f1_macro": 0.6268,
+        "f1_weighted": 0.8627,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 1.2,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.2%) [Đã lưu best_xlm_r_ct1.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1.pt",
+        "training_time_minutes": 7.28,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6424,
+            "dev_loss": 0.572,
+            "gap": -0.0704,
+            "dev_f1": 0.5506
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5254,
+            "dev_loss": 0.5442,
+            "gap": 0.0187,
+            "dev_f1": 0.638
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5312,
+            68,
+            168
+          ],
+          [
+            209,
+            127,
+            108
+          ],
+          [
+            255,
+            47,
+            386
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct1",
+        "combo_title": "Lần 1: Chỉ CT1 (Teencode)",
+        "accuracy": 0.8805,
+        "f1_macro": 0.6525,
+        "f1_weighted": 0.8714,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 1.27,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.27%) [Đã lưu best_vibert_ct1.pt]",
+        "saved_checkpoint": "best_vibert_ct1.pt",
+        "training_time_minutes": 5.61,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5885,
+            "dev_loss": 0.5407,
+            "gap": -0.0477,
+            "dev_f1": 0.6314
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4678,
+            "dev_loss": 0.5239,
+            "gap": 0.0561,
+            "dev_f1": 0.6626
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5360,
+            69,
+            119
+          ],
+          [
+            214,
+            161,
+            69
+          ],
+          [
+            255,
+            72,
+            361
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct1",
+        "combo_title": "Lần 1: Chỉ CT1 (Teencode)",
+        "accuracy": 0.8722,
+        "f1_macro": 0.6326,
+        "f1_weighted": 0.8642,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 0.97,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.97%) [Đã lưu best_mbert_ct1.pt]",
+        "saved_checkpoint": "best_mbert_ct1.pt",
+        "training_time_minutes": 6.16,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6072,
+            "dev_loss": 0.5481,
+            "gap": -0.0591,
+            "dev_f1": 0.5674
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5035,
+            "dev_loss": 0.5358,
+            "gap": 0.0323,
+            "dev_f1": 0.6631
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5300,
+            86,
+            162
+          ],
+          [
+            214,
+            136,
+            94
+          ],
+          [
+            239,
+            59,
+            390
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "combo_key": "ct2",
+        "combo_title": "Lần 2: Chỉ CT2 (Class Weights)",
+        "accuracy": 0.8558,
+        "f1_macro": 0.6687,
+        "f1_weighted": 0.865,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.21,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.21%) [Đã lưu best_phobert_ct2.pt]",
+        "saved_checkpoint": "best_phobert_ct2.pt",
+        "training_time_minutes": 5.68,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9343,
+            "dev_loss": 0.841,
+            "gap": -0.0933,
+            "dev_f1": 0.6741
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8023,
+            "dev_loss": 0.8265,
+            "gap": 0.0242,
+            "dev_f1": 0.6934
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4997,
+            276,
+            275
+          ],
+          [
+            112,
+            233,
+            99
+          ],
+          [
+            118,
+            83,
+            487
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct2",
+        "combo_title": "Lần 2: Chỉ CT2 (Class Weights)",
+        "accuracy": 0.8338,
+        "f1_macro": 0.6171,
+        "f1_weighted": 0.8444,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 0.23,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.23%) [Đã lưu best_xlm_r_ct2.pt]",
+        "saved_checkpoint": "best_xlm_r_ct2.pt",
+        "training_time_minutes": 7.18,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9919,
+            "dev_loss": 0.9298,
+            "gap": -0.0621,
+            "dev_f1": 0.6229
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8609,
+            "dev_loss": 0.8929,
+            "gap": 0.032,
+            "dev_f1": 0.6389
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4920,
+            223,
+            405
+          ],
+          [
+            130,
+            175,
+            139
+          ],
+          [
+            127,
+            86,
+            475
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct2",
+        "combo_title": "Lần 2: Chỉ CT2 (Class Weights)",
+        "accuracy": 0.8623,
+        "f1_macro": 0.6542,
+        "f1_weighted": 0.8662,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 1.44,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.44%) [Đã lưu best_vibert_ct2.pt]",
+        "saved_checkpoint": "best_vibert_ct2.pt",
+        "training_time_minutes": 5.51,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9364,
+            "dev_loss": 0.8764,
+            "gap": -0.06,
+            "dev_f1": 0.6535
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7779,
+            "dev_loss": 0.8569,
+            "gap": 0.0791,
+            "dev_f1": 0.6717
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5129,
+            210,
+            209
+          ],
+          [
+            138,
+            208,
+            98
+          ],
+          [
+            163,
+            102,
+            423
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct2",
+        "combo_title": "Lần 2: Chỉ CT2 (Class Weights)",
+        "accuracy": 0.8516,
+        "f1_macro": 0.6425,
+        "f1_weighted": 0.8567,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.96,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.96%) [Đã lưu best_mbert_ct2.pt]",
+        "saved_checkpoint": "best_mbert_ct2.pt",
+        "training_time_minutes": 6.07,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9739,
+            "dev_loss": 0.9054,
+            "gap": -0.0685,
+            "dev_f1": 0.6065
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8284,
+            "dev_loss": 0.8638,
+            "gap": 0.0355,
+            "dev_f1": 0.6743
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5043,
+            176,
+            329
+          ],
+          [
+            145,
+            184,
+            115
+          ],
+          [
+            158,
+            68,
+            462
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "combo_key": "ct3",
+        "combo_title": "Lần 3: Chỉ CT3 (Enhanced Head)",
+        "accuracy": 0.8819,
+        "f1_macro": 0.6722,
+        "f1_weighted": 0.8765,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.56,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.56%) [Đã lưu best_phobert_ct3.pt]",
+        "saved_checkpoint": "best_phobert_ct3.pt",
+        "training_time_minutes": 5.69,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6059,
+            "dev_loss": 0.5403,
+            "gap": -0.0656,
+            "dev_f1": 0.6089
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4883,
+            "dev_loss": 0.5135,
+            "gap": 0.0252,
+            "dev_f1": 0.7075
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5298,
+            104,
+            146
+          ],
+          [
+            191,
+            170,
+            83
+          ],
+          [
+            217,
+            48,
+            423
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct3",
+        "combo_title": "Lần 3: Chỉ CT3 (Enhanced Head)",
+        "accuracy": 0.8722,
+        "f1_macro": 0.6156,
+        "f1_weighted": 0.8618,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 0.08,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.08%) [Đã lưu best_xlm_r_ct3.pt]",
+        "saved_checkpoint": "best_xlm_r_ct3.pt",
+        "training_time_minutes": 7.17,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.641,
+            "dev_loss": 0.5727,
+            "gap": -0.0683,
+            "dev_f1": 0.605
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5303,
+            "dev_loss": 0.5527,
+            "gap": 0.0224,
+            "dev_f1": 0.6093
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5318,
+            60,
+            170
+          ],
+          [
+            210,
+            108,
+            126
+          ],
+          [
+            244,
+            44,
+            400
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct3",
+        "combo_title": "Lần 3: Chỉ CT3 (Enhanced Head)",
+        "accuracy": 0.8765,
+        "f1_macro": 0.6382,
+        "f1_weighted": 0.8671,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -0.16,
+        "is_improved": false,
+        "status": "❌ BỎ QUA (-0.16%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 5.5,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6083,
+            "dev_loss": 0.542,
+            "gap": -0.0663,
+            "dev_f1": 0.6269
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4786,
+            "dev_loss": 0.5349,
+            "gap": 0.0564,
+            "dev_f1": 0.6621
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5341,
+            78,
+            129
+          ],
+          [
+            217,
+            141,
+            86
+          ],
+          [
+            254,
+            61,
+            373
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct3",
+        "combo_title": "Lần 3: Chỉ CT3 (Enhanced Head)",
+        "accuracy": 0.8754,
+        "f1_macro": 0.6335,
+        "f1_weighted": 0.8659,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.06,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.06%) [Đã lưu best_mbert_ct3.pt]",
+        "saved_checkpoint": "best_mbert_ct3.pt",
+        "training_time_minutes": 6.06,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6213,
+            "dev_loss": 0.5669,
+            "gap": -0.0545,
+            "dev_f1": 0.5717
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5135,
+            "dev_loss": 0.5488,
+            "gap": 0.0353,
+            "dev_f1": 0.629
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5342,
+            83,
+            123
+          ],
+          [
+            214,
+            139,
+            91
+          ],
+          [
+            259,
+            62,
+            367
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "combo_key": "ct1_ct2",
+        "combo_title": "Lần 4: CT1 + CT2",
+        "accuracy": 0.8632,
+        "f1_macro": 0.6774,
+        "f1_weighted": 0.8702,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.08,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.08%) [Đã lưu best_phobert_ct1_ct2.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2.pt",
+        "training_time_minutes": 5.72,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.922,
+            "dev_loss": 0.8298,
+            "gap": -0.0922,
+            "dev_f1": 0.6738
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7928,
+            "dev_loss": 0.8166,
+            "gap": 0.0238,
+            "dev_f1": 0.6953
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5056,
+            254,
+            238
+          ],
+          [
+            122,
+            235,
+            87
+          ],
+          [
+            129,
+            84,
+            475
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct1_ct2",
+        "combo_title": "Lần 4: CT1 + CT2",
+        "accuracy": 0.8434,
+        "f1_macro": 0.6309,
+        "f1_weighted": 0.8506,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 1.61,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.61%) [Đã lưu best_xlm_r_ct1_ct2.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1_ct2.pt",
+        "training_time_minutes": 7.2,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0055,
+            "dev_loss": 0.8972,
+            "gap": -0.1083,
+            "dev_f1": 0.6176
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.867,
+            "dev_loss": 0.8763,
+            "gap": 0.0093,
+            "dev_f1": 0.6547
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4990,
+            211,
+            347
+          ],
+          [
+            143,
+            182,
+            119
+          ],
+          [
+            152,
+            74,
+            462
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct1_ct2",
+        "combo_title": "Lần 4: CT1 + CT2",
+        "accuracy": 0.8611,
+        "f1_macro": 0.6584,
+        "f1_weighted": 0.8654,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 1.86,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.86%) [Đã lưu best_vibert_ct1_ct2.pt]",
+        "saved_checkpoint": "best_vibert_ct1_ct2.pt",
+        "training_time_minutes": 5.56,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9301,
+            "dev_loss": 0.851,
+            "gap": -0.0791,
+            "dev_f1": 0.6565
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7719,
+            "dev_loss": 0.8527,
+            "gap": 0.0808,
+            "dev_f1": 0.675
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5109,
+            218,
+            221
+          ],
+          [
+            147,
+            215,
+            82
+          ],
+          [
+            160,
+            100,
+            428
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct1_ct2",
+        "combo_title": "Lần 4: CT1 + CT2",
+        "accuracy": 0.847,
+        "f1_macro": 0.6358,
+        "f1_weighted": 0.8529,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.29,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.29%) [Đã lưu best_mbert_ct1_ct2.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2.pt",
+        "training_time_minutes": 6.1,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9646,
+            "dev_loss": 0.8826,
+            "gap": -0.0821,
+            "dev_f1": 0.6447
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8322,
+            "dev_loss": 0.8662,
+            "gap": 0.034,
+            "dev_f1": 0.6623
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5024,
+            207,
+            317
+          ],
+          [
+            155,
+            190,
+            99
+          ],
+          [
+            160,
+            84,
+            444
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "combo_key": "ct2_ct3",
+        "combo_title": "Lần 5: CT2 + CT3",
+        "accuracy": 0.8704,
+        "f1_macro": 0.6815,
+        "f1_weighted": 0.8744,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.49,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.49%) [Đã lưu best_phobert_ct2_ct3.pt]",
+        "saved_checkpoint": "best_phobert_ct2_ct3.pt",
+        "training_time_minutes": 5.68,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9565,
+            "dev_loss": 0.8469,
+            "gap": -0.1096,
+            "dev_f1": 0.6933
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8172,
+            "dev_loss": 0.8394,
+            "gap": 0.0222,
+            "dev_f1": 0.7007
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5108,
+            179,
+            261
+          ],
+          [
+            136,
+            209,
+            99
+          ],
+          [
+            125,
+            66,
+            497
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct2_ct3",
+        "combo_title": "Lần 5: CT2 + CT3",
+        "accuracy": 0.8232,
+        "f1_macro": 0.613,
+        "f1_weighted": 0.8378,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": -0.18,
+        "is_improved": false,
+        "status": "❌ BỎ QUA (-0.18%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.17,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0464,
+            "dev_loss": 0.9696,
+            "gap": -0.0768,
+            "dev_f1": 0.5839
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.885,
+            "dev_loss": 0.9014,
+            "gap": 0.0164,
+            "dev_f1": 0.6282
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4826,
+            282,
+            440
+          ],
+          [
+            115,
+            188,
+            141
+          ],
+          [
+            117,
+            86,
+            485
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct2_ct3",
+        "combo_title": "Lần 5: CT2 + CT3",
+        "accuracy": 0.8593,
+        "f1_macro": 0.6489,
+        "f1_weighted": 0.8622,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 0.91,
+        "is_improved": true,
+        "status": "✅ GIỮ (+0.91%) [Đã lưu best_vibert_ct2_ct3.pt]",
+        "saved_checkpoint": "best_vibert_ct2_ct3.pt",
+        "training_time_minutes": 5.5,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9642,
+            "dev_loss": 0.9052,
+            "gap": -0.0589,
+            "dev_f1": 0.6161
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7945,
+            "dev_loss": 0.8618,
+            "gap": 0.0673,
+            "dev_f1": 0.6647
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5098,
+            180,
+            270
+          ],
+          [
+            159,
+            178,
+            107
+          ],
+          [
+            157,
+            67,
+            464
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct2_ct3",
+        "combo_title": "Lần 5: CT2 + CT3",
+        "accuracy": 0.8479,
+        "f1_macro": 0.6331,
+        "f1_weighted": 0.8534,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.02,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.02%) [Đã lưu best_mbert_ct2_ct3.pt]",
+        "saved_checkpoint": "best_mbert_ct2_ct3.pt",
+        "training_time_minutes": 6.06,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0196,
+            "dev_loss": 0.9265,
+            "gap": -0.093,
+            "dev_f1": 0.5859
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8601,
+            "dev_loss": 0.8767,
+            "gap": 0.0165,
+            "dev_f1": 0.6589
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5039,
+            197,
+            312
+          ],
+          [
+            150,
+            185,
+            109
+          ],
+          [
+            164,
+            84,
+            440
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8725,
+        "f1_macro": 0.6913,
+        "f1_weighted": 0.8763,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 2.47,
+        "is_improved": true,
+        "status": "✅ GIỮ (+2.47%) [Đã lưu best_phobert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 5.72,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9452,
+            "dev_loss": 0.8317,
+            "gap": -0.1135,
+            "dev_f1": 0.6811
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.806,
+            "dev_loss": 0.8171,
+            "gap": 0.0111,
+            "dev_f1": 0.7069
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5124,
+            211,
+            213
+          ],
+          [
+            137,
+            234,
+            73
+          ],
+          [
+            147,
+            71,
+            470
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8524,
+        "f1_macro": 0.6509,
+        "f1_weighted": 0.8594,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 3.61,
+        "is_improved": true,
+        "status": "✅ GIỮ (+3.61%) [Đã lưu best_xlm_r_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1_ct2_ct3.pt",
+        "training_time_minutes": 7.2,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0144,
+            "dev_loss": 0.9131,
+            "gap": -0.1014,
+            "dev_f1": 0.6014
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.869,
+            "dev_loss": 0.8653,
+            "gap": -0.0037,
+            "dev_f1": 0.6561
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5030,
+            229,
+            289
+          ],
+          [
+            126,
+            212,
+            106
+          ],
+          [
+            151,
+            85,
+            452
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.86,
+        "f1_macro": 0.6579,
+        "f1_weighted": 0.8636,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 1.81,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.81%) [Đã lưu best_vibert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_vibert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 5.54,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9614,
+            "dev_loss": 0.8643,
+            "gap": -0.0971,
+            "dev_f1": 0.6665
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7908,
+            "dev_loss": 0.8502,
+            "gap": 0.0593,
+            "dev_f1": 0.693
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5102,
+            208,
+            238
+          ],
+          [
+            142,
+            208,
+            94
+          ],
+          [
+            180,
+            73,
+            435
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8407,
+        "f1_macro": 0.6351,
+        "f1_weighted": 0.8498,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.22,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.22%) [Đã lưu best_mbert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 6.09,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9972,
+            "dev_loss": 0.8962,
+            "gap": -0.101,
+            "dev_f1": 0.6294
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.842,
+            "dev_loss": 0.8752,
+            "gap": 0.0332,
+            "dev_f1": 0.6606
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4958,
+            238,
+            352
+          ],
+          [
+            140,
+            203,
+            101
+          ],
+          [
+            142,
+            91,
+            455
+          ]
+        ]
+      }
+    ]
+  },
+  "phase2_ablation_ct4": {
+    "description": "Nghiên cứu bóc tách Cải tiến 4 (Ngữ cảnh đa chiều CT4 kết hợp các cải tiến)",
+    "experiments": [
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct1_ct4",
+        "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8795,
+        "f1_macro": 0.6681,
+        "f1_weighted": 0.8748,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.15,
+        "is_improved": true,
+        "recall_clean": 0.9522,
+        "recall_offensive": 0.3874,
+        "recall_hate": 0.6105,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.15%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.97,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5849,
+            "dev_loss": 0.5371,
+            "gap": -0.0478,
+            "dev_f1": 0.6594
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.482,
+            "dev_loss": 0.5208,
+            "gap": 0.0388,
+            "dev_f1": 0.6867
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5283,
+            109,
+            156
+          ],
+          [
+            188,
+            172,
+            84
+          ],
+          [
+            212,
+            56,
+            420
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct1_ct4",
+        "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8732,
+        "f1_macro": 0.6295,
+        "f1_weighted": 0.8642,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 1.47,
+        "is_improved": true,
+        "recall_clean": 0.9582,
+        "recall_offensive": 0.2928,
+        "recall_hate": 0.5625,
+        "context_accuracy_pct": 90.0,
+        "context_correct": 27,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.47%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 8.1,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6244,
+            "dev_loss": 0.5644,
+            "gap": -0.06,
+            "dev_f1": 0.6257
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5197,
+            "dev_loss": 0.5524,
+            "gap": 0.0327,
+            "dev_f1": 0.63
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5316,
+            66,
+            166
+          ],
+          [
+            213,
+            130,
+            101
+          ],
+          [
+            243,
+            58,
+            387
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct1_ct4",
+        "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8695,
+        "f1_macro": 0.6244,
+        "f1_weighted": 0.8577,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.54,
+        "is_improved": false,
+        "recall_clean": 0.962,
+        "recall_offensive": 0.3176,
+        "recall_hate": 0.4797,
+        "context_accuracy_pct": 90.0,
+        "context_correct": 27,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-1.54%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.34,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5979,
+            "dev_loss": 0.5766,
+            "gap": -0.0212,
+            "dev_f1": 0.6151
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5036,
+            "dev_loss": 0.5457,
+            "gap": 0.0421,
+            "dev_f1": 0.6467
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5337,
+            57,
+            154
+          ],
+          [
+            243,
+            141,
+            60
+          ],
+          [
+            301,
+            57,
+            330
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct1_ct4",
+        "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8768,
+        "f1_macro": 0.6491,
+        "f1_weighted": 0.8675,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 2.62,
+        "is_improved": true,
+        "recall_clean": 0.9618,
+        "recall_offensive": 0.3514,
+        "recall_hate": 0.5305,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+2.62%) [best_mbert_ct1_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct4.pt",
+        "training_time_minutes": 6.72,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5934,
+            "dev_loss": 0.5659,
+            "gap": -0.0275,
+            "dev_f1": 0.6268
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4946,
+            "dev_loss": 0.5406,
+            "gap": 0.046,
+            "dev_f1": 0.6433
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5336,
+            78,
+            134
+          ],
+          [
+            212,
+            156,
+            76
+          ],
+          [
+            277,
+            46,
+            365
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct2_ct4",
+        "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8587,
+        "f1_macro": 0.6713,
+        "f1_weighted": 0.8674,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.47,
+        "is_improved": true,
+        "recall_clean": 0.9063,
+        "recall_offensive": 0.5541,
+        "recall_hate": 0.6715,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.47%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.16,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.921,
+            "dev_loss": 0.8661,
+            "gap": -0.055,
+            "dev_f1": 0.6372
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7921,
+            "dev_loss": 0.8266,
+            "gap": 0.0345,
+            "dev_f1": 0.6946
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5028,
+            260,
+            260
+          ],
+          [
+            117,
+            246,
+            81
+          ],
+          [
+            115,
+            111,
+            462
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct2_ct4",
+        "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8455,
+        "f1_macro": 0.6321,
+        "f1_weighted": 0.8524,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 1.73,
+        "is_improved": true,
+        "recall_clean": 0.9016,
+        "recall_offensive": 0.4009,
+        "recall_hate": 0.6802,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.73%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.78,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0152,
+            "dev_loss": 0.9227,
+            "gap": -0.0925,
+            "dev_f1": 0.5962
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8662,
+            "dev_loss": 0.9014,
+            "gap": 0.0352,
+            "dev_f1": 0.6319
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5002,
+            186,
+            360
+          ],
+          [
+            139,
+            178,
+            127
+          ],
+          [
+            145,
+            75,
+            468
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct2_ct4",
+        "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+        "accuracy": 0.844,
+        "f1_macro": 0.6245,
+        "f1_weighted": 0.8482,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.53,
+        "is_improved": false,
+        "recall_clean": 0.9113,
+        "recall_offensive": 0.4482,
+        "recall_hate": 0.5567,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-1.53%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 5.92,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9746,
+            "dev_loss": 0.9166,
+            "gap": -0.058,
+            "dev_f1": 0.602
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8363,
+            "dev_loss": 0.8895,
+            "gap": 0.0533,
+            "dev_f1": 0.6381
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5056,
+            229,
+            263
+          ],
+          [
+            168,
+            199,
+            77
+          ],
+          [
+            205,
+            100,
+            383
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct2_ct4",
+        "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8424,
+        "f1_macro": 0.632,
+        "f1_weighted": 0.8506,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 0.91,
+        "is_improved": true,
+        "recall_clean": 0.8994,
+        "recall_offensive": 0.4572,
+        "recall_hate": 0.6308,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.91%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.55,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9681,
+            "dev_loss": 0.8909,
+            "gap": -0.0772,
+            "dev_f1": 0.6363
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8323,
+            "dev_loss": 0.8748,
+            "gap": 0.0424,
+            "dev_f1": 0.6526
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4990,
+            243,
+            315
+          ],
+          [
+            143,
+            203,
+            98
+          ],
+          [
+            152,
+            102,
+            434
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct3_ct4",
+        "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8823,
+        "f1_macro": 0.6741,
+        "f1_weighted": 0.8775,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.75,
+        "is_improved": true,
+        "recall_clean": 0.9522,
+        "recall_offensive": 0.3716,
+        "recall_hate": 0.6483,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.75%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.11,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5902,
+            "dev_loss": 0.5631,
+            "gap": -0.0271,
+            "dev_f1": 0.5869
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4775,
+            "dev_loss": 0.5145,
+            "gap": 0.0369,
+            "dev_f1": 0.6981
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5283,
+            94,
+            171
+          ],
+          [
+            187,
+            165,
+            92
+          ],
+          [
+            198,
+            44,
+            446
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct3_ct4",
+        "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8734,
+        "f1_macro": 0.6209,
+        "f1_weighted": 0.8626,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 0.61,
+        "is_improved": true,
+        "recall_clean": 0.9593,
+        "recall_offensive": 0.2477,
+        "recall_hate": 0.5843,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.61%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.7,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6556,
+            "dev_loss": 0.5524,
+            "gap": -0.1033,
+            "dev_f1": 0.6091
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5176,
+            "dev_loss": 0.5491,
+            "gap": 0.0315,
+            "dev_f1": 0.6302
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5322,
+            61,
+            165
+          ],
+          [
+            214,
+            110,
+            120
+          ],
+          [
+            252,
+            34,
+            402
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct3_ct4",
+        "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+        "accuracy": 0.8686,
+        "f1_macro": 0.608,
+        "f1_weighted": 0.8555,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -3.18,
+        "is_improved": false,
+        "recall_clean": 0.9638,
+        "recall_offensive": 0.2658,
+        "recall_hate": 0.4898,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-3.18%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 5.9,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6284,
+            "dev_loss": 0.5763,
+            "gap": -0.0521,
+            "dev_f1": 0.5769
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5125,
+            "dev_loss": 0.5549,
+            "gap": 0.0424,
+            "dev_f1": 0.6229
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5347,
+            58,
+            143
+          ],
+          [
+            236,
+            118,
+            90
+          ],
+          [
+            302,
+            49,
+            337
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct3_ct4",
+        "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+        "accuracy": 0.875,
+        "f1_macro": 0.6349,
+        "f1_weighted": 0.865,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.2,
+        "is_improved": true,
+        "recall_clean": 0.963,
+        "recall_offensive": 0.3198,
+        "recall_hate": 0.5233,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.20%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.5,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6154,
+            "dev_loss": 0.548,
+            "gap": -0.0674,
+            "dev_f1": 0.568
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5052,
+            "dev_loss": 0.546,
+            "gap": 0.0408,
+            "dev_f1": 0.648
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5343,
+            81,
+            124
+          ],
+          [
+            220,
+            142,
+            82
+          ],
+          [
+            270,
+            58,
+            360
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct1_ct2_ct4",
+        "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+        "accuracy": 0.8662,
+        "f1_macro": 0.6822,
+        "f1_weighted": 0.8719,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.56,
+        "is_improved": true,
+        "recall_clean": 0.9149,
+        "recall_offensive": 0.5225,
+        "recall_hate": 0.6948,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.56%) [best_phobert_ct1_ct2_ct4.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2_ct4.pt",
+        "training_time_minutes": 6.28,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9264,
+            "dev_loss": 0.8552,
+            "gap": -0.0712,
+            "dev_f1": 0.6709
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7977,
+            "dev_loss": 0.8354,
+            "gap": 0.0377,
+            "dev_f1": 0.693
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5076,
+            225,
+            247
+          ],
+          [
+            133,
+            232,
+            79
+          ],
+          [
+            131,
+            79,
+            478
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct1_ct2_ct4",
+        "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+        "accuracy": 0.8452,
+        "f1_macro": 0.6426,
+        "f1_weighted": 0.8535,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 2.78,
+        "is_improved": true,
+        "recall_clean": 0.8982,
+        "recall_offensive": 0.4707,
+        "recall_hate": 0.6599,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+2.78%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.89,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0029,
+            "dev_loss": 0.896,
+            "gap": -0.1069,
+            "dev_f1": 0.6282
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.87,
+            "dev_loss": 0.8825,
+            "gap": 0.0125,
+            "dev_f1": 0.6494
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4983,
+            237,
+            328
+          ],
+          [
+            136,
+            209,
+            99
+          ],
+          [
+            146,
+            88,
+            454
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct1_ct2_ct4",
+        "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+        "accuracy": 0.8403,
+        "f1_macro": 0.6263,
+        "f1_weighted": 0.8464,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.35,
+        "is_improved": false,
+        "recall_clean": 0.9018,
+        "recall_offensive": 0.4437,
+        "recall_hate": 0.6003,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-1.35%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.08,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9686,
+            "dev_loss": 0.9055,
+            "gap": -0.0631,
+            "dev_f1": 0.6216
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8442,
+            "dev_loss": 0.8934,
+            "gap": 0.0493,
+            "dev_f1": 0.6335
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5003,
+            220,
+            325
+          ],
+          [
+            156,
+            197,
+            91
+          ],
+          [
+            189,
+            86,
+            413
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct1_ct2_ct4",
+        "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+        "accuracy": 0.8428,
+        "f1_macro": 0.6397,
+        "f1_weighted": 0.8512,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.68,
+        "is_improved": true,
+        "recall_clean": 0.8987,
+        "recall_offensive": 0.5068,
+        "recall_hate": 0.609,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.68%) [best_mbert_ct1_ct2_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2_ct4.pt",
+        "training_time_minutes": 6.65,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9661,
+            "dev_loss": 0.8969,
+            "gap": -0.0692,
+            "dev_f1": 0.6228
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8342,
+            "dev_loss": 0.8731,
+            "gap": 0.0389,
+            "dev_f1": 0.6528
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4986,
+            278,
+            284
+          ],
+          [
+            143,
+            225,
+            76
+          ],
+          [
+            165,
+            104,
+            419
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct1_ct3_ct4",
+        "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8844,
+        "f1_macro": 0.6798,
+        "f1_weighted": 0.8797,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.32,
+        "is_improved": true,
+        "recall_clean": 0.9557,
+        "recall_offensive": 0.4032,
+        "recall_hate": 0.6206,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.32%) [best_phobert_ct1_ct3_ct4.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct3_ct4.pt",
+        "training_time_minutes": 6.29,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.5879,
+            "dev_loss": 0.527,
+            "gap": -0.0608,
+            "dev_f1": 0.6593
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4864,
+            "dev_loss": 0.5183,
+            "gap": 0.0319,
+            "dev_f1": 0.6905
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5302,
+            93,
+            153
+          ],
+          [
+            184,
+            179,
+            81
+          ],
+          [
+            203,
+            58,
+            427
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct1_ct3_ct4",
+        "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8731,
+        "f1_macro": 0.6357,
+        "f1_weighted": 0.8646,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 2.09,
+        "is_improved": true,
+        "recall_clean": 0.9575,
+        "recall_offensive": 0.3198,
+        "recall_hate": 0.5494,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+2.09%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.83,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6525,
+            "dev_loss": 0.5487,
+            "gap": -0.1038,
+            "dev_f1": 0.6047
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5226,
+            "dev_loss": 0.5475,
+            "gap": 0.0249,
+            "dev_f1": 0.6443
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5312,
+            71,
+            165
+          ],
+          [
+            214,
+            142,
+            88
+          ],
+          [
+            249,
+            61,
+            378
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct1_ct3_ct4",
+        "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8696,
+        "f1_macro": 0.606,
+        "f1_weighted": 0.8547,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -3.38,
+        "is_improved": false,
+        "recall_clean": 0.9661,
+        "recall_offensive": 0.241,
+        "recall_hate": 0.4971,
+        "context_accuracy_pct": 90.0,
+        "context_correct": 27,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-3.38%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.06,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6155,
+            "dev_loss": 0.5554,
+            "gap": -0.0602,
+            "dev_f1": 0.5892
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5096,
+            "dev_loss": 0.5496,
+            "gap": 0.0399,
+            "dev_f1": 0.6303
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5360,
+            41,
+            147
+          ],
+          [
+            256,
+            107,
+            81
+          ],
+          [
+            308,
+            38,
+            342
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct1_ct3_ct4",
+        "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8743,
+        "f1_macro": 0.6416,
+        "f1_weighted": 0.8643,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.87,
+        "is_improved": true,
+        "recall_clean": 0.962,
+        "recall_offensive": 0.3514,
+        "recall_hate": 0.5044,
+        "context_accuracy_pct": 83.33,
+        "context_correct": 25,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.87%) [best_mbert_ct1_ct3_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct3_ct4.pt",
+        "training_time_minutes": 6.63,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.609,
+            "dev_loss": 0.5897,
+            "gap": -0.0193,
+            "dev_f1": 0.597
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5076,
+            "dev_loss": 0.5408,
+            "gap": 0.0332,
+            "dev_f1": 0.652
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5337,
+            72,
+            139
+          ],
+          [
+            221,
+            156,
+            67
+          ],
+          [
+            285,
+            56,
+            347
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8644,
+        "f1_macro": 0.6736,
+        "f1_weighted": 0.8709,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 0.7,
+        "is_improved": true,
+        "recall_clean": 0.916,
+        "recall_offensive": 0.5248,
+        "recall_hate": 0.6672,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+0.70%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 6.13,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9497,
+            "dev_loss": 0.8409,
+            "gap": -0.1087,
+            "dev_f1": 0.7028
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8049,
+            "dev_loss": 0.8315,
+            "gap": 0.0266,
+            "dev_f1": 0.7149
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5082,
+            243,
+            223
+          ],
+          [
+            122,
+            233,
+            89
+          ],
+          [
+            131,
+            98,
+            459
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8488,
+        "f1_macro": 0.632,
+        "f1_weighted": 0.8537,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 1.72,
+        "is_improved": true,
+        "recall_clean": 0.909,
+        "recall_offensive": 0.3919,
+        "recall_hate": 0.6584,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.72%)",
+        "saved_checkpoint": null,
+        "training_time_minutes": 7.69,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0277,
+            "dev_loss": 0.9017,
+            "gap": -0.126,
+            "dev_f1": 0.6173
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8737,
+            "dev_loss": 0.8819,
+            "gap": 0.0082,
+            "dev_f1": 0.6513
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5043,
+            187,
+            318
+          ],
+          [
+            159,
+            174,
+            111
+          ],
+          [
+            157,
+            78,
+            453
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8433,
+        "f1_macro": 0.6265,
+        "f1_weighted": 0.8483,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.33,
+        "is_improved": false,
+        "recall_clean": 0.9092,
+        "recall_offensive": 0.473,
+        "recall_hate": 0.5509,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "❌ BỎ QUA (-1.33%) [Không lưu file]",
+        "saved_checkpoint": null,
+        "training_time_minutes": 5.92,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0061,
+            "dev_loss": 0.908,
+            "gap": -0.0981,
+            "dev_f1": 0.6095
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8525,
+            "dev_loss": 0.887,
+            "gap": 0.0344,
+            "dev_f1": 0.6387
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5044,
+            227,
+            277
+          ],
+          [
+            157,
+            210,
+            77
+          ],
+          [
+            201,
+            108,
+            379
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+        "accuracy": 0.8452,
+        "f1_macro": 0.6387,
+        "f1_weighted": 0.8529,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.58,
+        "is_improved": true,
+        "recall_clean": 0.8996,
+        "recall_offensive": 0.4459,
+        "recall_hate": 0.6642,
+        "context_accuracy_pct": 100.0,
+        "context_correct": 30,
+        "context_total": 30,
+        "status": "✅ CẢI THIỆN (+1.58%) [best_mbert_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.51,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0005,
+            "dev_loss": 0.9045,
+            "gap": -0.0961,
+            "dev_f1": 0.6011
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8461,
+            "dev_loss": 0.8684,
+            "gap": 0.0222,
+            "dev_f1": 0.6588
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4991,
+            214,
+            343
+          ],
+          [
+            142,
+            198,
+            104
+          ],
+          [
+            144,
+            87,
+            457
+          ]
+        ]
+      },
+      {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.866,
+        "f1_macro": 0.6828,
+        "f1_weighted": 0.8723,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.62,
+        "is_improved": true,
+        "recall_clean": 0.9138,
+        "recall_offensive": 0.5338,
+        "recall_hate": 0.6948,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "🏆 QUÁN QUÂN (+1.62%) [best_phobert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.3,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9564,
+            "dev_loss": 0.8576,
+            "gap": -0.0988,
+            "dev_f1": 0.6771
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8192,
+            "dev_loss": 0.8407,
+            "gap": 0.0216,
+            "dev_f1": 0.6948
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5070,
+            228,
+            250
+          ],
+          [
+            124,
+            237,
+            83
+          ],
+          [
+            127,
+            83,
+            478
+          ]
+        ]
+      },
+      {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8512,
+        "f1_macro": 0.6496,
+        "f1_weighted": 0.858,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 3.48,
+        "is_improved": true,
+        "recall_clean": 0.9043,
+        "recall_offensive": 0.4527,
+        "recall_hate": 0.6802,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (+3.48%) [best_xlm_r_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 7.84,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0076,
+            "dev_loss": 0.9204,
+            "gap": -0.0872,
+            "dev_f1": 0.6087
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8673,
+            "dev_loss": 0.8837,
+            "gap": 0.0164,
+            "dev_f1": 0.6411
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5017,
+            193,
+            338
+          ],
+          [
+            138,
+            201,
+            105
+          ],
+          [
+            140,
+            80,
+            468
+          ]
+        ]
+      },
+      {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8382,
+        "f1_macro": 0.6251,
+        "f1_weighted": 0.8448,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.47,
+        "is_improved": false,
+        "recall_clean": 0.9001,
+        "recall_offensive": 0.4685,
+        "recall_hate": 0.577,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (-1.47%) [best_vibert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_vibert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.11,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0043,
+            "dev_loss": 0.9177,
+            "gap": -0.0866,
+            "dev_f1": 0.6027
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8615,
+            "dev_loss": 0.8954,
+            "gap": 0.0339,
+            "dev_f1": 0.6431
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4994,
+            248,
+            306
+          ],
+          [
+            162,
+            208,
+            74
+          ],
+          [
+            193,
+            98,
+            397
+          ]
+        ]
+      },
+      {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8428,
+        "f1_macro": 0.6335,
+        "f1_weighted": 0.8505,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.06,
+        "is_improved": true,
+        "recall_clean": 0.9023,
+        "recall_offensive": 0.4887,
+        "recall_hate": 0.5916,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (+1.06%) [best_mbert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.67,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9941,
+            "dev_loss": 0.894,
+            "gap": -0.1001,
+            "dev_f1": 0.6218
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8514,
+            "dev_loss": 0.8759,
+            "gap": 0.0245,
+            "dev_f1": 0.6621
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5006,
+            268,
+            274
+          ],
+          [
+            146,
+            217,
+            81
+          ],
+          [
+            172,
+            109,
+            407
+          ]
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct1_ct4",
+      "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8795,
+      "f1_macro": 0.6681,
+      "f1_weighted": 0.8748,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": -1.09,
+      "is_improved": false,
+      "recall_clean": 0.9522,
+      "recall_offensive": 0.3874,
+      "recall_hate": 0.6105,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-1.09%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.97,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5849,
+          "dev_loss": 0.5371,
+          "gap": -0.0478,
+          "dev_f1": 0.6594
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.482,
+          "dev_loss": 0.5208,
+          "gap": 0.0388,
+          "dev_f1": 0.6867
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5283,
+          109,
+          156
+        ],
+        [
+          188,
+          172,
+          84
+        ],
+        [
+          212,
+          56,
+          420
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct1_ct4",
+      "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8732,
+      "f1_macro": 0.6295,
+      "f1_weighted": 0.8642,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -1.33,
+      "is_improved": false,
+      "recall_clean": 0.9582,
+      "recall_offensive": 0.2928,
+      "recall_hate": 0.5625,
+      "context_accuracy_pct": 90.0,
+      "context_correct": 27,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-1.33%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 8.1,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6244,
+          "dev_loss": 0.5644,
+          "gap": -0.06,
+          "dev_f1": 0.6257
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5197,
+          "dev_loss": 0.5524,
+          "gap": 0.0327,
+          "dev_f1": 0.63
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5316,
+          66,
+          166
+        ],
+        [
+          213,
+          130,
+          101
+        ],
+        [
+          243,
+          58,
+          387
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct1_ct4",
+      "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8695,
+      "f1_macro": 0.6244,
+      "f1_weighted": 0.8577,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -0.41,
+      "is_improved": false,
+      "recall_clean": 0.962,
+      "recall_offensive": 0.3176,
+      "recall_hate": 0.4797,
+      "context_accuracy_pct": 90.0,
+      "context_correct": 27,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.41%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.34,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5979,
+          "dev_loss": 0.5766,
+          "gap": -0.0212,
+          "dev_f1": 0.6151
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5036,
+          "dev_loss": 0.5457,
+          "gap": 0.0421,
+          "dev_f1": 0.6467
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5337,
+          57,
+          154
+        ],
+        [
+          243,
+          141,
+          60
+        ],
+        [
+          301,
+          57,
+          330
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct1_ct4",
+      "combo_title": "Tổ hợp 1: CT1 + CT4 (Teencode V2 + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8768,
+      "f1_macro": 0.6491,
+      "f1_weighted": 0.8675,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": 1.33,
+      "is_improved": true,
+      "recall_clean": 0.9618,
+      "recall_offensive": 0.3514,
+      "recall_hate": 0.5305,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "✅ GIỮ (+1.33%) [Lưu best_mbert_ct1_ct4.pt]",
+      "saved_checkpoint": "best_mbert_ct1_ct4.pt",
+      "training_time_minutes": 6.72,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5934,
+          "dev_loss": 0.5659,
+          "gap": -0.0275,
+          "dev_f1": 0.6268
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4946,
+          "dev_loss": 0.5406,
+          "gap": 0.046,
+          "dev_f1": 0.6433
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5336,
+          78,
+          134
+        ],
+        [
+          212,
+          156,
+          76
+        ],
+        [
+          277,
+          46,
+          365
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct2_ct4",
+      "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8587,
+      "f1_macro": 0.6713,
+      "f1_weighted": 0.8674,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": -0.77,
+      "is_improved": false,
+      "recall_clean": 0.9063,
+      "recall_offensive": 0.5541,
+      "recall_hate": 0.6715,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.77%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.16,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.921,
+          "dev_loss": 0.8661,
+          "gap": -0.055,
+          "dev_f1": 0.6372
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7921,
+          "dev_loss": 0.8266,
+          "gap": 0.0345,
+          "dev_f1": 0.6946
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5028,
+          260,
+          260
+        ],
+        [
+          117,
+          246,
+          81
+        ],
+        [
+          115,
+          111,
+          462
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct2_ct4",
+      "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8455,
+      "f1_macro": 0.6321,
+      "f1_weighted": 0.8524,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -1.07,
+      "is_improved": false,
+      "recall_clean": 0.9016,
+      "recall_offensive": 0.4009,
+      "recall_hate": 0.6802,
+      "context_accuracy_pct": 86.67,
+      "context_correct": 26,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-1.07%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 7.78,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0152,
+          "dev_loss": 0.9227,
+          "gap": -0.0925,
+          "dev_f1": 0.5962
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8662,
+          "dev_loss": 0.9014,
+          "gap": 0.0352,
+          "dev_f1": 0.6319
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5002,
+          186,
+          360
+        ],
+        [
+          139,
+          178,
+          127
+        ],
+        [
+          145,
+          75,
+          468
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct2_ct4",
+      "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+      "accuracy": 0.844,
+      "f1_macro": 0.6245,
+      "f1_weighted": 0.8482,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -0.4,
+      "is_improved": false,
+      "recall_clean": 0.9113,
+      "recall_offensive": 0.4482,
+      "recall_hate": 0.5567,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.4%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 5.92,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9746,
+          "dev_loss": 0.9166,
+          "gap": -0.058,
+          "dev_f1": 0.602
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8363,
+          "dev_loss": 0.8895,
+          "gap": 0.0533,
+          "dev_f1": 0.6381
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5056,
+          229,
+          263
+        ],
+        [
+          168,
+          199,
+          77
+        ],
+        [
+          205,
+          100,
+          383
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct2_ct4",
+      "combo_title": "Tổ hợp 2: CT2 + CT4 (Trọng số phạt mềm + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8424,
+      "f1_macro": 0.632,
+      "f1_weighted": 0.8506,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": -0.38,
+      "is_improved": false,
+      "recall_clean": 0.8994,
+      "recall_offensive": 0.4572,
+      "recall_hate": 0.6308,
+      "context_accuracy_pct": 86.67,
+      "context_correct": 26,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.38%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.55,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9681,
+          "dev_loss": 0.8909,
+          "gap": -0.0772,
+          "dev_f1": 0.6363
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8323,
+          "dev_loss": 0.8748,
+          "gap": 0.0424,
+          "dev_f1": 0.6526
+        }
+      ],
+      "confusion_matrix": [
+        [
+          4990,
+          243,
+          315
+        ],
+        [
+          143,
+          203,
+          98
+        ],
+        [
+          152,
+          102,
+          434
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct3_ct4",
+      "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8823,
+      "f1_macro": 0.6741,
+      "f1_weighted": 0.8775,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": -0.49,
+      "is_improved": false,
+      "recall_clean": 0.9522,
+      "recall_offensive": 0.3716,
+      "recall_hate": 0.6483,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.49%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.11,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5902,
+          "dev_loss": 0.5631,
+          "gap": -0.0271,
+          "dev_f1": 0.5869
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4775,
+          "dev_loss": 0.5145,
+          "gap": 0.0369,
+          "dev_f1": 0.6981
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5283,
+          94,
+          171
+        ],
+        [
+          187,
+          165,
+          92
+        ],
+        [
+          198,
+          44,
+          446
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct3_ct4",
+      "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8734,
+      "f1_macro": 0.6209,
+      "f1_weighted": 0.8626,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -2.19,
+      "is_improved": false,
+      "recall_clean": 0.9593,
+      "recall_offensive": 0.2477,
+      "recall_hate": 0.5843,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-2.19%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 7.7,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6556,
+          "dev_loss": 0.5524,
+          "gap": -0.1033,
+          "dev_f1": 0.6091
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5176,
+          "dev_loss": 0.5491,
+          "gap": 0.0315,
+          "dev_f1": 0.6302
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5322,
+          61,
+          165
+        ],
+        [
+          214,
+          110,
+          120
+        ],
+        [
+          252,
+          34,
+          402
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct3_ct4",
+      "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+      "accuracy": 0.8686,
+      "f1_macro": 0.608,
+      "f1_weighted": 0.8555,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -2.05,
+      "is_improved": false,
+      "recall_clean": 0.9638,
+      "recall_offensive": 0.2658,
+      "recall_hate": 0.4898,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-2.05%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 5.9,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6284,
+          "dev_loss": 0.5763,
+          "gap": -0.0521,
+          "dev_f1": 0.5769
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5125,
+          "dev_loss": 0.5549,
+          "gap": 0.0424,
+          "dev_f1": 0.6229
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5347,
+          58,
+          143
+        ],
+        [
+          236,
+          118,
+          90
+        ],
+        [
+          302,
+          49,
+          337
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct3_ct4",
+      "combo_title": "Tổ hợp 3: CT3 + CT4 (Tầng phân loại sâu + Ngữ cảnh đa chiều)",
+      "accuracy": 0.875,
+      "f1_macro": 0.6349,
+      "f1_weighted": 0.865,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": -0.09,
+      "is_improved": false,
+      "recall_clean": 0.963,
+      "recall_offensive": 0.3198,
+      "recall_hate": 0.5233,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.09%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.5,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6154,
+          "dev_loss": 0.548,
+          "gap": -0.0674,
+          "dev_f1": 0.568
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5052,
+          "dev_loss": 0.546,
+          "gap": 0.0408,
+          "dev_f1": 0.648
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5343,
+          81,
+          124
+        ],
+        [
+          220,
+          142,
+          82
+        ],
+        [
+          270,
+          58,
+          360
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct1_ct2_ct4",
+      "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+      "accuracy": 0.8662,
+      "f1_macro": 0.6822,
+      "f1_weighted": 0.8719,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": 0.32,
+      "is_improved": true,
+      "recall_clean": 0.9149,
+      "recall_offensive": 0.5225,
+      "recall_hate": 0.6948,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.32%) [Lưu best_phobert_ct1_ct2_ct4.pt]",
+      "saved_checkpoint": "best_phobert_ct1_ct2_ct4.pt",
+      "training_time_minutes": 6.28,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9264,
+          "dev_loss": 0.8552,
+          "gap": -0.0712,
+          "dev_f1": 0.6709
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.7977,
+          "dev_loss": 0.8354,
+          "gap": 0.0377,
+          "dev_f1": 0.693
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5076,
+          225,
+          247
+        ],
+        [
+          133,
+          232,
+          79
+        ],
+        [
+          131,
+          79,
+          478
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct1_ct2_ct4",
+      "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+      "accuracy": 0.8452,
+      "f1_macro": 0.6426,
+      "f1_weighted": 0.8535,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -0.02,
+      "is_improved": false,
+      "recall_clean": 0.8982,
+      "recall_offensive": 0.4707,
+      "recall_hate": 0.6599,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.02%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 7.89,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0029,
+          "dev_loss": 0.896,
+          "gap": -0.1069,
+          "dev_f1": 0.6282
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.87,
+          "dev_loss": 0.8825,
+          "gap": 0.0125,
+          "dev_f1": 0.6494
+        }
+      ],
+      "confusion_matrix": [
+        [
+          4983,
+          237,
+          328
+        ],
+        [
+          136,
+          209,
+          99
+        ],
+        [
+          146,
+          88,
+          454
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct1_ct2_ct4",
+      "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+      "accuracy": 0.8403,
+      "f1_macro": 0.6263,
+      "f1_weighted": 0.8464,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -0.22,
+      "is_improved": false,
+      "recall_clean": 0.9018,
+      "recall_offensive": 0.4437,
+      "recall_hate": 0.6003,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.22%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.08,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9686,
+          "dev_loss": 0.9055,
+          "gap": -0.0631,
+          "dev_f1": 0.6216
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8442,
+          "dev_loss": 0.8934,
+          "gap": 0.0493,
+          "dev_f1": 0.6335
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5003,
+          220,
+          325
+        ],
+        [
+          156,
+          197,
+          91
+        ],
+        [
+          189,
+          86,
+          413
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct1_ct2_ct4",
+      "combo_title": "Tổ hợp 4: CT1 + CT2 + CT4 (Teencode + Trọng số + Ngữ cảnh)",
+      "accuracy": 0.8428,
+      "f1_macro": 0.6397,
+      "f1_weighted": 0.8512,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": 0.39,
+      "is_improved": true,
+      "recall_clean": 0.8987,
+      "recall_offensive": 0.5068,
+      "recall_hate": 0.609,
+      "context_accuracy_pct": 86.67,
+      "context_correct": 26,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.39%) [Lưu best_mbert_ct1_ct2_ct4.pt]",
+      "saved_checkpoint": "best_mbert_ct1_ct2_ct4.pt",
+      "training_time_minutes": 6.65,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9661,
+          "dev_loss": 0.8969,
+          "gap": -0.0692,
+          "dev_f1": 0.6228
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8342,
+          "dev_loss": 0.8731,
+          "gap": 0.0389,
+          "dev_f1": 0.6528
+        }
+      ],
+      "confusion_matrix": [
+        [
+          4986,
+          278,
+          284
+        ],
+        [
+          143,
+          225,
+          76
+        ],
+        [
+          165,
+          104,
+          419
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct1_ct3_ct4",
+      "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8844,
+      "f1_macro": 0.6798,
+      "f1_weighted": 0.8797,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": 0.08,
+      "is_improved": true,
+      "recall_clean": 0.9557,
+      "recall_offensive": 0.4032,
+      "recall_hate": 0.6206,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.08%) [Lưu best_phobert_ct1_ct3_ct4.pt]",
+      "saved_checkpoint": "best_phobert_ct1_ct3_ct4.pt",
+      "training_time_minutes": 6.29,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5879,
+          "dev_loss": 0.527,
+          "gap": -0.0608,
+          "dev_f1": 0.6593
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4864,
+          "dev_loss": 0.5183,
+          "gap": 0.0319,
+          "dev_f1": 0.6905
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5302,
+          93,
+          153
+        ],
+        [
+          184,
+          179,
+          81
+        ],
+        [
+          203,
+          58,
+          427
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct1_ct3_ct4",
+      "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8731,
+      "f1_macro": 0.6357,
+      "f1_weighted": 0.8646,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -0.71,
+      "is_improved": false,
+      "recall_clean": 0.9575,
+      "recall_offensive": 0.3198,
+      "recall_hate": 0.5494,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.71%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 7.83,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6525,
+          "dev_loss": 0.5487,
+          "gap": -0.1038,
+          "dev_f1": 0.6047
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5226,
+          "dev_loss": 0.5475,
+          "gap": 0.0249,
+          "dev_f1": 0.6443
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5312,
+          71,
+          165
+        ],
+        [
+          214,
+          142,
+          88
+        ],
+        [
+          249,
+          61,
+          378
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct1_ct3_ct4",
+      "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8696,
+      "f1_macro": 0.606,
+      "f1_weighted": 0.8547,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -2.25,
+      "is_improved": false,
+      "recall_clean": 0.9661,
+      "recall_offensive": 0.241,
+      "recall_hate": 0.4971,
+      "context_accuracy_pct": 90.0,
+      "context_correct": 27,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-2.25%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.06,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6155,
+          "dev_loss": 0.5554,
+          "gap": -0.0602,
+          "dev_f1": 0.5892
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5096,
+          "dev_loss": 0.5496,
+          "gap": 0.0399,
+          "dev_f1": 0.6303
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5360,
+          41,
+          147
+        ],
+        [
+          256,
+          107,
+          81
+        ],
+        [
+          308,
+          38,
+          342
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct1_ct3_ct4",
+      "combo_title": "Tổ hợp 5: CT1 + CT3 + CT4 (Teencode + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8743,
+      "f1_macro": 0.6416,
+      "f1_weighted": 0.8643,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": 0.58,
+      "is_improved": true,
+      "recall_clean": 0.962,
+      "recall_offensive": 0.3514,
+      "recall_hate": 0.5044,
+      "context_accuracy_pct": 83.33,
+      "context_correct": 25,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.58%) [Lưu best_mbert_ct1_ct3_ct4.pt]",
+      "saved_checkpoint": "best_mbert_ct1_ct3_ct4.pt",
+      "training_time_minutes": 6.63,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.609,
+          "dev_loss": 0.5897,
+          "gap": -0.0193,
+          "dev_f1": 0.597
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5076,
+          "dev_loss": 0.5408,
+          "gap": 0.0332,
+          "dev_f1": 0.652
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5337,
+          72,
+          139
+        ],
+        [
+          221,
+          156,
+          67
+        ],
+        [
+          285,
+          56,
+          347
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8644,
+      "f1_macro": 0.6736,
+      "f1_weighted": 0.8709,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": -0.54,
+      "is_improved": false,
+      "recall_clean": 0.916,
+      "recall_offensive": 0.5248,
+      "recall_hate": 0.6672,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.54%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 6.13,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9497,
+          "dev_loss": 0.8409,
+          "gap": -0.1087,
+          "dev_f1": 0.7028
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8049,
+          "dev_loss": 0.8315,
+          "gap": 0.0266,
+          "dev_f1": 0.7149
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5082,
+          243,
+          223
+        ],
+        [
+          122,
+          233,
+          89
+        ],
+        [
+          131,
+          98,
+          459
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8488,
+      "f1_macro": 0.632,
+      "f1_weighted": 0.8537,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": -1.08,
+      "is_improved": false,
+      "recall_clean": 0.909,
+      "recall_offensive": 0.3919,
+      "recall_hate": 0.6584,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-1.08%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 7.69,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0277,
+          "dev_loss": 0.9017,
+          "gap": -0.126,
+          "dev_f1": 0.6173
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8737,
+          "dev_loss": 0.8819,
+          "gap": 0.0082,
+          "dev_f1": 0.6513
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5043,
+          187,
+          318
+        ],
+        [
+          159,
+          174,
+          111
+        ],
+        [
+          157,
+          78,
+          453
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8433,
+      "f1_macro": 0.6265,
+      "f1_weighted": 0.8483,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -0.2,
+      "is_improved": false,
+      "recall_clean": 0.9092,
+      "recall_offensive": 0.473,
+      "recall_hate": 0.5509,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "❌ BỎ QUA (-0.2%) [Không lưu file]",
+      "saved_checkpoint": null,
+      "training_time_minutes": 5.92,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0061,
+          "dev_loss": 0.908,
+          "gap": -0.0981,
+          "dev_f1": 0.6095
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8525,
+          "dev_loss": 0.887,
+          "gap": 0.0344,
+          "dev_f1": 0.6387
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5044,
+          227,
+          277
+        ],
+        [
+          157,
+          210,
+          77
+        ],
+        [
+          201,
+          108,
+          379
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 6: CT2 + CT3 + CT4 (Trọng số + Head sâu + Ngữ cảnh)",
+      "accuracy": 0.8452,
+      "f1_macro": 0.6387,
+      "f1_weighted": 0.8529,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": 0.29,
+      "is_improved": true,
+      "recall_clean": 0.8996,
+      "recall_offensive": 0.4459,
+      "recall_hate": 0.6642,
+      "context_accuracy_pct": 100.0,
+      "context_correct": 30,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.29%) [Lưu best_mbert_ct2_ct3_ct4.pt]",
+      "saved_checkpoint": "best_mbert_ct2_ct3_ct4.pt",
+      "training_time_minutes": 6.51,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0005,
+          "dev_loss": 0.9045,
+          "gap": -0.0961,
+          "dev_f1": 0.6011
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8461,
+          "dev_loss": 0.8684,
+          "gap": 0.0222,
+          "dev_f1": 0.6588
+        }
+      ],
+      "confusion_matrix": [
+        [
+          4991,
+          214,
+          343
+        ],
+        [
+          142,
+          198,
+          104
+        ],
+        [
+          144,
+          87,
+          457
+        ]
+      ]
+    },
+    {
+      "model_name": "phobert",
+      "model_id": "vinai/phobert-base-v2",
+      "combo_key": "ct1_ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+      "accuracy": 0.866,
+      "f1_macro": 0.6828,
+      "f1_weighted": 0.8723,
+      "baseline_f1": 0.679,
+      "delta_f1_pct": 0.38,
+      "is_improved": true,
+      "recall_clean": 0.9138,
+      "recall_offensive": 0.5338,
+      "recall_hate": 0.6948,
+      "context_accuracy_pct": 93.33,
+      "context_correct": 28,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.38%) [Lưu best_phobert_ct1_ct2_ct3_ct4.pt]",
+      "saved_checkpoint": "best_phobert_ct1_ct2_ct3_ct4.pt",
+      "training_time_minutes": 6.3,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9564,
+          "dev_loss": 0.8576,
+          "gap": -0.0988,
+          "dev_f1": 0.6771
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8192,
+          "dev_loss": 0.8407,
+          "gap": 0.0216,
+          "dev_f1": 0.6948
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5070,
+          228,
+          250
+        ],
+        [
+          124,
+          237,
+          83
+        ],
+        [
+          127,
+          83,
+          478
+        ]
+      ]
+    },
+    {
+      "model_name": "xlm_r",
+      "model_id": "xlm-roberta-base",
+      "combo_key": "ct1_ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+      "accuracy": 0.8512,
+      "f1_macro": 0.6496,
+      "f1_weighted": 0.858,
+      "baseline_f1": 0.6428,
+      "delta_f1_pct": 0.68,
+      "is_improved": true,
+      "recall_clean": 0.9043,
+      "recall_offensive": 0.4527,
+      "recall_hate": 0.6802,
+      "context_accuracy_pct": 86.67,
+      "context_correct": 26,
+      "context_total": 30,
+      "status": "✅ GIỮ (+0.68%) [Lưu best_xlm_r_ct1_ct2_ct3_ct4.pt]",
+      "saved_checkpoint": "best_xlm_r_ct1_ct2_ct3_ct4.pt",
+      "training_time_minutes": 7.84,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0076,
+          "dev_loss": 0.9204,
+          "gap": -0.0872,
+          "dev_f1": 0.6087
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8673,
+          "dev_loss": 0.8837,
+          "gap": 0.0164,
+          "dev_f1": 0.6411
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5017,
+          193,
+          338
+        ],
+        [
+          138,
+          201,
+          105
+        ],
+        [
+          140,
+          80,
+          468
+        ]
+      ]
+    },
+    {
+      "model_name": "vibert",
+      "model_id": "FPTAI/vibert-base-cased",
+      "combo_key": "ct1_ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+      "accuracy": 0.8382,
+      "f1_macro": 0.6251,
+      "f1_weighted": 0.8448,
+      "baseline_f1": 0.6285,
+      "delta_f1_pct": -0.34,
+      "is_improved": false,
+      "recall_clean": 0.9001,
+      "recall_offensive": 0.4685,
+      "recall_hate": 0.577,
+      "context_accuracy_pct": 96.67,
+      "context_correct": 29,
+      "context_total": 30,
+      "status": "✅ GIỮ (+-0.34%) [Lưu best_vibert_ct1_ct2_ct3_ct4.pt]",
+      "saved_checkpoint": "best_vibert_ct1_ct2_ct3_ct4.pt",
+      "training_time_minutes": 6.11,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.0043,
+          "dev_loss": 0.9177,
+          "gap": -0.0866,
+          "dev_f1": 0.6027
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8615,
+          "dev_loss": 0.8954,
+          "gap": 0.0339,
+          "dev_f1": 0.6431
+        }
+      ],
+      "confusion_matrix": [
+        [
+          4994,
+          248,
+          306
+        ],
+        [
+          162,
+          208,
+          74
+        ],
+        [
+          193,
+          98,
+          397
+        ]
+      ]
+    },
+    {
+      "model_name": "mbert",
+      "model_id": "bert-base-multilingual-cased",
+      "combo_key": "ct1_ct2_ct3_ct4",
+      "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+      "accuracy": 0.8428,
+      "f1_macro": 0.6335,
+      "f1_weighted": 0.8505,
+      "baseline_f1": 0.6358,
+      "delta_f1_pct": -0.23,
+      "is_improved": false,
+      "recall_clean": 0.9023,
+      "recall_offensive": 0.4887,
+      "recall_hate": 0.5916,
+      "context_accuracy_pct": 86.67,
+      "context_correct": 26,
+      "context_total": 30,
+      "status": "✅ GIỮ (+-0.23%) [Lưu best_mbert_ct1_ct2_ct3_ct4.pt]",
+      "saved_checkpoint": "best_mbert_ct1_ct2_ct3_ct4.pt",
+      "training_time_minutes": 6.67,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9941,
+          "dev_loss": 0.894,
+          "gap": -0.1001,
+          "dev_f1": 0.6218
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8514,
+          "dev_loss": 0.8759,
+          "gap": 0.0245,
+          "dev_f1": 0.6621
+        }
+      ],
+      "confusion_matrix": [
+        [
+          5006,
+          268,
+          274
+        ],
+        [
+          146,
+          217,
+          81
+        ],
+        [
+          172,
+          109,
+          407
+        ]
+      ]
+    }
+  ]
+}

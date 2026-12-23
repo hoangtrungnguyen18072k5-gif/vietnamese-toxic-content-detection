@@ -1,0 +1,33 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# macOS / OS / IDE / Office temp files
+.DS_Store
+Thumbs.db
+.vscode/
+~$*
+*.swp
+*.log
+
+# Model weight checkpoints (>100 MB exceeds GitHub limit; upload to GitHub Releases)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Local runtime SQLite database (auto-created cleanly by db_manager.init_db())
+Nop_Code_Web_Demo/history.db
+
+# Thesis report, slides, and paper drafts (excluded per repository scope)
+/CNTT-KLCN268_TranThanhTram.docx
+/KLCN.pptx
+/bài báo/
+/bài báo/

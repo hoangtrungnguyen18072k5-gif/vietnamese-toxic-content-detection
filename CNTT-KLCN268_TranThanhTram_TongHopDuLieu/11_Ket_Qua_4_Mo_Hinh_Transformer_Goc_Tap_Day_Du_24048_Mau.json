@@ -1,0 +1,298 @@
+[
+  {
+    "model_name": "phobert",
+    "model_id": "vinai/phobert-base-v2",
+    "accuracy": 0.8811,
+    "precision_macro": 0.6906,
+    "recall_macro": 0.6484,
+    "f1_macro": 0.6666,
+    "f1_weighted": 0.8763,
+    "confusion_matrix": [
+      [
+        5297,
+        102,
+        149
+      ],
+      [
+        190,
+        168,
+        86
+      ],
+      [
+        200,
+        67,
+        421
+      ]
+    ],
+    "training_time_minutes": 5.37,
+    "best_dev_f1": 0.6904,
+    "actual_epochs": 2,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5945,
+        "dev_loss": 0.5185,
+        "gap": -0.0761,
+        "dev_acc": 0.8743,
+        "dev_f1": 0.653
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4852,
+        "dev_loss": 0.5163,
+        "gap": 0.0312,
+        "dev_acc": 0.8791,
+        "dev_f1": 0.6904
+      }
+    ],
+    "anti_overfit_config": {
+      "label_smoothing": 0.1,
+      "weight_decay": 0.02,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.15,
+      "patience": 2
+    },
+    "per_class_pct": {
+      "CLEAN_0": {
+        "precision": 93.14,
+        "recall": 95.48,
+        "f1": 94.29,
+        "support": 5548
+      },
+      "OFFENSIVE_1": {
+        "precision": 49.85,
+        "recall": 37.84,
+        "f1": 43.02,
+        "support": 444
+      },
+      "HATE_2": {
+        "precision": 64.18,
+        "recall": 61.19,
+        "f1": 62.65,
+        "support": 688
+      }
+    }
+  },
+  {
+    "model_name": "xlm_r",
+    "model_id": "xlm-roberta-base",
+    "accuracy": 0.8695,
+    "precision_macro": 0.6657,
+    "recall_macro": 0.5888,
+    "f1_macro": 0.6148,
+    "f1_weighted": 0.859,
+    "confusion_matrix": [
+      [
+        5317,
+        66,
+        165
+      ],
+      [
+        219,
+        118,
+        107
+      ],
+      [
+        264,
+        51,
+        373
+      ]
+    ],
+    "training_time_minutes": 7.09,
+    "best_dev_f1": 0.6104,
+    "actual_epochs": 2,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6662,
+        "dev_loss": 0.5758,
+        "gap": -0.0905,
+        "dev_acc": 0.8484,
+        "dev_f1": 0.5546
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5358,
+        "dev_loss": 0.5606,
+        "gap": 0.0248,
+        "dev_acc": 0.8559,
+        "dev_f1": 0.6104
+      }
+    ],
+    "anti_overfit_config": {
+      "label_smoothing": 0.1,
+      "weight_decay": 0.02,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.15,
+      "patience": 2
+    },
+    "per_class_pct": {
+      "CLEAN_0": {
+        "precision": 91.67,
+        "recall": 95.84,
+        "f1": 93.71,
+        "support": 5548
+      },
+      "OFFENSIVE_1": {
+        "precision": 50.21,
+        "recall": 26.58,
+        "f1": 34.76,
+        "support": 444
+      },
+      "HATE_2": {
+        "precision": 57.83,
+        "recall": 54.22,
+        "f1": 55.96,
+        "support": 688
+      }
+    }
+  },
+  {
+    "model_name": "vibert",
+    "model_id": "FPTAI/vibert-base-cased",
+    "accuracy": 0.8766,
+    "precision_macro": 0.6804,
+    "recall_macro": 0.6106,
+    "f1_macro": 0.6398,
+    "f1_weighted": 0.8682,
+    "confusion_matrix": [
+      [
+        5343,
+        89,
+        116
+      ],
+      [
+        208,
+        154,
+        82
+      ],
+      [
+        248,
+        81,
+        359
+      ]
+    ],
+    "training_time_minutes": 5.28,
+    "best_dev_f1": 0.671,
+    "actual_epochs": 2,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5974,
+        "dev_loss": 0.5525,
+        "gap": -0.0449,
+        "dev_acc": 0.8698,
+        "dev_f1": 0.5996
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4676,
+        "dev_loss": 0.5303,
+        "gap": 0.0627,
+        "dev_acc": 0.8754,
+        "dev_f1": 0.671
+      }
+    ],
+    "anti_overfit_config": {
+      "label_smoothing": 0.1,
+      "weight_decay": 0.02,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.15,
+      "patience": 2
+    },
+    "per_class_pct": {
+      "CLEAN_0": {
+        "precision": 92.14,
+        "recall": 96.3,
+        "f1": 94.17,
+        "support": 5548
+      },
+      "OFFENSIVE_1": {
+        "precision": 47.53,
+        "recall": 34.68,
+        "f1": 40.1,
+        "support": 444
+      },
+      "HATE_2": {
+        "precision": 64.45,
+        "recall": 52.18,
+        "f1": 57.67,
+        "support": 688
+      }
+    }
+  },
+  {
+    "model_name": "mbert",
+    "model_id": "bert-base-multilingual-cased",
+    "accuracy": 0.8726,
+    "precision_macro": 0.671,
+    "recall_macro": 0.5941,
+    "f1_macro": 0.6229,
+    "f1_weighted": 0.8624,
+    "confusion_matrix": [
+      [
+        5334,
+        77,
+        137
+      ],
+      [
+        218,
+        127,
+        99
+      ],
+      [
+        263,
+        57,
+        368
+      ]
+    ],
+    "training_time_minutes": 5.96,
+    "best_dev_f1": 0.6465,
+    "actual_epochs": 2,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6128,
+        "dev_loss": 0.5561,
+        "gap": -0.0566,
+        "dev_acc": 0.8537,
+        "dev_f1": 0.631
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5026,
+        "dev_loss": 0.5444,
+        "gap": 0.0418,
+        "dev_acc": 0.8679,
+        "dev_f1": 0.6465
+      }
+    ],
+    "anti_overfit_config": {
+      "label_smoothing": 0.1,
+      "weight_decay": 0.02,
+      "max_grad_norm": 1.0,
+      "warmup_ratio": 0.15,
+      "patience": 2
+    },
+    "per_class_pct": {
+      "CLEAN_0": {
+        "precision": 91.73,
+        "recall": 96.14,
+        "f1": 93.88,
+        "support": 5548
+      },
+      "OFFENSIVE_1": {
+        "precision": 48.66,
+        "recall": 28.6,
+        "f1": 36.03,
+        "support": 444
+      },
+      "HATE_2": {
+        "precision": 60.93,
+        "recall": 53.49,
+        "f1": 56.97,
+        "support": 688
+      }
+    }
+  }
+]

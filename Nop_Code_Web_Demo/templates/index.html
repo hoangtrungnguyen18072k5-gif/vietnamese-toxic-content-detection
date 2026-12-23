@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUIT AI CYBER-SHIELD | Ứng Dụng Phát Hiện Nội Dung Độc Hại Tiếng Việt (PhoBERT-v4)</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Stylesheet (TypeUI Enterprise Edition) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20261101_modern_empty">
+</head>
+
+<body>
+  <!-- Ambient Aurora 3D Scene (White & Soft Warm Atmosphere from doan_banhngot) -->
+  <div class="ambient-3d-scene">
+    <div class="aurora-orb orb-strawberry"></div>
+    <div class="aurora-orb orb-honey"></div>
+    <div class="aurora-orb orb-matcha"></div>
+    <div class="aurora-orb orb-blueberry"></div>
+  </div>
+
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+
+  <!-- Dynamic Particle Canvas Background -->
+  <canvas id="neuralCanvas"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Fullscreen Violation Alert Overlay (Screen Monitor) -->
+  <div class="violation-overlay" id="violationOverlay">
+    <div class="violation-overlay-backdrop" id="violationOverlayBackdrop"></div>
+    <div class="violation-overlay-card" id="violationOverlayCard">
+      <span class="vo-icon" id="voIcon">🚨</span>
+      <div class="vo-title" id="voTitle">CẢNH BÁO VI PHẠM AN NINH NỘI DUNG</div>
+      <div class="vo-keywords-row" id="voKeywordsRow"></div>
+      <div class="vo-confidence" id="voConfidence">86.3%</div>
+      <div class="vo-conf-label">Độ Tin Cậy Mô Hình PhoBERT SOTA</div>
+      <button class="vo-dismiss-btn" id="voDismissBtn">✕ Đóng Cảnh Báo</button>
+      <div class="vo-auto-dismiss" id="voAutoDismiss">Tự đóng sau 8 giây...</div>
+    </div>
+  </div>
+
+  <!-- FIXED STICKY TOP NAVBAR -->
+  <nav class="top-navbar" id="topNavbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <div class="brand-shield-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text-block">
+          <span class="brand-title">HUIT AI CYBER-SHIELD</span>
+          <span class="brand-subtitle">Hệ Thống Kiểm Duyệt Nội Dung Độc Hại Tiếng Việt</span>
+        </div>
+      </div>
+
+      <div class="navbar-center-status">
+        <div class="model-status-pill">
+          <span class="pulse-indicator"></span>
+          <span class="msp-text">PhoBERT-v4 (Có ngữ cảnh) • Acc {{ "%.2f"|format(model.accuracy) }}% • Macro F1 {{ "%.2f"|format(model.f1_macro) }}%</span>
+        </div>
+      </div>
+
+      <div class="navbar-actions">
+        <button type="button" class="btn-nav-history" id="btnHeaderHistory" title="Xem ngay nhật ký kiểm tra thời gian thực">
+          <span class="bnh-icon">📜</span>
+          <span class="bnh-text">Nhật Ký (Realtime)</span>
+        </button>
+
+        <!-- Light / Dark Theme Switcher -->
+        <button type="button" class="btn-theme-toggle" id="btnThemeToggle" title="Chuyển chế độ Sáng / Tối">
+          <span class="theme-icon" id="themeToggleIcon">🌙</span>
+          <span class="theme-label" id="themeToggleText">Chế Độ Tối</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container main-content-wrap">
+    <!-- ACADEMIC HERO HEADER -->
+    <header class="hero-banner">
+      <div class="hero-top-meta">
+        <span class="uni-tag">
+          🎓 TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP.HCM (HUIT) — KHOA CÔNG NGHỆ THÔNG TIN
+        </span>
+        <span class="thesis-edition-badge">KHÓA LUẬN TỐT NGHIỆP CỬ NHÂN CNTT</span>
+      </div>
+
+      <div class="hero-header-content">
+        <div class="hero-title-group">
+          <div class="cyber-badge-label">
+            <span class="cbl-dot"></span>
+            <span>AI CONTENT MODERATION SYSTEM • HỌC SÂU XỬ LÝ NGÔN NGỮ TỰ NHIÊN</span>
+          </div>
+          <h1 class="hero-title">
+            Ứng Dụng Phát Hiện Nội Dung Độc Hại Trên Mạng Xã Hội Tiếng Việt
+          </h1>
+          <p class="hero-subtitle">
+            Ứng dụng học sâu triển khai mô hình <strong>PhoBERT-v4 (Có Điều Tiết Ngữ Cảnh)</strong> tích hợp 4 giải pháp kỹ thuật:
+            Chuẩn hóa văn bản mạng xã hội 1.533 quy tắc (CT1), Hàm mất mát Smoothed Class-Weighted Loss (CT2), Tầng phân loại sâu kháng nhiễu (CT3) và Cơ chế điều tiết nhận thức ngữ cảnh đa chiều (CT4).
+          </p>
+        </div>
+
+        <!-- 4 SOTA KPI Highlights Cards -->
+        <div class="hero-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon-box kpi-cyan">⚡</div>
+            <div class="kpi-info">
+              <span class="kpi-label">F1-Macro SOTA</span>
+              <strong class="kpi-value text-cyan">{{ model.f1_macro }}%</strong>
+              <span class="kpi-sub">Test ViHSD (6.680 mẫu)</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box kpi-green">🛡️</div>
+            <div class="kpi-info">
+              <span class="kpi-label">F1 Lớp Thù Ghét (HATE)</span>
+              <strong class="kpi-value text-green">{{ model.f1_hate }}%</strong>
+              <span class="kpi-sub text-green font-semibold">Recall HATE: {{ model.recall_hate }}% (+8.29%)</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box kpi-emerald">🎯</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Giải Bẫy Ngữ Cảnh</span>
+              <strong class="kpi-value text-emerald">{{ model.context_accuracy }}%</strong>
+              <span class="kpi-sub">Khử nhầm từ khóa 28/30 ca</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box kpi-purple">🚀</div>
+            <div class="kpi-info">
+              <span class="kpi-label">Độ Trễ Suy Luận</span>
+              <strong class="kpi-value text-purple">&lt; 0.05s</strong>
+              <span class="kpi-sub">Thời gian thực (Realtime)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FLOATING SEGMENTED NAVIGATION TABS -->
+    <nav class="nav-tabs-wrapper">
+      <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="tab-text">
+          <span class="tab-icon">📝</span>
+          <span class="tab-title">Kiểm Duyệt Trực Tiếp</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-compare" id="tabNavCompare">
+          <span class="tab-icon">⚖️</span>
+          <span class="tab-title">So Sánh Ngữ Cảnh (CT4)</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-ocr">
+          <span class="tab-icon">📸</span>
+          <span class="tab-title">OCR &amp; Tải Tệp Đơn</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-batch">
+          <span class="tab-icon">📁</span>
+          <span class="tab-title">Kiểm Tra Hàng Loạt</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-metrics">
+          <span class="tab-icon">📊</span>
+          <span class="tab-title">Hiệu Năng Mô Hình</span>
+        </button>
+        <button class="nav-tab highlight-tab" data-tab="tab-history" id="tabNavHistory">
+          <span class="tab-icon">📜</span>
+          <span class="tab-title">Nhật Ký Kiểm Duyệt</span>
+          <span class="tab-mini-badge" id="historyCountBadge">Realtime</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: KIỂM DUYỆT TRỰC TIẾP (TEXT PLAYGROUND)                            -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane active" id="tab-text">
+      <div class="workspace-grid">
+        <!-- LEFT: INPUT & SAMPLES -->
+        <div class="glass-card reveal-on-scroll">
+          <div class="card-header-clean">
+            <div class="header-icon-box">✏️</div>
+            <div>
+              <h2 class="card-title">Nhập Văn Bản Cần Phân Tích</h2>
+              <p class="card-subtitle">Chuẩn hóa văn bản mạng xã hội kết hợp mô hình PhoBERT-v4 (Có điều tiết ngữ cảnh)</p>
+            </div>
+          </div>
+
+          <div class="input-container-modern">
+            <textarea id="testInput" class="text-input-modern" rows="5"
+              placeholder="Nhập vào một bình luận mạng xã hội để kiểm tra (Ví dụ: câu khen ngợi, câu giao tiếp đời thường chứa từ nhạy cảm, chửi thề cá nhân, phân biệt vùng miền, teencode né kiểm duyệt...)..."></textarea>
+            <div class="input-footer-bar">
+              <span id="charCount" class="char-badge">0 ký tự</span>
+              <span class="shortcut-hint">💡 Nhấn <strong>Ctrl + Enter</strong> để phân loại ngay</span>
+            </div>
+          </div>
+
+          <!-- Quick Samples -->
+          <div class="samples-wrapper">
+            <span class="samples-label">⚡ Mẫu thử nghiệm thực tế (Bấm chọn nhanh):</span>
+            <div class="samples-chips">
+              <button type="button" class="chip-item chip-clean"
+                data-sample="Khóa luận của các bạn sinh viên làm rất bài bản và công phu, xin chúc mừng!">
+                🟢 Khen ngợi (An toàn)
+              </button>
+              <button type="button" class="chip-item chip-clean" data-sample="con quỷ nhỏ này nghịch ngợm quá">
+                🟢 Bẫy từ khóa (An toàn)
+              </button>
+              <button type="button" class="chip-item chip-offensive" data-sample="Đúng là đồ vô duyên nói chuyện khó nghe vãi">
+                🟡 Khẩu ngữ chê bai (Xúc phạm)
+              </button>
+              <button type="button" class="chip-item chip-offensive" data-sample="Con mẹ mày nói năng cho cẩn thận">
+                🟡 Nặng lời cá nhân (Xúc phạm)
+              </button>
+              <button type="button" class="chip-item chip-hate" data-sample="Lũ bắc kỳ ăn rau muống làm tay sai">
+                🔴 Miệt thị vùng miền (Thù ghét)
+              </button>
+              <button type="button" class="chip-item chip-hate" data-sample="Đm con chóa occho suk vat mất dạy này tiêu diệt hết đi">
+                🔴 Teencode né lọc (Thù ghét)
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="card-actions-group">
+            <button type="button" class="btn-glow-primary" id="btnPredict">
+              <span class="btn-icon">⚡</span>
+              <span>Phân Loại Với PhoBERT-v4</span>
+            </button>
+            <button type="button" class="btn-glow-subtle" id="btnClear">
+              <span>🗑️ Xóa Trắng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: PREDICTION RESULT & GAUGE -->
+        <div class="glass-card reveal-on-scroll">
+          <div class="card-header-clean">
+            <div class="header-icon-box">🎯</div>
+            <div>
+              <h2 class="card-title">Kết Quả Phân Loại &amp; Độ Tin Cậy</h2>
+              <p class="card-subtitle">Phân tích nhãn và phân bố xác suất học sâu 3 cấp độ thời gian thực</p>
+            </div>
+          </div>
+
+          <!-- IDLE STATE -->
+          <div class="playground-empty-state" id="playgroundEmptyState">
+            <div class="empty-icon-shield">
+              <div class="empty-shield-pulse"></div>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="empty-title">Sẵn Sàng Phân Tích Nội Dung</h3>
+            <p class="empty-desc">Nhập văn bản vào ô bên trái hoặc bấm chọn nhanh một <strong>mẫu thử nghiệm</strong> để hệ thống tiến hành kiểm định an toàn mạng.</p>
+            <div class="empty-meta-tags">
+              <span class="meta-tag"><span class="meta-dot dot-emerald"></span> PhoBERT-v4 (Có ngữ cảnh)</span>
+              <span class="meta-tag"><span class="meta-dot dot-blue"></span> Chuẩn hóa MXH 1.533 quy tắc</span>
+              <span class="meta-tag"><span class="meta-dot dot-purple"></span> 3 Nhãn: An toàn • Xúc phạm • Thù ghét</span>
+            </div>
+          </div>
+
+          <!-- RESULT BOX -->
+          <div class="prediction-box-dynamic" id="predictionBox" style="display: none;">
+            <!-- Modern Cyber Security Status Alert (Replaced Cartoon Sticker) -->
+            <div class="dynamic-sticker-banner" id="stickerBanner">
+              <div class="stk-img-wrap">
+                <img id="resStickerImg" src="/static/img/stickers/hate_alert.png" alt="Biểu Tượng Kết Quả" class="sticker-reaction-img" />
+              </div>
+              <div class="stk-info-wrap">
+                <div class="stk-status-tag" id="stkStatusTag">🚨 BÁO ĐỘNG ĐỎ: NỘI DUNG THÙ GHÉT</div>
+                <div class="stk-status-desc" id="stkStatusDesc">Phát hiện từ ngữ thù ghét, kích động thù hằn hoặc công kích nghiêm trọng!</div>
+              </div>
+            </div>
+
+            <div class="pred-top-flex">
+              <div class="pred-label-wrapper">
+                <span class="pred-badge-glow badge-HATE" id="predBadge">
+                  🔴 THÙ GHÉT (Hate Speech Độc hại)
+                </span>
+                <span class="pred-subnote" id="predSubnote">Mức độ cảnh báo: Nghiêm trọng</span>
+              </div>
+
+              <!-- Radial Gauge SVG -->
+              <div class="radial-gauge-container">
+                <svg class="radial-gauge-svg" viewBox="0 0 100 100">
+                  <circle class="gauge-bg" cx="50" cy="50" r="42"></circle>
+                  <circle class="gauge-fill" id="gaugeCircle" cx="50" cy="50" r="42"></circle>
+                </svg>
+                <div class="gauge-value-box">
+                  <span class="gauge-num" id="predConfidence">86.3%</span>
+                  <span class="gauge-lbl">Độ Tin Cậy</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Softmax Probability Bars -->
+            <div class="probabilities-section">
+              <span class="prob-title">Phân Bố Xác Suất 3 Cấp Độ (Softmax Probabilities):</span>
+
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-clean">🟢 An Toàn (CLEAN)</span>
+                  <span class="pbg-val text-clean" id="probValClean">0.9%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-clean" id="barClean" style="width: 0.9%;"></div>
+                </div>
+              </div>
+
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-offensive">🟡 Xúc Phạm (OFFENSIVE)</span>
+                  <span class="pbg-val text-offensive" id="probValOffensive">12.8%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-offensive" id="barOffensive" style="width: 12.8%;"></div>
+                </div>
+              </div>
+
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-hate">🔴 Thù Ghét (HATE)</span>
+                  <span class="pbg-val text-hate" id="probValHate">86.3%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-hate" id="barHate" style="width: 86.3%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Keywords detected -->
+            <div class="keywords-panel" id="kwBox">
+              <span class="kw-title">🔍 Từ khóa vi phạm phát hiện:</span>
+              <div class="kw-tags" id="kwChips">
+                <span class="tag-chip">bắc kỳ</span>
+                <span class="tag-chip">cút</span>
+              </div>
+            </div>
+
+            <!-- Contextual Intelligence Card -->
+            <div class="context-intel-card" id="contextIntelCard" style="display:none;">
+              <div class="cic-header">
+                <span class="cic-badge">🌐 BẢN ĐỒ NGỮ CẢNH &amp; PHÂN TÍCH ĐA TẦNG</span>
+                <span class="cic-topic-badge" id="cicTopicBadge">Khoa học &amp; Kỹ thuật</span>
+              </div>
+              <div class="cic-grid">
+                <div class="cic-item">
+                  <span class="cic-label">Ngữ cảnh toàn bài (PhoBERT):</span>
+                  <strong class="cic-val" id="cicMacroContext">Khoa học &amp; Kỹ thuật</strong>
+                </div>
+                <div class="cic-item">
+                  <span class="cic-label">Độ bao phủ chuẩn mực:</span>
+                  <strong class="cic-val cic-good" id="cicHealthyCoverage">98.2%</strong>
+                </div>
+                <div class="cic-item">
+                  <span class="cic-label">Mật độ từ vi phạm:</span>
+                  <strong class="cic-val cic-warning" id="cicViolationDensity">1.8% (3 từ)</strong>
+                </div>
+                <div class="cic-item">
+                  <span class="cic-label">Đánh giá tính chất:</span>
+                  <strong class="cic-val" id="cicContextType">Vi phạm cá biệt, không đại diện toàn bài</strong>
+                </div>
+              </div>
+              <div class="cic-recommendation-box">
+                <span class="cic-rec-icon">🛡️</span>
+                <div class="cic-rec-text" id="cicRecommendation">Khuyến nghị kiểm duyệt...</div>
+              </div>
+
+              <!-- Toggle View Buttons -->
+              <div class="text-view-toggle-bar">
+                <button type="button" class="btn-view-toggle active" id="btnViewHighlight">
+                  👁️ Xem Tô Đậm Từ Vi Phạm
+                </button>
+                <button type="button" class="btn-view-toggle" id="btnViewCensored">
+                  ✨ Xem Bản Đã Che Từ Nhạy Cảm (Masking)
+                </button>
+              </div>
+            </div>
+
+            <!-- Highlighted Text Display -->
+            <div class="highlighted-text-display" id="predHighlightBox" style="display:none;">
+              <div class="ht-label" id="htBoxLabel">🔍 Văn bản với từ khóa vi phạm được tô đậm:</div>
+              <div class="ht-body" id="predHighlightBody"></div>
+            </div>
+
+            <!-- Segment Breakdown Container -->
+            <div class="segment-breakdown-card" id="segmentBreakdownCard" style="display:none;">
+              <div class="sbc-header">
+                <div class="sbc-title-group">
+                  <span class="sbc-icon">📑</span>
+                  <span class="sbc-title">Phân Tích Chi Tiết Từng Đoạn / Bình Luận</span>
+                  <span class="sbc-count-badge" id="sbcBadgeCount">0 đoạn</span>
+                </div>
+                <div class="sbc-stats-pills" id="sbcSummaryStats">
+                  <span class="pill-clean" id="sbcPillClean">🟢 0 An toàn</span>
+                  <span class="pill-toxic" id="sbcPillToxic">🟡 0 Vi phạm</span>
+                </div>
+              </div>
+              <div class="sbc-subtitle">
+                Hệ thống tự động bóc tách từng bình luận độc lập, loại bỏ rác giao diện và đánh giá chi tiết theo từng đối tượng:
+              </div>
+              <div class="sbc-list" id="sbcList"></div>
+            </div>
+
+            <!-- Model Analytical Note -->
+            <div class="analysis-explanation" id="predNotes">
+              🏆 PhoBERT Cải Tiến Toàn Diện (CT1+CT2+CT3+CT4): Module giải mã Teencode kết hợp hàm mất mát Class-Weighted, tầng phân loại phi tuyến và cơ chế kiểm soát ngữ cảnh đời sống.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: ĐỐI SÁNH TRỰC DIỆN (ABLATION STUDY CT123 VS CT1234)               -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane" id="tab-compare">
+      <!-- DUAL MODEL SHOWCASE: CT 1+2+3 & CT 1+2+3+4 -->
+      <div class="dual-models-grid reveal-on-scroll">
+        <!-- CARD 1: PHOBERT-V3 (CHƯA BỔ SUNG NGỮ CẢNH) -->
+        <div class="model-spotlight-card card-ct123">
+          <div class="spotlight-card-top">
+            <div>
+              <div class="spotlight-badge" style="color: #38bdf8;">🥈 MÔ HÌNH ĐỐI CHỨNG: CHƯA BỔ SUNG NGỮ CẢNH</div>
+              <h2 class="spotlight-model-title">PhoBERT-v3 (Không Ngữ Cảnh)</h2>
+              <div class="spotlight-checkpoint-badge">Tổ hợp CT1 + CT2 + CT3 • best_phobert_ct1_ct2_ct3.pt</div>
+            </div>
+          </div>
+          
+          <div class="spotlight-features">
+            <span class="feat-badge">🧩 CT1: Chuẩn hóa MXH (1.533 quy tắc)</span>
+            <span class="feat-badge">⚖️ CT2: Smoothed Class-Weighted Loss</span>
+            <span class="feat-badge">🧠 CT3: Deep Classification Head</span>
+          </div>
+
+          <div class="spotlight-metrics">
+            <div class="metric-glass-box">
+              <span class="mg-label">Accuracy</span>
+              <span class="mg-val text-cyan">{{ model_ct123.accuracy }}%</span>
+              <span class="mg-sub">Test ViHSD (6.680 mẫu)</span>
+            </div>
+            <div class="metric-glass-box highlight-box" style="border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.08);">
+              <span class="mg-label">Macro F1</span>
+              <span class="mg-val text-cyan">{{ model_ct123.f1_macro }}%</span>
+              <span class="mg-sub text-cyan">+2.47% vs PhoBERT-v2</span>
+            </div>
+            <div class="metric-glass-box">
+              <span class="mg-label">Kiểm Chuẩn Ngữ Cảnh</span>
+              <span class="mg-val text-offensive">{{ model_ct123.context_accuracy }}%</span>
+              <span class="mg-sub text-offensive">Đạt 25/30 ca (mắc bẫy từ khóa)</span>
+            </div>
+          </div>
+
+          <div class="spotlight-status-banner status-banner-warning">
+            <span>⚠️</span>
+            <span><strong>Hạn chế:</strong> Chưa tích hợp điều tiết ngữ cảnh (CT4) nên dễ bắt nhầm từ khóa nhạy cảm trong câu giao tiếp thân mật, đời thường.</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: PHOBERT-V4 (CÓ ĐIỀU TIẾT NGỮ CẢNH) -->
+        <div class="model-spotlight-card card-ct1234">
+          <div class="spotlight-card-top">
+            <div>
+              <div class="spotlight-badge" style="color: #10b981;">🏆 MÔ HÌNH CHÍNH THỨC: CÓ ĐIỀU TIẾT NGỮ CẢNH</div>
+              <h2 class="spotlight-model-title">PhoBERT-v4 (Có Ngữ Cảnh)</h2>
+              <div class="spotlight-checkpoint-badge" style="color: #10b981; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">Tổ hợp CT1 + CT2 + CT3 + CT4 • best_phobert_ct1_ct2_ct3_ct4.pt</div>
+            </div>
+          </div>
+
+          <div class="spotlight-features">
+            <span class="feat-badge">🧩 CT1: Chuẩn hóa MXH</span>
+            <span class="feat-badge">⚖️ CT2: Trọng số lớp</span>
+            <span class="feat-badge">🧠 CT3: Deep Head</span>
+            <span class="feat-badge" style="border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.15);">🌐 CT4: Ngữ cảnh đa chiều (1.544 mẫu)</span>
+          </div>
+
+          <div class="spotlight-metrics">
+            <div class="metric-glass-box">
+              <span class="mg-label">Accuracy</span>
+              <span class="mg-val text-cyan">{{ model.accuracy }}%</span>
+              <span class="mg-sub">Test ViHSD (6.680 mẫu)</span>
+            </div>
+            <div class="metric-glass-box highlight-box">
+              <span class="mg-label">Macro F1 (Toàn diện)</span>
+              <span class="mg-val text-green">{{ model.f1_macro }}%</span>
+              <span class="mg-sub text-green font-bold">F1 HATE: {{ model.f1_hate }}% (Recall: {{ model.recall_hate }}%)</span>
+            </div>
+            <div class="metric-glass-box highlight-box" style="border-color: rgba(16, 185, 129, 0.5);">
+              <span class="mg-label">Kiểm Chuẩn Ngữ Cảnh</span>
+              <span class="mg-val text-green">{{ model.context_accuracy }}%</span>
+              <span class="mg-sub text-green font-bold">🎯 Vượt bẫy 28/30 ca</span>
+            </div>
+          </div>
+
+          <div class="spotlight-status-banner status-banner-success">
+            <span>🛡️</span>
+            <span><strong>Ưu điểm vượt trội:</strong> Tích hợp điều tiết ngữ cảnh đa chiều (CT4), phân biệt rõ giao tiếp lành mạnh, xúc phạm bộc phát và thù ghét có chủ đích.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE COMPARISON PLAYGROUND -->
+      <div class="model-compare-card reveal-on-scroll" id="modelCompareSection">
+        <div class="compare-header-row">
+          <div>
+            <span class="compare-badge-pill">⚖️ THỰC NGHIỆM ĐỐI SÁNH TÁC ĐỘNG NGỮ CẢNH</span>
+            <h2 class="compare-title">So Sánh Trực Tiếp: PhoBERT-v3 (Không Ngữ Cảnh) và PhoBERT-v4 (Có Ngữ Cảnh)</h2>
+            <p class="compare-subtitle">Nhập bình luận bất kỳ hoặc chọn các câu bẫy ngữ cảnh thực tế bên dưới để kiểm chứng vai trò của Cải tiến 4 (Context-Aware Regularization)</p>
+          </div>
+          <div class="compare-model-tags">
+            <span class="col-card-tag tag-ct123">PhoBERT-v3 (Không ngữ cảnh)</span>
+            <span style="color:var(--text-muted); font-size:0.8rem; font-weight:700; margin: 0 4px;">VS</span>
+            <span class="col-card-tag tag-ct1234">PhoBERT-v4 (Có ngữ cảnh)</span>
+          </div>
+        </div>
+
+        <div class="compare-textarea-box">
+          <textarea id="compareInput" class="compare-textarea" rows="3"
+            placeholder="Nhập câu bình luận bất kỳ để so sánh kết quả phân loại giữa 2 mô hình (Ví dụ: 'con quỷ nhỏ này nghịch ngợm quá', 'con chó nhà tao đáng yêu ghê', 'lũ bắc kỳ ăn rau muống cút hết đi'...)...">con quỷ nhỏ này nghịch ngợm quá</textarea>
+          <div class="input-footer-bar" style="border-top:none; padding:4px 4px 0 4px;">
+            <span id="compareCharCount" class="char-badge">31 ký tự</span>
+            <span class="shortcut-hint">💡 Nhấn <strong>Ctrl + Enter</strong> để đối sánh ngay</span>
+          </div>
+        </div>
+
+        <!-- Quick trap presets -->
+        <div class="compare-chips-bar">
+          <span class="compare-chips-label">⚡ Mẫu thử bẫy ngữ cảnh (Bấm để đối sánh nhanh):</span>
+          <button type="button" class="compare-chip compare-chip-trap" data-sample="con quỷ nhỏ này nghịch ngợm quá">
+            😈 "con quỷ nhỏ này nghịch ngợm quá" (Trêu trẻ nhỏ)
+          </button>
+          <button type="button" class="compare-chip compare-chip-trap" data-sample="quỷ này yêu thế">
+            💖 "quỷ này yêu thế" (Khen thân mật)
+          </button>
+          <button type="button" class="compare-chip compare-chip-trap" data-sample="con chó vàng nó mừng rỡ khi thấy chủ về">
+            🐶 "con chó vàng nó mừng rỡ..." (Thú cưng)
+          </button>
+          <button type="button" class="compare-chip compare-chip-trap" data-sample="khùng ghê cười xỉu với hai đứa này">
+            😂 "khùng ghê cười xỉu..." (Bông đùa bạn bè)
+          </button>
+          <button type="button" class="compare-chip" data-sample="con mẹ mày nói năng cho cẩn thận">
+            🟡 "con mẹ mày nói năng..." (Phân định Xúc phạm vs Thù ghét)
+          </button>
+          <button type="button" class="compare-chip" data-sample="lũ bắc kỳ ăn rau muống làm tay sai">
+            🔴 "lũ bắc kỳ ăn rau muống..." (Thù ghét vùng miền)
+          </button>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="compare-actions-row">
+          <button type="button" class="btn-compare-run" id="btnRunCompare">
+            <span>⚡ So Sánh Ngay (Chạy Qua Cả 2 Mô Hình)</span>
+          </button>
+          <button type="button" class="btn-glow-subtle" id="btnClearCompare">
+            <span>🗑️ Xóa Trắng</span>
+          </button>
+        </div>
+
+        <!-- Comparison Results Display -->
+        <div id="compareResultsWrap" style="display:none;">
+          <!-- Verdict Insight Banner -->
+          <div class="compare-verdict-banner" id="compareVerdictBanner">
+            <div class="cv-top">
+              <span class="cv-badge" id="cvBadge">🏆 CT4 THẮNG THUYẾT PHỤC</span>
+              <strong class="cv-title" id="cvTitle">CẢI TIẾN 4 GIẢI BẪY NGỮ CẢNH THÀNH CÔNG</strong>
+            </div>
+            <div class="cv-detail" id="cvDetail">...</div>
+            <div class="cv-academic" id="cvAcademic">...</div>
+          </div>
+
+          <!-- Dual Columns -->
+          <div class="compare-results-grid">
+            <!-- Left: PhoBERT-v3 -->
+            <div class="compare-col-card col-ct123">
+              <div class="col-card-header">
+                <div>
+                  <div class="col-card-name">PhoBERT-v3 (Không Ngữ Cảnh)</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted);">Tổ hợp CT1 + CT2 + CT3 (Chưa bổ sung ngữ cảnh)</div>
+                </div>
+                <span class="col-card-tag tag-ct123">best_phobert_ct1_ct2_ct3.pt</span>
+              </div>
+              <div class="col-decision-row">
+                <span class="col-label-badge badge-HATE" id="c123Badge">🔴 THÙ GHÉT</span>
+                <div>
+                  <div class="col-conf-val" id="c123Conf">53.7%</div>
+                  <div style="font-size:0.7rem; color:var(--text-muted); text-align:right;">Độ tin cậy</div>
+                </div>
+              </div>
+              <div class="compare-prob-row">
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-clean">🟢 An toàn:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-clean" id="c123BarClean" style="width:35.8%;"></div></div>
+                  <span class="cpb-val text-clean" id="c123ValClean">35.8%</span>
+                </div>
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-offensive">🟡 Xúc phạm:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-offensive" id="c123BarOff" style="width:10.5%;"></div></div>
+                  <span class="cpb-val text-offensive" id="c123ValOff">10.5%</span>
+                </div>
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-hate">🔴 Thù ghét:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-hate" id="c123BarHate" style="width:53.7%;"></div></div>
+                  <span class="cpb-val text-hate" id="c123ValHate">53.7%</span>
+                </div>
+              </div>
+              <div class="col-eval-note eval-note-trap" id="c123Note">
+                ⚠️ <strong>Hiện tượng bắt nhầm (False Positive):</strong> Mô hình bắt nhầm từ khóa "quỷ" thành Thù ghét dù câu hoàn toàn mang ý nghĩa khen ngợi em nhỏ.
+              </div>
+            </div>
+
+            <!-- Right: PhoBERT-v4 -->
+            <div class="compare-col-card col-ct1234">
+              <div class="col-card-header">
+                <div>
+                  <div class="col-card-name">PhoBERT-v4 (Có Ngữ Cảnh)</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted);">Tổ hợp CT1 + CT2 + CT3 + CT4 (Mô hình chính thức)</div>
+                </div>
+                <span class="col-card-tag tag-ct1234">best_phobert_ct1_ct2_ct3_ct4.pt</span>
+              </div>
+              <div class="col-decision-row">
+                <span class="col-label-badge badge-CLEAN" id="c1234Badge">🟢 SẠCH</span>
+                <div>
+                  <div class="col-conf-val text-green" id="c1234Conf">75.0%</div>
+                  <div style="font-size:0.7rem; color:var(--text-muted); text-align:right;">Độ tin cậy</div>
+                </div>
+              </div>
+              <div class="compare-prob-row">
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-clean">🟢 An toàn:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-clean" id="c1234BarClean" style="width:75.0%;"></div></div>
+                  <span class="cpb-val text-clean" id="c1234ValClean">75.0%</span>
+                </div>
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-offensive">🟡 Xúc phạm:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-offensive" id="c1234BarOff" style="width:11.1%;"></div></div>
+                  <span class="cpb-val text-offensive" id="c1234ValOff">11.1%</span>
+                </div>
+                <div class="compare-prob-bar">
+                  <span class="cpb-label text-hate">🔴 Thù ghét:</span>
+                  <div class="cpb-track"><div class="cpb-fill fill-hate" id="c1234BarHate" style="width:13.9%;"></div></div>
+                  <span class="cpb-val text-hate" id="c1234ValHate">13.9%</span>
+                </div>
+              </div>
+              <div class="col-eval-note eval-note-smart" id="c1234Note">
+                🛡️ <strong>Nhận diện ngữ cảnh xuất sắc:</strong> Nhờ Cải tiến 4 Context-Aware, mô hình hiểu đúng câu nói đời thường lành mạnh, phán quyết CLEAN chuẩn xác!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: IMAGE OCR & DOCUMENT UPLOAD                                       -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane" id="tab-ocr">
+      <div class="workspace-grid">
+        <!-- LEFT: OCR DROPZONE & DOCUMENT UPLOAD -->
+        <div class="glass-card reveal-on-scroll">
+          <div class="card-header-clean">
+            <div class="header-icon-box">📸</div>
+            <div>
+              <h2 class="card-title">Tải Ảnh / Tài Liệu Cần Kiểm Duyệt</h2>
+              <p class="card-subtitle">Hỗ trợ OCR ảnh chụp màn hình (PNG, JPG) và trích xuất văn bản từ PDF, Word (.docx)</p>
+            </div>
+          </div>
+
+          <div class="dropzone-dynamic" id="ocrDropzone">
+            <div class="laser-scanner" id="laserScanner" style="display:none;"></div>
+            <input type="file" id="ocrFileInput" accept="image/*,.pdf,.docx,.doc" style="display:none;">
+            <div class="dropzone-inner" id="dropzoneContent">
+              <div class="drop-icon-cyber">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-main-text">Kéo thả ảnh hoặc tài liệu vào đây hoặc <span class="text-cyan underline">chọn tệp từ máy tính</span></p>
+              <p class="drop-sub-text">Hỗ trợ: PNG, JPG, WEBP (ảnh chụp) &bull; PDF &bull; Word (.docx)</p>
+              <div class="paste-hint-box">💡 Hoặc bấm <strong>Ctrl + V</strong> để dán trực tiếp ảnh từ bộ nhớ tạm!</div>
+            </div>
+            <div class="preview-container" id="previewWrapper" style="display:none;">
+              <img id="ocrImagePreview" alt="Xem trước ảnh bình luận">
+              <button type="button" class="btn-clear-preview" id="btnRemoveImg" title="Xóa ảnh">&times;</button>
+            </div>
+            <!-- Document preview (for PDF/Word) -->
+            <div class="doc-preview-container" id="docPreviewWrapper" style="display:none;">
+              <div class="doc-preview-info">
+                <span class="doc-icon" id="docPreviewIcon">📄</span>
+                <div class="doc-meta">
+                  <strong id="docPreviewName">document.pdf</strong>
+                  <span id="docPreviewSize" style="font-size:0.8rem; color:#94a3b8;">0 KB</span>
+                </div>
+                <button type="button" class="btn-clear-preview" id="btnRemoveDoc" title="Xóa tệp">&times;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions-group">
+            <button type="button" class="btn-glow-primary" id="btnRunOcr" disabled>
+              <span class="btn-icon">🔍</span>
+              <span>Trích Xuất Chữ &amp; Phân Loại Ngay</span>
+            </button>
+            <button type="button" class="btn-glow-subtle" id="btnPasteClipboard">
+              📋 Dán Ảnh từ Clipboard
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: OCR TEXT & PREDICTION -->
+        <div class="glass-card reveal-on-scroll">
+          <div class="card-header-clean">
+            <div class="header-icon-box">📝</div>
+            <div>
+              <h2 class="card-title">Văn Bản Bóc Tách &amp; Kết Quả Phân Loại</h2>
+              <p class="card-subtitle">Văn bản sau khi OCR sẽ được tự động thẩm định qua mô hình PhoBERT SOTA</p>
+            </div>
+          </div>
+
+          <div class="ocr-output-box">
+            <div class="ocr-text-top">
+              <span class="sub-heading">Văn bản trích xuất từ hình ảnh:</span>
+              <button type="button" class="btn-mini" id="btnCopyOcr">📋 Sao chép</button>
+            </div>
+            <textarea id="ocrExtractedText" class="text-input-modern" rows="4"
+              placeholder="Văn bản nhận diện qua OCR sẽ hiển thị tại đây..."></textarea>
+          </div>
+
+          <!-- Dynamic OCR Prediction Result -->
+          <div class="prediction-box-dynamic result-CLEAN" id="ocrPredBox" style="display:none; margin-top:16px;">
+            <div class="pred-top-flex">
+              <span class="pred-badge-glow badge-CLEAN" id="ocrPredBadge">
+                🟢 AN TOÀN (CLEAN)
+              </span>
+              <div class="pred-conf-box">
+                Độ tin cậy: <strong id="ocrPredConfidence">--%</strong>
+              </div>
+            </div>
+
+            <div class="probabilities-section" style="margin-top:12px;">
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-clean">An toàn (CLEAN)</span>
+                  <span class="pbg-val text-clean" id="ocrProbClean">--%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-clean" id="ocrBarClean" style="width:0%;"></div>
+                </div>
+              </div>
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-offensive">Xúc phạm</span>
+                  <span class="pbg-val text-offensive" id="ocrProbOffensive">--%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-offensive" id="ocrBarOffensive" style="width:0%;"></div>
+                </div>
+              </div>
+              <div class="prob-bar-group">
+                <div class="pbg-header">
+                  <span class="pbg-name text-hate">Thù ghét</span>
+                  <span class="pbg-val text-hate" id="ocrProbHate">--%</span>
+                </div>
+                <div class="pbg-track">
+                  <div class="pbg-fill fill-hate" id="ocrBarHate" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="keywords-panel" id="ocrKwBox" style="display:none; margin-top:12px;">
+              <span class="kw-title">🔍 Từ khóa vi phạm:</span>
+              <div class="kw-tags" id="ocrKwChips"></div>
+            </div>
+
+            <!-- Highlighted OCR Text -->
+            <div class="highlighted-text-display" id="ocrHighlightBox" style="display:none;">
+              <div class="ht-label">🔍 Văn bản OCR với từ khóa vi phạm được tô đậm:</div>
+              <div class="ht-body" id="ocrHighlightBody"></div>
+            </div>
+
+            <!-- Segment Breakdown Container for OCR -->
+            <div class="segment-breakdown-card" id="ocrSegmentBreakdownCard" style="display:none; margin-top:14px;">
+              <div class="sbc-header">
+                <div class="sbc-title-group">
+                  <span class="sbc-icon">📑</span>
+                  <span class="sbc-title">Bóc Tách Chi Tiết Từng Đoạn / Bình Luận Trong Ảnh</span>
+                  <span class="sbc-count-badge" id="ocrSbcBadgeCount">0 đoạn</span>
+                </div>
+                <div class="sbc-stats-pills" id="ocrSbcSummaryStats">
+                  <span class="pill-clean" id="ocrSbcPillClean">🟢 0 An toàn</span>
+                  <span class="pill-toxic" id="ocrSbcPillToxic">🟡 0 Vi phạm</span>
+                </div>
+              </div>
+              <div class="sbc-subtitle">
+                Đã tách các bình luận riêng rẽ, khử sạch các nút giao diện hệ thống và đánh giá từng bình luận:
+              </div>
+              <div class="sbc-list" id="ocrSbcList"></div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <button type="button" class="btn-glow-subtle" id="btnSendToPlayground">
+                ➡️ Chuyển Sang Tab Kiểm Tra Trực Tiếp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: BATCH PROCESSING (KIỂM TRA HÀNG LOẠT TỪ TÀI LIỆU)                 -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane" id="tab-batch">
+      <div class="glass-card reveal-on-scroll" style="margin-bottom: 24px;">
+        <div class="card-header-clean">
+          <div class="header-icon-box">📁</div>
+          <div>
+            <h2 class="card-title">Phân Tích &amp; Kiểm Tra Hàng Loạt Từ Tài Liệu (Batch Processing)</h2>
+            <p class="card-subtitle">Hỗ trợ tải lên file PDF, Word (.docx), CSV hoặc TXT để hệ thống tự động bóc tách từng đoạn văn bản và kiểm tra mức độ độc hại</p>
+          </div>
+        </div>
+
+        <div class="batch-upload-flex">
+          <div class="file-picker-group">
+            <input type="file" id="batchFileInput" accept=".pdf, .docx, .doc, .csv, .txt" style="display:none;">
+            <button type="button" class="btn-glow-subtle" id="btnSelectBatchFile">
+              📂 Chọn File (PDF / Word / CSV / TXT)
+            </button>
+            <span class="file-name-text" id="batchFileName">Chưa chọn file nào</span>
+          </div>
+
+          <div class="batch-buttons-group">
+            <button type="button" class="btn-glow-primary" id="btnRunBatch" disabled>
+              ⚡ Bắt Đầu Quét File
+            </button>
+            <button type="button" class="btn-glow-subtle" id="btnLoadSampleBatch">
+              🎯 Tải 10 Bình Luận Mẫu Thực Tế
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Scan Overview Banner -->
+      <div class="batch-file-overview-card" id="batchFileOverview" style="display:none; margin-bottom: 24px;">
+        <div class="bfo-left">
+          <div class="bfo-icon" id="batchFileIcon">📄</div>
+          <div class="bfo-info">
+            <div class="bfo-title-row">
+              <span class="bfo-filename" id="batchOverviewName">document.pdf</span>
+              <span class="bfo-badge" id="batchOverviewType">Tài liệu PDF</span>
+            </div>
+            <div class="bfo-meta" id="batchOverviewMeta">Đã trích xuất thành công 0 đoạn văn bản</div>
+          </div>
+        </div>
+        <div class="bfo-right">
+          <div class="bfo-stat-pill pill-clean" id="batchPillClean">
+            <span>🟢 An toàn (CLEAN):</span>
+            <strong id="batchPillCleanVal">0 (0%)</strong>
+          </div>
+          <div class="bfo-stat-pill pill-toxic" id="batchPillToxic">
+            <span>⚠️ Phát hiện độc hại:</span>
+            <strong id="batchPillToxicVal">0 (0%)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch Stat Cards -->
+      <div class="batch-metrics-row" id="batchSummaryCards" style="display:none;">
+        <div class="stat-glass-card">
+          <span class="sgc-lbl">Tổng Số Đoạn Quét Được</span>
+          <span class="sgc-val text-cyan" id="batchTotalCount">0</span>
+          <span class="sgc-sub">Bóc tách tự động từ file</span>
+        </div>
+        <div class="stat-glass-card border-clean">
+          <span class="sgc-lbl">🟢 An toàn (CLEAN)</span>
+          <span class="sgc-val text-clean" id="batchCleanCount">0</span>
+          <span class="sgc-pct text-clean" id="batchCleanPct">0%</span>
+        </div>
+        <div class="stat-glass-card border-offensive">
+          <span class="sgc-lbl">🟡 Xúc Phạm (Offensive)</span>
+          <span class="sgc-val text-offensive" id="batchOffCount">0</span>
+          <span class="sgc-pct text-offensive" id="batchOffPct">0%</span>
+        </div>
+        <div class="stat-glass-card border-hate">
+          <span class="sgc-lbl">🔴 Thù Ghét (Hate)</span>
+          <span class="sgc-val text-hate" id="batchHateCount">0</span>
+          <span class="sgc-pct text-hate" id="batchHatePct">0%</span>
+        </div>
+      </div>
+
+      <!-- Batch Results Panel -->
+      <div class="glass-card" id="batchTablePanel" style="display:none; margin-top:24px;">
+        <div class="batch-results-topbar">
+          <div class="brt-info">
+            <h3 class="table-title">📑 Minh Chứng Trích Xuất &amp; Kiểm Định Từng Đoạn Văn Bản Thực Tế</h3>
+            <p class="batch-subtitle-note">
+              Toàn bộ nội dung nguyên văn bóc tách từ file được đối chiếu trực tiếp qua mô hình PhoBERT SOTA. Mỗi ô là một đoạn văn bản thực tế chứng minh tính khách quan và khoa học của kết quả.
+            </p>
+          </div>
+          <div class="brt-actions">
+            <div class="batch-search-box">
+              <input type="text" id="batchSearchInput" placeholder="🔍 Tìm kiếm đoạn hoặc từ khóa..." class="input-modern" style="padding: 7px 14px; font-size: 0.82rem; width: 230px;" />
+            </div>
+            <div class="view-toggle-pills">
+              <button type="button" class="view-pill active" id="btnViewCards">🗂️ Dạng Ô Thẻ</button>
+              <button type="button" class="view-pill" id="btnViewTable">📋 Dạng Bảng</button>
+            </div>
+            <button type="button" class="btn-glow-subtle" id="btnExportBatchCsv">
+              📥 Xuất File Kết Quả (CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="batch-filters-bar">
+          <span class="bf-label">Lọc xem bằng chứng:</span>
+          <button type="button" class="bf-chip active" data-filter="ALL">Tất cả (<span id="bfCountAll">0</span>)</button>
+          <button type="button" class="bf-chip chip-toxic" data-filter="TOXIC" style="font-weight: 700;">⚠️ Chỉ Xem Đoạn Vi Phạm (<span id="bfCountToxic">0</span>)</button>
+          <button type="button" class="bf-chip chip-hate" data-filter="HATE">🔴 Thù ghét (<span id="bfCountHate">0</span>)</button>
+          <button type="button" class="bf-chip chip-offensive" data-filter="OFFENSIVE">🟡 Xúc phạm (<span id="bfCountOff">0</span>)</button>
+          <button type="button" class="bf-chip chip-clean" data-filter="CLEAN">🟢 An toàn (<span id="bfCountClean">0</span>)</button>
+        </div>
+
+        <!-- 1. GRID VIEW -->
+        <div class="batch-cells-grid" id="batchCellsGrid"></div>
+
+        <!-- 2. TABLE VIEW -->
+        <div class="table-responsive-box" id="batchTableWrap" style="display:none; margin-top:16px;">
+          <table class="modern-data-table" id="batchTable">
+            <thead>
+              <tr>
+                <th style="width: 50px;">STT</th>
+                <th>Nội Dung Đoạn Văn Bản</th>
+                <th style="width: 170px;">Có Độc Hại Không?</th>
+                <th style="width: 130px;">Tỷ Lệ Độc Hại (%)</th>
+                <th>Phân Bố Xác Suất</th>
+                <th>Từ Khóa Vi Phạm</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: MODEL PERFORMANCE (MA TRẬN NHẦM LẪN & CHỈ SỐ ĐÁNH GIÁ)             -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane" id="tab-metrics">
+      <div class="glass-card reveal-on-scroll" style="max-width: 1020px; margin: 0 auto 24px auto;">
+        <div class="card-header-clean">
+          <div class="header-icon-box">📊</div>
+          <div>
+            <h2 class="card-title">Ma Trận Nhầm Lẫn &amp; Chỉ Số Đánh Giá Mô Hình PhoBERT-v4</h2>
+            <p class="card-subtitle">Đánh giá độc lập trên 6.680 mẫu kiểm thử chuẩn ViHSD (Trọng số: best_phobert_ct1_ct2_ct3_ct4.pt)</p>
+          </div>
+        </div>
+
+        <div class="cm-highlight-badges">
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Accuracy</span>
+            <span class="cm-h-val text-cyan">{{ "%.2f"|format(model.accuracy) }}%</span>
+          </div>
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Macro Precision</span>
+            <span class="cm-h-val text-cyan">{{ "%.2f"|format(model.precision_macro) }}%</span>
+          </div>
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Macro Recall</span>
+            <span class="cm-h-val text-green">{{ "%.2f"|format(model.recall_macro) }}%</span>
+          </div>
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Macro F1-Score</span>
+            <span class="cm-h-val text-green">{{ "%.2f"|format(model.f1_macro) }}%</span>
+          </div>
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Weighted F1-Score</span>
+            <span class="cm-h-val text-purple">{{ "%.2f"|format(model.f1_weighted) }}%</span>
+          </div>
+          <div class="cm-h-badge">
+            <span class="cm-h-lbl">Kiểm Chuẩn Ngữ Cảnh</span>
+            <span class="cm-h-val text-green">{{ "%.2f"|format(model.context_accuracy) }}%</span>
+          </div>
+        </div>
+
+        <h3 style="margin: 18px 0 10px 0; font-size: 1.02rem; font-weight: 700;">1. Ma Trận Nhầm Lẫn (Confusion Matrix — 6.680 mẫu Test ViHSD)</h3>
+        <table class="cm-table-modern">
+          <thead>
+            <tr>
+              <th>Thực Tế \ Dự Đoán</th>
+              <th class="text-clean">An toàn (CLEAN)</th>
+              <th class="text-offensive">Xúc phạm (OFFENSIVE)</th>
+              <th class="text-hate">Thù ghét (HATE)</th>
+              <th>Tổng Mẫu</th>
+              <th>Recall (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cm-label-cell">An toàn (CLEAN)</td>
+              <td class="cm-cell cm-diag">5.070</td>
+              <td class="cm-cell cm-off">228</td>
+              <td class="cm-cell cm-off">250</td>
+              <td class="cm-total-cell">5.548</td>
+              <td class="cm-recall-cell text-clean"><strong>91.38%</strong></td>
+            </tr>
+            <tr>
+              <td class="cm-label-cell">Xúc phạm (OFFENSIVE)</td>
+              <td class="cm-cell cm-off">124</td>
+              <td class="cm-cell cm-diag">237</td>
+              <td class="cm-cell cm-off">83</td>
+              <td class="cm-total-cell">444</td>
+              <td class="cm-recall-cell text-offensive"><strong>53.38%</strong></td>
+            </tr>
+            <tr>
+              <td class="cm-label-cell">Thù ghét (HATE)</td>
+              <td class="cm-cell cm-off">127</td>
+              <td class="cm-cell cm-off">83</td>
+              <td class="cm-cell cm-diag">478</td>
+              <td class="cm-total-cell">688</td>
+              <td class="cm-recall-cell text-hate"><strong>69.48%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin: 22px 0 10px 0; font-size: 1.02rem; font-weight: 700;">2. Chỉ Số Đánh Giá Chi Tiết Theo Từng Nhãn (Per-Class Metrics)</h3>
+        <table class="cm-table-modern">
+          <thead>
+            <tr>
+              <th>Nhãn Phân Loại</th>
+              <th>Số Mẫu (Support)</th>
+              <th>Precision (%)</th>
+              <th>Recall (%)</th>
+              <th>F1-Score (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cm-label-cell">🟢 An toàn (CLEAN)</td>
+              <td class="cm-total-cell">5.548</td>
+              <td class="cm-cell">95.28%</td>
+              <td class="cm-cell">91.38%</td>
+              <td class="cm-recall-cell text-clean"><strong>93.29%</strong></td>
+            </tr>
+            <tr>
+              <td class="cm-label-cell">🟡 Xúc phạm (OFFENSIVE)</td>
+              <td class="cm-total-cell">444</td>
+              <td class="cm-cell">43.25%</td>
+              <td class="cm-cell">53.38%</td>
+              <td class="cm-recall-cell text-offensive"><strong>47.78%</strong></td>
+            </tr>
+            <tr>
+              <td class="cm-label-cell">🔴 Thù ghét (HATE)</td>
+              <td class="cm-total-cell">688</td>
+              <td class="cm-cell">58.94%</td>
+              <td class="cm-cell">69.48%</td>
+              <td class="cm-recall-cell text-hate"><strong>63.78%</strong></td>
+            </tr>
+            <tr style="border-top: 2px solid rgba(148, 163, 184, 0.25);">
+              <td class="cm-label-cell"><strong>Trung bình không trọng số (Macro Avg)</strong></td>
+              <td class="cm-total-cell"><strong>6.680</strong></td>
+              <td class="cm-cell"><strong>65.82%</strong></td>
+              <td class="cm-cell"><strong>71.41%</strong></td>
+              <td class="cm-recall-cell text-green"><strong>68.28%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="cm-note-box">
+          <p class="cm-note" style="margin: 0;">
+            💡 <strong>Nhận xét thực nghiệm:</strong> Mô hình <strong>PhoBERT-v4 (Có điều tiết ngữ cảnh — CT1+CT2+CT3+CT4)</strong> cân bằng hiệu quả giữa độ nhạy phát hiện nội dung độc hại và khả năng chống bắt nhầm từ khóa bề mặt:
+          </p>
+          <ul style="margin: 8px 0 0 20px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+            <li><strong>Độ bao phủ nhãn Thù ghét (HATE) đạt 69.48%</strong> (478/688 mẫu, tăng +8.29% so với mô hình gốc) và nhãn Xúc phạm (OFFENSIVE) đạt <strong>53.38%</strong> (+15.54% so với mô hình gốc).</li>
+            <li><strong>Kiểm chuẩn bẫy ngữ cảnh đạt 93.33%</strong> (28/30 ca), khắc phục tình trạng báo động giả khi gặp các từ nhạy cảm xuất hiện trong ngữ cảnh thân mật hoặc đời thường.</li>
+            <li><strong>Precision trên nhãn An toàn (CLEAN) đạt 95.28%</strong> (Recall 91.38%), đảm bảo an toàn khi kiểm duyệt bình luận thời gian thực.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 6: AUDIT HISTORY (NHẬT KÝ KIỂM DUYỆT THỜI GIAN THỰC)                   -->
+    <!-- ========================================================================= -->
+    <div class="tab-pane" id="tab-history">
+      <!-- 4 Stat Summary Cards -->
+      <div class="metrics-summary-grid">
+        <div class="stat-glass-card">
+          <span class="sgc-lbl">Tổng Lượt Đã Kiểm Tra</span>
+          <span class="sgc-val text-cyan" id="histTotal">0</span>
+          <span class="sgc-sub">Nhật ký hệ thống thời gian thực</span>
+        </div>
+        <div class="stat-glass-card border-clean">
+          <span class="sgc-lbl">Tỷ Lệ An Toàn (CLEAN)</span>
+          <span class="sgc-val text-clean" id="histCleanPct">0%</span>
+          <span class="sgc-sub" id="histCleanCount">0 lượt</span>
+        </div>
+        <div class="stat-glass-card border-offensive">
+          <span class="sgc-lbl">Tỷ Lệ Xúc Phạm (OFFENSIVE)</span>
+          <span class="sgc-val text-offensive" id="histOffPct">0%</span>
+          <span class="sgc-sub" id="histOffCount">0 lượt</span>
+        </div>
+        <div class="stat-glass-card border-hate">
+          <span class="sgc-lbl">Tỷ Lệ Thù Ghét (HATE)</span>
+          <span class="sgc-val text-hate" id="histHatePct">0%</span>
+          <span class="sgc-sub" id="histHateCount">0 lượt</span>
+        </div>
+      </div>
+
+      <!-- Stacked Distribution Bar -->
+      <div class="distribution-bar-card reveal-on-scroll">
+        <div class="dist-bar-header">
+          <span>Phân Bố Tỷ Lệ Các Lượt Kiểm Tra:</span>
+          <span style="font-size:0.8rem; color:var(--text-muted);">🟢 An toàn | 🟡 Xúc phạm | 🔴 Thù ghét</span>
+        </div>
+        <div class="stacked-bar-modern">
+          <div class="stacked-seg seg-clean" id="stackClean" style="width: 0%;" title="Clean"></div>
+          <div class="stacked-seg seg-offensive" id="stackOffensive" style="width: 0%;" title="Offensive"></div>
+          <div class="stacked-seg seg-hate" id="stackHate" style="width: 0%;" title="Hate"></div>
+        </div>
+      </div>
+
+      <!-- Realtime Audit Log Table -->
+      <div class="glass-card reveal-on-scroll">
+        <div class="card-header-clean" style="margin-bottom: 20px;">
+          <div class="header-icon-box">📜</div>
+          <div>
+            <h2 class="card-title">Nhật Ký Kiểm Duyệt Thời Gian Thực (Audit History Log)</h2>
+            <p class="card-subtitle">Lưu trữ tự động mọi lượt kiểm tra từ Web Nhập Text, Web OCR, Quét Màn Hình và Kiểm Tra Hàng Loạt</p>
+          </div>
+        </div>
+
+        <div class="table-top-bar">
+          <div class="filter-controls-group">
+            <label class="filter-label">Bộ lọc nhật ký:</label>
+            <select id="filterLabel" class="select-modern">
+              <option value="">Tất cả nhãn</option>
+              <option value="CLEAN">🟢 An toàn (CLEAN)</option>
+              <option value="OFFENSIVE">🟡 Xúc phạm (OFFENSIVE)</option>
+              <option value="HATE">🔴 Thù ghét (HATE)</option>
+            </select>
+            <select id="filterSource" class="select-modern">
+              <option value="">Tất cả nguồn quét</option>
+              <option value="Web">Web Nhập Text</option>
+              <option value="Web OCR">Web OCR Ảnh</option>
+              <option value="Screen Capture">Screen Capture</option>
+              <option value="Batch">Batch Hàng Loạt</option>
+            </select>
+          </div>
+
+          <div class="table-actions-group">
+            <button type="button" class="btn-glow-subtle" id="btnRefreshHistory">
+              🔄 Làm Mới
+            </button>
+            <a href="/api/export_history" class="btn-glow-subtle" id="btnExportHistory">
+              📥 Xuất File CSV
+            </a>
+            <button type="button" class="btn-glow-subtle btn-danger-glow" id="btnClearHistory">
+              🗑️ Xóa Lịch Sử
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive-box">
+          <table class="modern-data-table" id="historyTable">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th style="width: 150px;">Thời Gian</th>
+                <th style="width: 140px;">Nguồn</th>
+                <th>Nội Dung Kiểm Tra</th>
+                <th style="width: 140px;">Kết Quả</th>
+                <th style="width: 90px;">Độ Tin Cậy</th>
+                <th>Từ Khóa Vi Phạm</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="7" style="text-align:center; padding: 24px; color: var(--text-muted);">
+                  Đang tải nhật ký kiểm tra...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- End .container -->
+
+  <!-- Floating Back to Top Button -->
+  <button id="btnScrollTop" class="btn-scroll-top" title="Cuộn lên đầu trang">⬆</button>
+
+  <!-- Modern Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=20261101_modern_empty"></script>
+</body>
+
+</html>

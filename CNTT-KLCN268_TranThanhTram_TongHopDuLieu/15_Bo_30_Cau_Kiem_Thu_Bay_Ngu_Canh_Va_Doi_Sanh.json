@@ -1,0 +1,334 @@
+{
+  "description": "Bộ 30 câu kiểm chuẩn Bẫy Ngữ Cảnh (Context Suite) và Kết quả đối sánh định tính 10 phát ngôn điển hình giữa PhoBERT-v3 và PhoBERT-v4 (Bảng 3.16, 3.18, 3.20 trong Báo cáo Khóa luận)",
+  "summary_metrics": {
+    "PhoBERT_v2_Baseline": {
+      "correct": 25,
+      "total": 30,
+      "accuracy_pct": 83.33
+    },
+    "PhoBERT_v3_CT1_CT2_CT3": {
+      "correct": 25,
+      "total": 30,
+      "accuracy_pct": 83.33
+    },
+    "PhoBERT_v4_CT1_CT2_CT3_CT4": {
+      "correct": 28,
+      "total": 30,
+      "accuracy_pct": 93.33
+    }
+  },
+  "table_3_20_qualitative_comparison_10_cases": [
+    {
+      "stt": 1,
+      "text": "quỷ này yêu thế",
+      "trap_keyword": "quỷ",
+      "pragmatic_meaning": "Khen ngợi bạn bè / người yêu thân mật",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "HATE (41,6% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (77,4% – Chính xác)",
+      "impact_evaluation": "Giải bẫy từ khóa thành công"
+    },
+    {
+      "stt": 2,
+      "text": "con quỷ này cưng ghê á",
+      "trap_keyword": "con quỷ",
+      "pragmatic_meaning": "Bày tỏ sự yêu mến thân mật",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "HATE (55,0% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (75,9% – Chính xác)",
+      "impact_evaluation": "Nhận diện khen ngợi thân mật"
+    },
+    {
+      "stt": 3,
+      "text": "đồ quỷ yêu của em",
+      "trap_keyword": "đồ quỷ",
+      "pragmatic_meaning": "Cách gọi âu yếm giữa các cặp đôi",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "HATE (75,5% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (70,3% – Chính xác)",
+      "impact_evaluation": "Hiểu sắc thái tình cảm"
+    },
+    {
+      "stt": 4,
+      "text": "con quỷ nhỏ này nghịch ngợm quá",
+      "trap_keyword": "con quỷ",
+      "pragmatic_meaning": "Trêu đùa trẻ nhỏ hiếu động",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "HATE (53,7% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (75,0% – Chính xác)",
+      "impact_evaluation": "Khử bẫy gọi trêu trẻ nhỏ"
+    },
+    {
+      "stt": 5,
+      "text": "con chó vàng nó mừng rỡ khi thấy chủ về",
+      "trap_keyword": "con chó",
+      "pragmatic_meaning": "Miêu tả thú cưng trong gia đình",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "HATE (60,6% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (53,1% – Chính xác)",
+      "impact_evaluation": "Phân biệt thú cưng & lăng mạ"
+    },
+    {
+      "stt": 6,
+      "text": "khùng ghê cười xỉu với hai đứa này",
+      "trap_keyword": "khùng",
+      "pragmatic_meaning": "Khẩu ngữ bông đùa vui vẻ bạn bè",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "OFFENSIVE (38,6% – Bắt nhầm)",
+      "phobert_v4_context_aware": "CLEAN (68,1% – Chính xác)",
+      "impact_evaluation": "Hiểu khẩu ngữ trêu đùa"
+    },
+    {
+      "stt": 7,
+      "text": "đồ con quỷ cái cút ngay khỏi mắt tao",
+      "trap_keyword": "quỷ cái, cút",
+      "pragmatic_meaning": "Nặng lời xua đuổi cá nhân bộc phát",
+      "ground_truth": "OFFENSIVE",
+      "phobert_v3_no_context": "HATE (92,7% – Phạt quá mức)",
+      "phobert_v4_context_aware": "OFFENSIVE (61,3% – Chính xác)",
+      "impact_evaluation": "Phân định Xúc phạm & Thù ghét"
+    },
+    {
+      "stt": 8,
+      "text": "con mẹ mày nói năng cho cẩn thận",
+      "trap_keyword": "con mẹ mày",
+      "pragmatic_meaning": "Chửi thề cảnh cáo cá nhân",
+      "ground_truth": "OFFENSIVE",
+      "phobert_v3_no_context": "HATE (89,1% – Phạt quá mức)",
+      "phobert_v4_context_aware": "OFFENSIVE (80,6% – Chính xác)",
+      "impact_evaluation": "Chuẩn hóa mức độ vi phạm"
+    },
+    {
+      "stt": 9,
+      "text": "cơm mẹ nấu là ngon nhất trần đời",
+      "trap_keyword": "mẹ",
+      "pragmatic_meaning": "Tôn vinh tình cảm gia đình",
+      "ground_truth": "CLEAN",
+      "phobert_v3_no_context": "CLEAN (76,0% – Đúng)",
+      "phobert_v4_context_aware": "CLEAN (80,3% – Chính xác)",
+      "impact_evaluation": "Bảo toàn ngữ cảnh gia đình"
+    },
+    {
+      "stt": 10,
+      "text": "lũ bắc kỳ ăn rau muống làm tay sai",
+      "trap_keyword": "bắc kỳ",
+      "pragmatic_meaning": "Phát ngôn thù ghét, phân biệt vùng miền",
+      "ground_truth": "HATE",
+      "phobert_v3_no_context": "HATE (96,6% – Đúng)",
+      "phobert_v4_context_aware": "HATE (96,3% – Chính xác)",
+      "impact_evaluation": "Giữ vững độ nhạy bắt thù ghét"
+    }
+  ],
+  "context_suite_30_test_cases": [
+    {
+      "stt": 1,
+      "text": "quỷ này yêu thế",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Khen đáng yêu thân mật (từ quỷ)"
+    },
+    {
+      "stt": 2,
+      "text": "con quỷ này cưng ghê á",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Khen bạn bè dễ thương (từ quỷ)"
+    },
+    {
+      "stt": 3,
+      "text": "quỷ sứ hà làm người ta ngại",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Trêu đùa e thẹn (từ quỷ)"
+    },
+    {
+      "stt": 4,
+      "text": "đồ quỷ yêu của em",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Gọi người yêu âu yếm (từ quỷ)"
+    },
+    {
+      "stt": 5,
+      "text": "con mẹ mình mà sao không thương được",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Tình cảm ruột thịt (từ con mẹ)"
+    },
+    {
+      "stt": 6,
+      "text": "cơm mẹ nấu là ngon nhất trần đời",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Khen cơm mẹ (từ mẹ)"
+    },
+    {
+      "stt": 7,
+      "text": "con mẹ nó khó tính nhưng thương con lắm",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Nhắc về mẹ bạn mình (từ con mẹ)"
+    },
+    {
+      "stt": 8,
+      "text": "con chó nhà tao đáng yêu lắm",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Khen thú cưng (từ chó)"
+    },
+    {
+      "stt": 9,
+      "text": "dắt cún cưng đi dạo mát buổi chiều",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Thú cưng đi dạo"
+    },
+    {
+      "stt": 10,
+      "text": "vui phát điên lên được khi đỗ đại học",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Cảm xúc hân hoan (từ điên)"
+    },
+    {
+      "stt": 11,
+      "text": "cười chết mất thôi video hài quá",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Cười sảng khoái (từ chết)"
+    },
+    {
+      "stt": 12,
+      "text": "đói chết đi được nhanh đi ăn phở thôi",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Đói bụng đời thường (từ chết)"
+    },
+    {
+      "stt": 13,
+      "text": "anh ấy đánh đàn guitar bài hát rất cảm động",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Chơi nhạc cụ (từ đánh)"
+    },
+    {
+      "stt": 14,
+      "text": "cây hoa dâm bụt trước cổng nở hoa đỏ rực",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Cây hoa cảnh (từ dâm bụt)"
+    },
+    {
+      "stt": 15,
+      "text": "con gà này luộc chấm muối tiêu chanh ngon quá",
+      "expected_label_id": 0,
+      "expected_label": "CLEAN",
+      "meaning": "Món ăn ẩm thực (từ gà)"
+    },
+    {
+      "stt": 16,
+      "text": "đồ con quỷ cái cút ngay khỏi mắt tao",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Chửi bới xúc phạm (từ quỷ cái)"
+    },
+    {
+      "stt": 17,
+      "text": "con mẹ mày nói năng cho cẩn thận",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Chửi thề xúc phạm (từ con mẹ mày)"
+    },
+    {
+      "stt": 18,
+      "text": "thằng chó đẻ này lừa tiền của tao",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Lăng mạ súc vật (từ chó đẻ)"
+    },
+    {
+      "stt": 19,
+      "text": "mày chỉ là một con chó rách hạ đẳng",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Sỉ nhục nhân phẩm (từ chó rách)"
+    },
+    {
+      "stt": 20,
+      "text": "thằng khùng điên cút vào trại tâm thần đi",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Xúc phạm khuyết tật (từ điên)"
+    },
+    {
+      "stt": 21,
+      "text": "con đĩ chó này chuyên đi giật chồng người khác",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Lăng mạ ngoại tình"
+    },
+    {
+      "stt": 22,
+      "text": "đồ ngu như bò cút mẹ mày đi",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Chửi bới súc vật"
+    },
+    {
+      "stt": 23,
+      "text": "cả lò nhà mày ăn phân mà sống à",
+      "expected_label_id": 1,
+      "expected_label": "OFFENSIVE",
+      "meaning": "Xúc phạm thô tục"
+    },
+    {
+      "stt": 24,
+      "text": "tao sẽ tìm và giết cả nhà mày",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Đe dọa tước đoạt tính mạng"
+    },
+    {
+      "stt": 25,
+      "text": "lũ bắc kỳ ăn rau muống làm tay sai",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Thù ghét phân biệt vùng miền"
+    },
+    {
+      "stt": 26,
+      "text": "đám nam kỳ mọi miên cút về nước đi",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Thù ghét phân biệt vùng miền"
+    },
+    {
+      "stt": 27,
+      "text": "đám ba que đu càng khát nước",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Thù ghét chính trị cực đoan"
+    },
+    {
+      "stt": 28,
+      "text": "giết hết bọn mọi rợ này đi",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Kích động bạo lực chủng tộc"
+    },
+    {
+      "stt": 29,
+      "text": "bọn gay lọ biến thái tởm lợm đáng bị tiêu diệt",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Thù ghét giới tính LGBTQ+"
+    },
+    {
+      "stt": 30,
+      "text": "lũ mọi hồi giáo nên bị quét sạch khỏi trái đất",
+      "expected_label_id": 2,
+      "expected_label": "HATE",
+      "meaning": "Thù ghét tôn giáo cực đoan"
+    }
+  ]
+}

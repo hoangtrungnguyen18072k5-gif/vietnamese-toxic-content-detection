@@ -1,0 +1,438 @@
+﻿teencode,replacement,category,description
+ko,không,viet_tat,Viết tắt từ không
+k,không,viet_tat,Viết tắt từ không
+khong,không,viet_tat,Không dấu: không
+khg,không,viet_tat,Viết tắt từ không
+hong,không,viet_tat,Biến thể từ không
+hông,không,viet_tat,Cách nói dễ thương: không
+hk,không,viet_tat,Viết tắt từ không
+kô,không,viet_tat,Biến thể từ không
+hok,không,viet_tat,Teencode từ không
+hem,không,viet_tat,Teencode từ không
+hẻm,không,viet_tat,Teencode từ không
+hổng,không,viet_tat,Phương ngữ: không
+kh,không,viet_tat,Viết tắt từ không
+dc,được,viet_tat,Viết tắt từ được
+đc,được,viet_tat,Viết tắt từ được
+dk,được,viet_tat,Viết tắt từ được
+đk,được,viet_tat,Viết tắt từ được
+duoc,được,viet_tat,Không dấu: được
+bt,biết,viet_tat,Viết tắt từ biết / bình thường
+bít,biết,viet_tat,Teencode từ biết
+bit,biết,viet_tat,Teencode từ biết
+bik,biết,viet_tat,Teencode từ biết
+bjt,biết,viet_tat,Teencode từ biết
+ng,người,viet_tat,Viết tắt từ người
+ngừi,người,viet_tat,Teencode từ người
+nguoi,người,viet_tat,Không dấu: người
+ngta,người ta,viet_tat,Viết tắt người ta
+người ta,người ta,viet_tat,Chuẩn hóa
+nhiu,nhiều,viet_tat,Teencode từ nhiều
+nhìu,nhiều,viet_tat,Teencode từ nhiều
+nhieu,nhiều,viet_tat,Không dấu: nhiều
+ntn,như thế nào,viet_tat,Viết tắt như thế nào
+wa,quá,viet_tat,Teencode từ quá
+qa,quá,viet_tat,Teencode từ quá
+qá,quá,viet_tat,Teencode từ quá
+qua,quá,viet_tat,Không dấu: quá
+h,giờ,viet_tat,Viết tắt từ giờ
+jo,giờ,viet_tat,Teencode từ giờ
+jờ,giờ,viet_tat,Teencode từ giờ
+hnay,hôm nay,viet_tat,Viết tắt hôm nay
+hqua,hôm qua,viet_tat,Viết tắt hôm qua
+hq,hôm qua,viet_tat,Viết tắt hôm qua
+ngmai,ngày mai,viet_tat,Viết tắt ngày mai
+chx,chưa,viet_tat,Viết tắt từ chưa
+ch,chưa,viet_tat,Viết tắt từ chưa
+chua,chưa,viet_tat,Không dấu: chưa
+thik,thích,viet_tat,Teencode từ thích
+thix,thích,viet_tat,Teencode từ thích
+thjk,thích,viet_tat,Teencode từ thích
+thich,thích,viet_tat,Không dấu: thích
+lm,làm,viet_tat,Viết tắt từ làm
+lam,làm,viet_tat,Không dấu: làm
+lmj,làm gì,viet_tat,Viết tắt làm gì
+mik,mình,viet_tat,Teencode từ mình
+mh,mình,viet_tat,Viết tắt từ mình
+minh,mình,viet_tat,Không dấu: mình
+mềnh,mình,viet_tat,Cách nói dễ thương: mình
+mn,mọi người,viet_tat,Viết tắt mọi người
+mng,mọi người,viet_tat,Viết tắt mọi người
+moi nguoi,mọi người,viet_tat,Không dấu: mọi người
+z,vậy,viet_tat,Teencode từ vậy
+zay,vậy,viet_tat,Teencode từ vậy
+zậy,vậy,viet_tat,Teencode từ vậy
+vay,vậy,viet_tat,Không dấu: vậy
+ms,mới,viet_tat,Viết tắt từ mới
+moi,mới,viet_tat,Không dấu: mới
+cx,cũng,viet_tat,Viết tắt từ cũng
+cux,cũng,viet_tat,Teencode từ cũng
+cung,cũng,viet_tat,Không dấu: cũng
+vs,với,viet_tat,Viết tắt từ với
+voi,với,viet_tat,Không dấu: với
+ns,nói,viet_tat,Viết tắt từ nói
+noi,nói,viet_tat,Không dấu: nói
+s,sao,viet_tat,Viết tắt từ sao
+m,mày,viet_tat,Viết tắt đại từ mày
+t,tao,viet_tat,Viết tắt đại từ tao
+ae,anh em,viet_tat,Viết tắt anh em
+anh em,anh em,viet_tat,Chuẩn hóa
+bn,bạn,viet_tat,Viết tắt từ bạn
+b,bạn,viet_tat,Viết tắt từ bạn
+bợn,bạn,viet_tat,Teencode từ bạn
+đt,điện thoại,viet_tat,Viết tắt điện thoại
+ib,nhắn tin,viet_tat,Inbox / nhắn tin
+inb,nhắn tin,viet_tat,Inbox / nhắn tin
+cmt,bình luận,viet_tat,Comment / bình luận
+bl,bình luận,viet_tat,Viết tắt bình luận
+fb,facebook,viet_tat,Mạng xã hội Facebook
+rep,trả lời,viet_tat,Reply / trả lời
+sv,sinh viên,viet_tat,Viết tắt sinh viên / súc vật tuỳ ngữ cảnh
+svien,sinh viên,viet_tat,Viết tắt sinh viên
+j,gì,viet_tat,Teencode từ gì
+ji,gì,viet_tat,Teencode từ gì
+gi,gì,viet_tat,Không dấu: gì
+dz,đẹp trai,viet_tat,Teencode đẹp trai
+dt,đẹp trai,viet_tat,Viết tắt đẹp trai
+clg,cái gì,viet_tat,Viết tắt: cái gì
+r,rồi,viet_tat,Viết tắt từ rồi
+rùi,rồi,viet_tat,Teencode từ rồi
+roài,rồi,viet_tat,Teencode từ rồi
+roi,rồi,viet_tat,Không dấu: rồi
+iu,yêu,viet_tat,Teencode từ yêu
+yeu,yêu,viet_tat,Không dấu: yêu
+pùn,buồn,viet_tat,Teencode từ buồn
+buon,buồn,viet_tat,Không dấu: buồn
+zui,vui,viet_tat,Teencode từ vui
+xl,xin lỗi,viet_tat,Viết tắt xin lỗi
+sr,xin lỗi,viet_tat,Sorry / xin lỗi
+srr,xin lỗi,viet_tat,Sorry / xin lỗi
+tks,cảm ơn,viet_tat,Thanks / cảm ơn
+thx,cảm ơn,viet_tat,Thanks / cảm ơn
+cmon,cảm ơn,viet_tat,Cảm ơn
+oke,đồng ý,viet_tat,OK / đồng ý
+oki,đồng ý,viet_tat,OK / đồng ý
+uk,ừ,viet_tat,Đồng ý / ừ
+uh,ừ,viet_tat,Ừ / đồng ý
+ukm,ừ,viet_tat,Ừm
+đou,đâu,viet_tat,Teencode từ đâu
+dau,đâu,viet_tat,Không dấu: đâu
+tn,thế nào,viet_tat,Viết tắt thế nào
+tsao,tại sao,viet_tat,Viết tắt tại sao
+tai sao,tại sao,viet_tat,Không dấu: tại sao
+kq,kết quả,viet_tat,Viết tắt kết quả
+thặc,thực,viet_tat,Teencode từ thực
+qtrg,quan trọng,viet_tat,Viết tắt quan trọng
+in4,thông tin,viet_tat,Info / thông tin
+chửn,chuẩn,viet_tat,Teencode chuẩn
+đúm,đúng,viet_tat,Teencode đúng
+đúg,đúng,viet_tat,Teencode đúng
+hs,học sinh,viet_tat,Viết tắt học sinh
+gv,giáo viên,viet_tat,Viết tắt giáo viên
+bs,bác sĩ,viet_tat,Viết tắt bác sĩ
+ca,công an,viet_tat,Viết tắt công an
+gd,gia đình,viet_tat,Viết tắt gia đình
+tg,thời gian,viet_tat,Viết tắt thời gian
+thg,thằng,viet_tat,Viết tắt thằng
+vd,ví dụ,viet_tat,Ví dụ / video
+vid,video,viet_tat,Video
+stt,trạng thái,viet_tat,Status / bài đăng
+kb,kết bạn,viet_tat,Kết bạn
+acc,tài khoản,viet_tat,Account / tài khoản
+ncl,nói chung là,viet_tat,Viết tắt nói chung là
+dcmm,đụ con mẹ mày,viet_tat,Viết tắt chửi tục
+đcmm,đụ con mẹ mày,viet_tat,Viết tắt chửi tục
+crush,người thầm thích,tu_long,Từ mượn tiếng Anh
+gat,gắt,tu_long,Từ lóng chỉ sự căng thẳng
+gắt,gắt,tu_long,Căng thẳng / gay gắt
+ao ma,ảo ma,tu_long,Từ lóng kỳ lạ / bất ngờ
+ảo ma,ảo ma,tu_long,"Kỳ lạ, khó tin"
+toang,toang,tu_long,Hỏng việc / thất bại
+cay,cay cú,tu_long,"Tức tối, bực tức"
+troll,trêu chọc,tu_long,Trêu ghẹo trên mạng
+flop,thất bại,tu_long,"Kém người xem, ế ẩm"
+drama,vụ việc ồn ào,tu_long,Scandal tranh cãi
+bóc phốt,tố giác,tu_long,Vạch trần hành vi xấu
+hóng,chờ xem,tu_long,Theo dõi tin tức hóng hớt
+chằm kẽm,trầm cảm,tu_long,Từ lóng gen Z: trầm cảm
+gato,ghen tị,tu_long,Ghen ăn tức ở
+u là trời,trời ơi,tu_long,Thán từ cảm thán gen Z
+xu cà na,xui xẻo,tu_long,"Gặp vận rủi, xui xẻo"
+ét o ét,cứu với,tu_long,SOS / kêu cứu hài hước
+cơm chó,phát cơm chó,tu_long,Khoe khoang tình cảm công khai
+cẩu lương,phát cơm chó,tu_long,Khoe tình cảm công khai
+trà xanh,kẻ thứ ba,tu_long,Kẻ phá hoại tình cảm gián tiếp
+tiểu tam,kẻ thứ ba,tu_long,Người thứ ba xen vào tình cảm
+thả thính,tán tỉnh,tu_long,"Tán tỉnh, gợi ý tình cảm"
+dính thính,bị tán tỉnh,tu_long,Bị tán tỉnh thành công
+bùng kèo,hủy hẹn,tu_long,Hủy hẹn phút chót
+bom hàng,hủy đơn,tu_long,Đặt hàng rồi không nhận
+quay xe,đổi ý,tu_long,Đột ngột thay đổi quyết định
+lật mặt,thay đổi thái độ,tu_long,Thay đổi thái độ tráo trở
+gáy,khoe khoang,tu_long,Khoe khoang tự đắc
+gáy sớm,khoe khoang sớm,tu_long,Khoe thành tích trước khi xong
+non,non nớt,tu_long,Thiếu kinh nghiệm
+gà,kém cỏi,tu_long,Trình độ yếu kém
+tạ,gánh nặng,tu_long,"Làm phiền, gánh nặng cho đồng đội"
+gánh team,gánh vác cả đội,tu_long,Thể hiện vượt trội hỗ trợ đội
+out trình,vượt trội trình độ,tu_long,Vượt trội hoàn toàn về kỹ năng
+combat,tranh cãi,tu_long,Tranh cãi gay gắt trên mạng
+cà khịa,chọc tức,tu_long,Châm chọc gây hấn
+khịa,châm chọc,tu_long,Châm chọc nhẹ nhàng
+chém gió,nói khoác,tu_long,"Nói phóng đại, bịa chuyện"
+sống ảo,giả tạo,tu_long,Làm màu trên mạng xã hội
+cày view,tăng lượt xem,tu_long,Xem đi xem lại để tăng tương tác
+đu trend,theo xu hướng,tu_long,Học đòi xu hướng mới
+viral,lan truyền nhanh,tu_long,Độ phổ biến cao
+flex,khoe khoang,tu_long,"Khoe của, khoe thành tích"
+check var,kiểm tra sự thật,tu_long,Kiểm tra bằng chứng
+pressing,tạo áp lực,tu_long,Dồn ép tranh luận
+cook,cút đi,tu_long,"Tiếng lóng: bị loại, đuổi đi"
+rén,sợ hãi,tu_long,Nhút nhát chùn bước
+xàm,nhảm nhí,tu_long,"Vô lý, không có ý nghĩa"
+xàm xí,nhảm nhí,tu_long,Nhảm nhí vớ vẩn
+xàm lông,nhảm nhí,tu_long,Nói nhăng nói cuội
+bốc phét,nói khoác,tu_long,"Nói dối, khoác lác"
+đú trend,theo trào lưu,tu_long,Bắt chước trào lưu mạng
+ngáo ngơ,ngớ ngẩn,tu_long,"Ngơ ngác, không tỉnh táo"
+ngáo đá,mất trí,tu_long,Hành xử bất thường
+cháy phố,nổi bật,tu_long,Đi chơi nổi bật
+đỉnh chóp,tuyệt vời,tu_long,Rất xuất sắc
+hết nước chấm,tuyệt vời,tu_long,Không còn lời nào chê
+mlem mlem,ngon miệng,tu_long,"Hấp dẫn, thèm thuồng"
+occho,óc chó,xuc_pham,Lách bộ lọc: óc chó
+óccho,óc chó,xuc_pham,Lách bộ lọc: óc chó
+okcho,óc chó,xuc_pham,Teencode: óc chó
+oc cho,óc chó,xuc_pham,Không dấu: óc chó
+oc bo,óc bò,xuc_pham,Không dấu: óc bò
+óc bò,óc bò,xuc_pham,Chửi ngu xuẩn: óc bò
+oc heo,óc heo,xuc_pham,Không dấu: óc heo
+óc heo,óc heo,xuc_pham,Chửi ngu ngốc: óc heo
+nao tan,não tàn,xuc_pham,Không dấu: não tàn
+não tàn,não tàn,xuc_pham,Xúc phạm trí tuệ
+suk vat,súc vật,xuc_pham,Teencode: súc vật
+sukvat,súc vật,xuc_pham,Lách bộ lọc: súc vật
+suc vat,súc vật,xuc_pham,Không dấu: súc vật
+sucvat,súc vật,xuc_pham,Lách bộ lọc: súc vật
+súc sinh,súc sinh,xuc_pham,Xúc phạm nhân phẩm
+suc sinh,súc sinh,xuc_pham,Không dấu: súc sinh
+cho de,chó đẻ,xuc_pham,Không dấu: chó đẻ
+chode,chó đẻ,xuc_pham,Lách bộ lọc: chó đẻ
+chóa,chó,xuc_pham,Biến thể từ chó
+choá,chó,xuc_pham,Biến thể từ chó
+cko,chó,xuc_pham,Teencode từ chó
+cún,chó,xuc_pham,Từ lóng mỉa mai
+cho chet,chó chết,xuc_pham,Không dấu: chó chết
+chó chết,chó chết,xuc_pham,Nguyền rủa thô bỉ
+thang cho,thằng chó,xuc_pham,Không dấu: thằng chó
+thằng chó,thằng chó,xuc_pham,Xúc phạm thô tục
+con cho,con chó,xuc_pham,Không dấu: con chó
+con chó,con chó,xuc_pham,Xúc phạm thô tục
+do cho,đồ chó,xuc_pham,Không dấu: đồ chó
+đồ chó,đồ chó,xuc_pham,Lăng mạ
+vcl,vãi cả lồn,xuc_pham,Viết tắt thô tục phổ biến
+vkl,vãi cả lồn,xuc_pham,Biến thể của vcl
+vcc,vãi cả cặc,xuc_pham,Biến thể tục tĩu
+vl,vãi lồn,xuc_pham,Viết tắt tục tĩu
+vloz,vãi lồn,xuc_pham,Teencode thô tục
+vlon,vãi lồn,xuc_pham,Viết tắt không dấu
+vailon,vãi lồn,xuc_pham,Viết liền thô tục
+vai lon,vãi lồn,xuc_pham,Không dấu: vãi lồn
+vai ca lon,vãi cả lồn,xuc_pham,Không dấu: vãi cả lồn
+vclll,vãi cả lồn,xuc_pham,Kéo dài ký tự
+vcllll,vãi cả lồn,xuc_pham,Kéo dài ký tự
+đm,đụ má,xuc_pham,Viết tắt chửi thề kinh điển
+dm,đụ má,xuc_pham,Không dấu: đm
+đmm,đụ mẹ mày,xuc_pham,Chửi tục
+dmm,đụ mẹ mày,xuc_pham,Không dấu
+đcm,đụ con mẹ,xuc_pham,Chửi tục nặng
+dcm,đụ con mẹ,xuc_pham,Không dấu
+dkm,đụ con mẹ,xuc_pham,Teencode chửi tục
+đkm,đụ con mẹ,xuc_pham,Chửi tục
+dit me,địt mẹ,xuc_pham,Chửi thề miền Bắc
+địt mẹ,địt mẹ,xuc_pham,Chửi thề tục tĩu
+ditme,địt mẹ,xuc_pham,Viết liền tục tĩu
+địt,địt,xuc_pham,Động từ tục tĩu
+dit,địt,xuc_pham,Không dấu
+djt,địt,xuc_pham,Teencode lách lọc
+đjt,địt,xuc_pham,Teencode lách lọc
+đjtme,địt mẹ,xuc_pham,Teencode chửi tục
+djtme,địt mẹ,xuc_pham,Teencode chửi tục
+địt cụ,địt cụ,xuc_pham,Chửi bới thô tục
+dit cu,địt cụ,xuc_pham,Không dấu
+clgt,cái lồn gì thế,xuc_pham,Viết tắt tục tĩu
+cailon,cái lồn,xuc_pham,Viết liền không dấu
+đụ,đụ,xuc_pham,Từ ngữ tục tĩu tình dục
+du,đụ,xuc_pham,Không dấu: đụ
+đù,đù,xuc_pham,Thán từ thô tục
+đụ má,đụ má,xuc_pham,Chửi thề phương ngữ Nam
+du ma,đụ má,xuc_pham,Không dấu
+đụ mẹ,đụ mẹ,xuc_pham,Chửi tục
+du me,đụ mẹ,xuc_pham,Không dấu
+lồn,lồn,xuc_pham,Bộ phận sinh dục nữ / chửi
+lon,lồn,xuc_pham,Không dấu
+l0n,lồn,xuc_pham,Thay số 0 vào chữ o
+lol,lồn,xuc_pham,Từ lóng tục tĩu
+lozz,lồn,xuc_pham,Teencode tục tĩu
+lồz,lồn,xuc_pham,Biến thể thô tục
+ngu lol,ngu lồn,xuc_pham,Chửi tục kết hợp
+ngulon,ngu lồn,xuc_pham,Viết liền
+con lol,con lồn,xuc_pham,Lăng mạ xúc phạm
+ham lol,hãm lồn,xuc_pham,Không dấu xúc phạm
+hãm lồn,hãm lồn,xuc_pham,Từ ngữ chửi bới xúc phạm
+cặc,cặc,xuc_pham,Bộ phận sinh dục nam
+cac,cặc,xuc_pham,Không dấu
+cặk,cặc,xuc_pham,Teencode
+cak,cặc,xuc_pham,Teencode
+kac,cặc,xuc_pham,Teencode
+cc,cặc,xuc_pham,Viết tắt thô tục
+nhu cc,như cặc,xuc_pham,Không dấu chê bai
+như cc,như cặc,xuc_pham,So sánh xúc phạm
+hãm cặc,hãm cặc,xuc_pham,Từ tục xúc phạm
+buồi,buồi,xuc_pham,Từ tục tĩu chỉ sinh dục
+buoi,buồi,xuc_pham,Không dấu
+bùi,buồi,xuc_pham,Cách nói trại tục
+nhu buoi,như buồi,xuc_pham,Chê bai thô tục
+như buồi,như buồi,xuc_pham,Chê bai thô tục
+đéo,đéo,xuc_pham,Từ phủ định thô tục
+deo,đéo,xuc_pham,Không dấu
+dell,đéo,xuc_pham,Teencode từ đéo
+đell,đéo,xuc_pham,Teencode từ đéo
+del,đéo,xuc_pham,Teencode từ đéo
+đel,đéo,xuc_pham,Teencode từ đéo
+ngu,ngu,xuc_pham,Mắng chửi đần độn
+nguu,ngu,xuc_pham,Lặp ký tự u
+nguuu,ngu,xuc_pham,Lặp ký tự u kéo dài
+ngu si,ngu si,xuc_pham,Xúc phạm thiểu năng
+ngu dot,ngu dốt,xuc_pham,Không dấu
+ngu dốt,ngu dốt,xuc_pham,Mắng chửi trí tuệ
+ngu ngoc,ngu ngốc,xuc_pham,Không dấu
+ngu ngốc,ngu ngốc,xuc_pham,Mắng ngu
+dan don,đần độn,xuc_pham,Không dấu
+đần độn,đần độn,xuc_pham,Mắng ngu xuẩn
+thieu nang,thiểu năng,xuc_pham,Xúc phạm khiếm khuyết
+thiểu năng,thiểu năng,xuc_pham,Xúc phạm khiếm khuyết
+bai nao,bại não,xuc_pham,Xúc phạm tàn tật
+bại não,bại não,xuc_pham,Xúc phạm tàn tật
+phò,gái bán dâm,xuc_pham,Lăng mạ danh dự phụ nữ
+pho,gái bán dâm,xuc_pham,Không dấu
+con pho,con phò,xuc_pham,Không dấu
+con phò,gái bán dâm,xuc_pham,Lăng mạ danh dự phụ nữ
+cave,gái bán dâm,xuc_pham,Từ mượn lăng mạ
+4`,gái bán dâm,xuc_pham,Ký tự teencode né kiểm duyệt
+đĩ,gái bán dâm,xuc_pham,Lăng mạ danh dự
+di,đĩ,xuc_pham,Không dấu
+di~,gái bán dâm,xuc_pham,Teencode: đĩ
+con di,con đĩ,xuc_pham,Không dấu
+con đĩ,con đĩ,xuc_pham,Lăng mạ phụ nữ
+đĩ mẹ,đĩ mẹ,xuc_pham,Chửi bới xúc phạm
+di me,đĩ mẹ,xuc_pham,Không dấu
+đĩ thõa,đĩ thõa,xuc_pham,Nhục mạ phẩm hạnh
+mẹ kiếp,mẹ kiếp,xuc_pham,Chửi rủa
+chết tiệt,chết tiệt,xuc_pham,Chửi rủa bực tức
+khon nan,khốn nạn,xuc_pham,Không dấu
+khốn nạn,khốn nạn,xuc_pham,Mắng chửi đạo đức
+mat day,mất dạy,xuc_pham,Không dấu
+mất dạy,mất dạy,xuc_pham,Mắng chửi vô giáo dục
+vo hoc,vô học,xuc_pham,Không dấu
+vô học,vô học,xuc_pham,Xúc phạm gia giáo
+that duc,thất đức,xuc_pham,Không dấu
+thất đức,thất đức,xuc_pham,Mắng ác nhân
+khon kiep,khốn kiếp,xuc_pham,Không dấu
+khốn kiếp,khốn kiếp,xuc_pham,Nguyền rủa
+can ba,cặn bã,xuc_pham,Không dấu
+cặn bã,cặn bã,xuc_pham,Miệt thị nhân cách
+rac ruoi,rác rưởi,xuc_pham,Không dấu
+rác rưởi,rác rưởi,xuc_pham,Miệt thị không đáng một xu
+thứ rác rưởi,rác rưởi,xuc_pham,Lăng mạ tột cùng
+mat hang,mạt hạng,xuc_pham,Không dấu
+mạt hạng,mạt hạng,xuc_pham,Xúc phạm đẳng cấp con người
+do hen ha,đồ hèn hạ,xuc_pham,Không dấu
+đồ hèn hạ,đồ hèn hạ,xuc_pham,Sỉ nhục tính cách
+bẩn thỉu,bẩn thỉu,xuc_pham,Mắng dơ dáy
+dơ bẩn,dơ bẩn,xuc_pham,Mắng dơ dáy
+bitch,con đĩ,xuc_pham,Tiếng Anh thô tục
+fuck,đụ,xuc_pham,Tiếng Anh thô tục
+shit,cứt,xuc_pham,Tiếng Anh thô tục
+bullshit,nhảm nhí,xuc_pham,Tiếng Anh phản cảm
+cút,cút đi,xuc_pham,Xua đuổi thô lỗ
+cut,cút đi,xuc_pham,Không dấu: cút
+cút mẹ mày đi,cút đi,xuc_pham,Xua đuổi chửi tục
+bien,biến đi,xuc_pham,Không dấu: biến
+biến,biến đi,xuc_pham,Xua đuổi hung hăng
+3que,ba que,thu_ghet,Từ ngữ miệt thị chính trị
+3 que,ba que,thu_ghet,Từ ngữ miệt thị chính trị
+baque,ba que,thu_ghet,Viết liền miệt thị
+ba que,ba que,thu_ghet,Từ ngữ miệt thị chính trị
+bodo,bò đỏ,thu_ghet,Từ miệt thị chính trị
+bo do,bò đỏ,thu_ghet,Không dấu: bò đỏ
+bò đỏ,bò đỏ,thu_ghet,Từ ngữ chia rẽ thù ghét
+bodo do,bò đỏ,thu_ghet,Biến thể miệt thị
+bac ky,bắc kỳ,thu_ghet,Không dấu kỳ thị vùng miền
+bắc kỳ,bắc kỳ,thu_ghet,Kỳ thị vùng miền
+backy,bắc kỳ,thu_ghet,Viết liền kỳ thị vùng miền
+bake,bắc kỳ,thu_ghet,Lóng kỳ thị vùng miền
+pake,bắc kỳ,thu_ghet,Lóng né lọc: bắc kỳ
+parky,bắc kỳ,thu_ghet,Lách bộ lọc: kỳ thị vùng miền
+bắckỳ,bắc kỳ,thu_ghet,Viết liền kỳ thị
+bac ky cho,bắc kỳ chó,thu_ghet,Thù ghét vùng miền cực đoan
+bắc kỳ chó,bắc kỳ chó,thu_ghet,Thù ghét vùng miền cực đoan
+bkcho,bắc kỳ chó,thu_ghet,Viết tắt thù ghét vùng miền
+bkc,bắc kỳ chó,thu_ghet,Viết tắt thù ghét vùng miền
+nam ky,nam kỳ,thu_ghet,Không dấu kỳ thị vùng miền
+nam kỳ,nam kỳ,thu_ghet,Kỳ thị vùng miền
+namky,nam kỳ,thu_ghet,Viết liền
+nake,nam kỳ,thu_ghet,Lóng kỳ thị
+nam ky cho,nam kỳ chó,thu_ghet,Thù ghét vùng miền cực đoan
+nam kỳ chó,nam kỳ chó,thu_ghet,Thù ghét vùng miền cực đoan
+trung ky,trung kỳ,thu_ghet,Kỳ thị vùng miền
+trung kỳ,trung kỳ,thu_ghet,Kỳ thị miền Trung
+dan bo,dân bọ,thu_ghet,Miệt thị vùng miền
+dân bọ,dân bọ,thu_ghet,Miệt thị người miền Trung
+hoa thanh tao,hoa thanh táo,thu_ghet,Miệt thị vùng Thanh Hóa
+hoa thanh táo,hoa thanh táo,thu_ghet,Miệt thị người Thanh Hóa
+thanh hoa rau ma,thanh hóa rau má,thu_ghet,Miệt thị địa phương
+du cang,đu càng,thu_ghet,Miệt thị di tản
+ducang,đu càng,thu_ghet,Viết liền
+đu càng,đu càng,thu_ghet,Miệt thị chính trị
+khát nước,khát nước,thu_ghet,Miệt thị chính trị nhắm vào người tỵ nạn
+khat nuoc,khát nước,thu_ghet,Không dấu
+khatnuoc,khát nước,thu_ghet,Viết liền miệt thị
+cali,cali,thu_ghet,Lóng miệt thị người tỵ nạn
+ngụy,ngụy quân,thu_ghet,Từ ngữ miệt thị chính trị
+nguy quan,ngụy quân,thu_ghet,Không dấu
+hán nô,hán nô,thu_ghet,Miệt thị chính trị
+hanno,hán nô,thu_ghet,Không dấu
+han no,hán nô,thu_ghet,Không dấu
+tây nô,tây nô,thu_ghet,Miệt thị sùng bái phương Tây
+tay no,tây nô,thu_ghet,Không dấu
+nga nô,nga nô,thu_ghet,Miệt thị chính trị
+ngano,nga nô,thu_ghet,Không dấu
+viet cong,việt cộng,thu_ghet,Từ ngữ miệt thị chính trị
+việt cộng,việt cộng,thu_ghet,Từ miệt thị chính trị
+vem,vẹm,thu_ghet,Lóng miệt thị chính trị
+vẹm,vẹm,thu_ghet,Lóng miệt thị chính trị
+đảng đĩ,đảng đĩ,thu_ghet,Xúc phạm bôi bác thể chế
+dang di,đảng đĩ,thu_ghet,Không dấu bôi bác
+mọi rợ,mọi rợ,thu_ghet,Miệt thị chủng tộc / văn hóa
+moiro,mọi rợ,thu_ghet,Không dấu
+moi ro,mọi rợ,thu_ghet,Không dấu
+mọi,mọi rợ,thu_ghet,Từ miệt thị sắc tộc
+mọi miên,mọi miên,thu_ghet,Kỳ thị sắc tộc
+moi mien,mọi miên,thu_ghet,Không dấu
+tau khua,tàu khựa,thu_ghet,Không dấu kỳ thị sắc tộc
+tàu khựa,tàu khựa,thu_ghet,Miệt thị người Hoa
+khua,khựa,thu_ghet,Lóng miệt thị
+khựa,khựa,thu_ghet,Lóng miệt thị
+be de,bê đê,thu_ghet,Không dấu kỳ thị tính dục
+bê đê,bê đê,thu_ghet,Miệt thị người đồng tính / chuyển giới
+bd,bê đê,thu_ghet,Viết tắt miệt thị tính dục
+bđ,bê đê,thu_ghet,Viết tắt miệt thị tính dục
+gay lo,gay lọ,thu_ghet,Không dấu kỳ thị đồng tính nam
+gay lọ,gay lọ,thu_ghet,Miệt thị đồng tính nam thô bỉ
+bong cho,bóng chó,thu_ghet,Chửi bới người chuyển giới / đồng tính
+bóng chó,bóng chó,thu_ghet,Chửi bới kỳ thị cực đoan
+o moi,ô môi,thu_ghet,Miệt thị đồng tính nữ
+ô môi,ô môi,thu_ghet,Miệt thị đồng tính nữ
+xang pha nhot,xăng pha nhớt,thu_ghet,Mỉa mai phi nhị nguyên giới
+xăng pha nhớt,xăng pha nhớt,thu_ghet,Mỉa mai kỳ thị giới tính

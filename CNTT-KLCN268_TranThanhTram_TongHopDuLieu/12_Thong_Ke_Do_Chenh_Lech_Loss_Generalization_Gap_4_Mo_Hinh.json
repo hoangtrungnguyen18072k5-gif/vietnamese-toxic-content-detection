@@ -1,0 +1,47 @@
+{
+  "note": "Tổng hợp thực nghiệm huấn luyện 4 mô hình Transformer 2 Epochs (Hội tụ tối ưu)",
+  "epochs": 2,
+  "dataset": "ViHSD (Train: 24,048, Dev: 2,672, Test: 6,680)",
+  "models": {
+    "phobert": {
+      "name": "PhoBERT",
+      "accuracy": 88.11,
+      "f1_macro": 66.66,
+      "f1_weighted": 87.63,
+      "gap_epoch_1": -0.0761,
+      "gap_epoch_2": 0.0312,
+      "gap_reduction_vs_baseline_pct": 74.63,
+      "training_time_minutes": 5.37
+    },
+    "xlm_r": {
+      "name": "XLM-RoBERTa",
+      "accuracy": 86.95,
+      "f1_macro": 61.480000000000004,
+      "f1_weighted": 85.9,
+      "gap_epoch_1": -0.0905,
+      "gap_epoch_2": 0.0248,
+      "gap_reduction_vs_baseline_pct": 82.41,
+      "training_time_minutes": 7.09
+    },
+    "vibert": {
+      "name": "viBERT",
+      "accuracy": 87.66000000000001,
+      "f1_macro": 63.980000000000004,
+      "f1_weighted": 86.82,
+      "gap_epoch_1": -0.0449,
+      "gap_epoch_2": 0.0627,
+      "gap_reduction_vs_baseline_pct": 63.12,
+      "training_time_minutes": 5.28
+    },
+    "mbert": {
+      "name": "mBERT",
+      "accuracy": 87.26,
+      "f1_macro": 62.29,
+      "f1_weighted": 86.24000000000001,
+      "gap_epoch_1": -0.0566,
+      "gap_epoch_2": 0.0418,
+      "gap_reduction_vs_baseline_pct": 70.97,
+      "training_time_minutes": 5.96
+    }
+  }
+}
