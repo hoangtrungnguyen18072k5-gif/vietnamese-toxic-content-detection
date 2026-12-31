@@ -37,6 +37,7 @@ Kho mã nguồn này lưu trữ đầy đủ **ứng dụng Web Demo kiểm duy�
 │   └── tessdata/                               # Dữ liệu ngôn ngữ Tesseract (vie, eng, osd)
 ├── CNTT-KLCN268_TranThanhTram_CodeHuanLuyenMoHinh/   # 14 script (.py) và notebook (.ipynb) huấn luyện, ablation & tái lập đa seed
 ├── CNTT-KLCN268_TranThanhTram_TongHopDuLieu/         # Dữ liệu ViHSD (33.398 mẫu hợp lệ), CT4 (1.544 mẫu), từ điển, 30 ca thăm dò & JSON kết quả
+├── Audit_Reproducibility/                      # Mã nguồn kiểm toán, kết quả JSON và nhật ký chạy thực tế theo từng đợt (Đợt 0–3)
 ├── Test/                                       # Tệp kiểm thử mẫu (.csv, .docx, .pdf, .png, .txt)
 ├── .gitignore
 └── README.md

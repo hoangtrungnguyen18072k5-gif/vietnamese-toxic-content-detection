@@ -1,0 +1,117 @@
+Nop_Code_Web_Demo/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== B1: PyTorch CrossEntropyLoss(weight, label_smoothing=0.1) Verification ===
+  PyTorch actual: 1.81845117
+  A (1/B * sum w_c y~ logp)               : 3.83693218 | diff=2.02e+00
+  B (1/sum(w_yi) * sum w_c y~ logp)       : 1.81845140 | diff=2.38e-07
+  C1 ((1-e)*nll/sumW + e*smooth/B)        : 1.98887587 | diff=1.70e-01
+  C2 ((1-e)*nll/sumW + e*smooth/sumW)     : 1.81845115 | diff=1.19e-08
+  D (sum w_c y~ logp / sum w_c y~)        : 1.78711307 | diff=3.13e-02
+  E (sum w_yi * sum y~ logp / sum w_yi)   : 1.80001533 | diff=1.84e-02
+
+=== B2: CT1 Dictionary columns === ['teencode', 'replacement', 'category', 'description'] rows: 1533
+Total unique dict rules: 1533 (identity k==v: 58, <=2-char rules: 144)
+Train CT1: {'total_comments': 24046, 'changed_any': 12702, 'changed_any_pct': 52.82, 'changed_evasion': 193, 'changed_elong': 709, 'changed_dict': 12366, 'changed_dict_pct': 51.43, 'unique_rules_activated': 609, 'unique_rules_activated_pct': 39.73, 'multi_rule_sents': 5350, 'multi_rule_sents_pct': 22.25, 'rules_per_sent_dist': {'1': 7016, '4+': 1170, '0': 11680, '2': 2895, '3': 1285}}
+Test  CT1: {'total_comments': 6680, 'changed_any': 3528, 'changed_any_pct': 52.81, 'changed_evasion': 56, 'changed_elong': 178, 'changed_dict': 3419, 'changed_dict_pct': 51.18, 'unique_rules_activated': 447, 'unique_rules_activated_pct': 29.16, 'multi_rule_sents': 1497, 'multi_rule_sents_pct': 22.41, 'rules_per_sent_dist': {'3': 348, '0': 3261, '4+': 340, '2': 809, '1': 1922}}
+Top categories (Train): [('viet_tat', 10492), ('tuc_tiu', 1109), ('xuc_pham', 1013), ('tu_long', 450), ('game', 421), ('thu_ghet', 354), ('cong_nghe', 206), ('gen_z', 181), ('doi_song', 176), ('mang_xa_hoi', 167), ('cau_hoi', 66), ('hoc_tap', 44)]
+Top 15 rules (Train): [('cho', 2046), ('ko', 1366), ('k', 1028), ('thế', 844), ('đc', 626), ('nha', 574), ('minh', 544), ('nam', 475), ('qua', 456), ('t', 450), ('nay', 406), ('vl', 396), ('m', 352), ('ngu', 307), ('quan', 287)]
+Short ambiguous rules sample: [('4`', 'gái bán dâm', 'xuc_pham'), ('4g', 'mạng di động', 'cong_nghe'), ('5g', 'mạng di động tốc độ cao', 'cong_nghe'), ('ad', 'xạ thủ chủ lực', 'game'), ('ae', 'anh em', 'viet_tat'), ('ap', 'pháp sư phép thuật', 'game'), ('b', 'bạn', 'viet_tat'), ('bd', 'bê đê', 'thu_ghet'), ('bl', 'bình luận', 'viet_tat'), ('bn', 'bạn', 'viet_tat'), ('bs', 'bác sĩ', 'viet_tat'), ('bt', 'biết', 'viet_tat'), ('bđ', 'bê đê', 'thu_ghet'), ('c1', 'cấp tiểu học', 'hoc_tap'), ('c2', 'cấp trung học cơ sở', 'hoc_tap'), ('c3', 'cấp trung học phổ thông', 'hoc_tap'), ('ca', 'công an', 'viet_tat'), ('cc', 'củ cặc', 'xuc_pham'), ('ce', 'chị em', 'viet_tat'), ('ch', 'chưa', 'viet_tat')]
+
+=== Table 8 & 2.3 Per-Class Metrics Extraction ===
+Vanilla 4 models (JSON 11):
+  phobert           : Acc=0.8811 F1=0.6666 R_macro=0.6484 per_class={'CLEAN_0': {'precision': 93.14, 'recall': 95.48, 'f1': 94.29, 'support': 5548}, 'OFFENSIVE_1': {'precision': 49.85, 'recall': 37.84, 'f1': 43.02, 'support': 444}, 'HATE_2': {'precision': 64.18, 'recall': 61.19, 'f1': 62.65, 'support': 688}}
+  xlm_r             : Acc=0.8695 F1=0.6148 R_macro=0.5888 per_class={'CLEAN_0': {'precision': 91.67, 'recall': 95.84, 'f1': 93.71, 'support': 5548}, 'OFFENSIVE_1': {'precision': 50.21, 'recall': 26.58, 'f1': 34.76, 'support': 444}, 'HATE_2': {'precision': 57.83, 'recall': 54.22, 'f1': 55.96, 'support': 688}}
+  vibert            : Acc=0.8766 F1=0.6398 R_macro=0.6106 per_class={'CLEAN_0': {'precision': 92.14, 'recall': 96.3, 'f1': 94.17, 'support': 5548}, 'OFFENSIVE_1': {'precision': 47.53, 'recall': 34.68, 'f1': 40.1, 'support': 444}, 'HATE_2': {'precision': 64.45, 'recall': 52.18, 'f1': 57.67, 'support': 688}}
+  mbert             : Acc=0.8726 F1=0.6229 R_macro=0.5941 per_class={'CLEAN_0': {'precision': 91.73, 'recall': 96.14, 'f1': 93.88, 'support': 5548}, 'OFFENSIVE_1': {'precision': 48.66, 'recall': 28.6, 'f1': 36.03, 'support': 444}, 'HATE_2': {'precision': 60.93, 'recall': 53.49, 'f1': 56.97, 'support': 688}}
+
+Phase 1 ct1_ct2_ct3 (JSON 13):
+  phobert           : keys=['model_name', 'combo_key', 'combo_title', 'accuracy', 'f1_macro', 'f1_weighted', 'baseline_f1', 'delta_f1_pct', 'is_improved', 'status', 'saved_checkpoint', 'training_time_minutes', 'epoch_history', 'confusion_matrix', 'macro_precision_pct', 'macro_recall_pct', 'per_class_pct']
+    acc=0.8725 f1=0.6913 cm=[[5124, 211, 213], [137, 234, 73], [147, 71, 470]] per_class={'CLEAN_0': {'precision': 94.75, 'recall': 92.36, 'f1': 93.54, 'support': 5548}, 'OFFENSIVE_1': {'precision': 45.35, 'recall': 52.7, 'f1': 48.75, 'support': 444}, 'HATE_2': {'precision': 62.17, 'recall': 68.31, 'f1': 65.1, 'support': 688}}
+  xlm_r             : keys=['model_name', 'combo_key', 'combo_title', 'accuracy', 'f1_macro', 'f1_weighted', 'baseline_f1', 'delta_f1_pct', 'is_improved', 'status', 'saved_checkpoint', 'training_time_minutes', 'epoch_history', 'confusion_matrix', 'macro_precision_pct', 'macro_recall_pct', 'per_class_pct']
+    acc=0.8524 f1=0.6509 cm=[[5030, 229, 289], [126, 212, 106], [151, 85, 452]] per_class={'CLEAN_0': {'precision': 94.78, 'recall': 90.66, 'f1': 92.68, 'support': 5548}, 'OFFENSIVE_1': {'precision': 40.3, 'recall': 47.75, 'f1': 43.71, 'support': 444}, 'HATE_2': {'precision': 53.36, 'recall': 65.7, 'f1': 58.89, 'support': 688}}
+  vibert            : keys=['model_name', 'combo_key', 'combo_title', 'accuracy', 'f1_macro', 'f1_weighted', 'baseline_f1', 'delta_f1_pct', 'is_improved', 'status', 'saved_checkpoint', 'training_time_minutes', 'epoch_history', 'confusion_matrix', 'macro_precision_pct', 'macro_recall_pct', 'per_class_pct']
+    acc=0.86 f1=0.6579 cm=[[5102, 208, 238], [142, 208, 94], [180, 73, 435]] per_class={'CLEAN_0': {'precision': 94.06, 'recall': 91.96, 'f1': 93.0, 'support': 5548}, 'OFFENSIVE_1': {'precision': 42.54, 'recall': 46.85, 'f1': 44.59, 'support': 444}, 'HATE_2': {'precision': 56.71, 'recall': 63.23, 'f1': 59.79, 'support': 688}}
+  mbert             : keys=['model_name', 'combo_key', 'combo_title', 'accuracy', 'f1_macro', 'f1_weighted', 'baseline_f1', 'delta_f1_pct', 'is_improved', 'status', 'saved_checkpoint', 'training_time_minutes', 'epoch_history', 'confusion_matrix', 'macro_precision_pct', 'macro_recall_pct', 'per_class_pct']
+    acc=0.8407 f1=0.6351 cm=[[4958, 238, 352], [140, 203, 101], [142, 91, 455]] per_class={'CLEAN_0': {'precision': 94.62, 'recall': 89.37, 'f1': 91.92, 'support': 5548}, 'OFFENSIVE_1': {'precision': 38.16, 'recall': 45.72, 'f1': 41.6, 'support': 444}, 'HATE_2': {'precision': 50.11, 'recall': 66.13, 'f1': 57.02, 'support': 688}}
+
+Phase 2 ct1_ct2_ct3_ct4 (JSON 13):
+  phobert           : acc=0.866 f1=0.6828 r_off=0.5338 r_hate=0.6948 ctx=93.33 cm=True per_class={'CLEAN_0': {'precision': 95.28, 'recall': 91.38, 'f1': 93.29, 'support': 5548}, 'OFFENSIVE_1': {'precision': 43.25, 'recall': 53.38, 'f1': 47.78, 'support': 444}, 'HATE_2': {'precision': 58.94, 'recall': 69.48, 'f1': 63.78, 'support': 688}}
+  xlm_r             : acc=0.8512 f1=0.6496 r_off=0.4527 r_hate=0.6802 ctx=86.67 cm=True per_class={'CLEAN_0': {'precision': 94.75, 'recall': 90.43, 'f1': 92.54, 'support': 5548}, 'OFFENSIVE_1': {'precision': 42.41, 'recall': 45.27, 'f1': 43.79, 'support': 444}, 'HATE_2': {'precision': 51.37, 'recall': 68.02, 'f1': 58.54, 'support': 688}}
+  vibert            : acc=0.8382 f1=0.6251 r_off=0.4685 r_hate=0.577 ctx=96.67 cm=True per_class={'CLEAN_0': {'precision': 93.36, 'recall': 90.01, 'f1': 91.66, 'support': 5548}, 'OFFENSIVE_1': {'precision': 37.55, 'recall': 46.85, 'f1': 41.68, 'support': 444}, 'HATE_2': {'precision': 51.09, 'recall': 57.7, 'f1': 54.2, 'support': 688}}
+  mbert             : acc=0.8428 f1=0.6335 r_off=0.4887 r_hate=0.5916 ctx=86.67 cm=True per_class={'CLEAN_0': {'precision': 94.03, 'recall': 90.23, 'f1': 92.09, 'support': 5548}, 'OFFENSIVE_1': {'precision': 36.53, 'recall': 48.87, 'f1': 41.81, 'support': 444}, 'HATE_2': {'precision': 53.41, 'recall': 59.16, 'f1': 56.14, 'support': 688}}
+
+=== 2.4: Real CPU Latency Benchmark (batch=1 & batch=32, warm-up=20, N=200) ===
+Some weights of RobertaModel were not initialized from the model checkpoint at vinai/phobert-base-v2 and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{
+  "hardware": {
+    "cpu": "Apple M2",
+    "cores": 8,
+    "ram_gb": 8.0,
+    "os": "macOS-14.5-arm64-arm-64bit",
+    "pytorch": "2.8.0",
+    "torch_num_threads": 4
+  },
+  "protocol": {
+    "warmup_samples": 20,
+    "measured_samples_bs1": 200,
+    "measured_samples_bs32": 192,
+    "max_length": 128
+  },
+  "bs1_ct1_only": {
+    "mean_ms": 0.11,
+    "std_ms": 0.04,
+    "median_ms": 0.1,
+    "p95_ms": 0.18,
+    "min_ms": 0.06,
+    "max_ms": 0.32
+  },
+  "bs1_pyvi_only": {
+    "mean_ms": 0.14,
+    "std_ms": 0.11,
+    "median_ms": 0.12,
+    "p95_ms": 0.32,
+    "min_ms": 0.04,
+    "max_ms": 0.94
+  },
+  "bs1_phobert_dynamic_pad": {
+    "mean_ms": 34.05,
+    "std_ms": 3.88,
+    "median_ms": 33.66,
+    "p95_ms": 38.68,
+    "min_ms": 28.06,
+    "max_ms": 73.22
+  },
+  "bs1_phobert_fixed128": {
+    "mean_ms": 51.24,
+    "std_ms": 3.24,
+    "median_ms": 50.33,
+    "p95_ms": 57.15,
+    "min_ms": 47.23,
+    "max_ms": 77.66
+  },
+  "bs1_end_to_end_dynamic_pad": {
+    "mean_ms": 34.3,
+    "std_ms": 3.91,
+    "median_ms": 33.88,
+    "p95_ms": 38.89,
+    "min_ms": 28.38,
+    "max_ms": 73.81
+  },
+  "bs1_end_to_end_fixed128": {
+    "mean_ms": 51.49,
+    "std_ms": 3.27,
+    "median_ms": 50.53,
+    "p95_ms": 57.59,
+    "min_ms": 47.45,
+    "max_ms": 77.92
+  },
+  "bs1_throughput_dynamic_cps": 29.15,
+  "bs1_throughput_fixed128_cps": 19.42,
+  "bs32_end_to_end_dynamic_ms_per_sample": 15.11,
+  "bs32_end_to_end_dynamic_cps": 66.19,
+  "bs32_end_to_end_fixed128_ms_per_sample": 31.53,
+  "bs32_end_to_end_fixed128_cps": 31.71
+}
+
+Saved full review analyses to: Audit_Reproducibility/dot_1/review_analyses.json

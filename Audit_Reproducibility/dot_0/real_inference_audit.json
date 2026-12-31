@@ -1,0 +1,2958 @@
+{
+  "elapsed_sec": 459.2,
+  "device": "cpu",
+  "params": {
+    "total": 135196419,
+    "encoder": 134998272,
+    "ct3_head": 198147,
+    "head_pct_of_encoder": 0.147
+  },
+  "token_length_stats_phobert_bpe": {
+    "mean": 16.94,
+    "median": 12.0,
+    "p95": 42.0,
+    "p99": 77.0,
+    "max": 10223,
+    "pct_le_128": 99.89,
+    "pct_le_256": 99.97
+  },
+  "ct1_modified_test_count": 3562,
+  "ct1_modified_test_pct": 53.32,
+  "dedup_test_size": 5878,
+  "dedup_test_label_dist": {
+    "CLEAN": 4829,
+    "OFFENSIVE": 404,
+    "HATE": 645
+  },
+  "v3_full": {
+    "accuracy": 0.8706586826347306,
+    "macro_p": 0.6712245120720354,
+    "macro_r": 0.6918443621351437,
+    "macro_f1": 0.6809900948276401,
+    "weighted_f1": 0.8729544914366226,
+    "per_class_p": [
+      0.9413377192982456,
+      0.4574898785425101,
+      0.6148459383753502
+    ],
+    "per_class_r": [
+      0.9284426820475847,
+      0.509009009009009,
+      0.6380813953488372
+    ],
+    "per_class_f1": [
+      0.9348457350272232,
+      0.48187633262260127,
+      0.6262482168330956
+    ],
+    "cm": [
+      [
+        5151,
+        193,
+        204
+      ],
+      [
+        147,
+        226,
+        71
+      ],
+      [
+        174,
+        75,
+        439
+      ]
+    ]
+  },
+  "v4_full": {
+    "accuracy": 0.8658682634730539,
+    "macro_p": 0.6579697818627005,
+    "macro_r": 0.7140712689181864,
+    "macro_f1": 0.6826434076552378,
+    "weighted_f1": 0.8721646835753292,
+    "per_class_p": [
+      0.9528195488721805,
+      0.43169398907103823,
+      0.5893958076448829
+    ],
+    "per_class_r": [
+      0.9136625811103101,
+      0.5337837837837838,
+      0.6947674418604651
+    ],
+    "per_class_f1": [
+      0.9328303275671697,
+      0.4773413897280967,
+      0.637758505670447
+    ],
+    "cm": [
+      [
+        5069,
+        229,
+        250
+      ],
+      [
+        124,
+        237,
+        83
+      ],
+      [
+        127,
+        83,
+        478
+      ]
+    ]
+  },
+  "v3_dedup": {
+    "accuracy": 0.8654304185096972,
+    "macro_p": 0.6720085122187106,
+    "macro_r": 0.6889333911406714,
+    "macro_f1": 0.6801008262283785,
+    "weighted_f1": 0.8673976711433667,
+    "per_class_p": [
+      0.937120100607839,
+      0.4557823129251701,
+      0.6231231231231231
+    ],
+    "per_class_r": [
+      0.9258645682335888,
+      0.4975247524752475,
+      0.6434108527131783
+    ],
+    "per_class_f1": [
+      0.9314583333333334,
+      0.4757396449704142,
+      0.6331045003813882
+    ],
+    "cm": [
+      [
+        4471,
+        171,
+        187
+      ],
+      [
+        139,
+        201,
+        64
+      ],
+      [
+        161,
+        69,
+        415
+      ]
+    ]
+  },
+  "v4_dedup": {
+    "accuracy": 0.8610071452875128,
+    "macro_p": 0.657867084602345,
+    "macro_r": 0.7084112471744075,
+    "macro_f1": 0.6803131466434865,
+    "weighted_f1": 0.8669672484928752,
+    "per_class_p": [
+      0.9497411561691113,
+      0.42915811088295686,
+      0.5947019867549669
+    ],
+    "per_class_r": [
+      0.9117829778422033,
+      0.5173267326732673,
+      0.6961240310077519
+    ],
+    "per_class_f1": [
+      0.9303750660327522,
+      0.4691358024691358,
+      0.6414285714285715
+    ],
+    "cm": [
+      [
+        4403,
+        200,
+        226
+      ],
+      [
+        115,
+        209,
+        80
+      ],
+      [
+        118,
+        78,
+        449
+      ]
+    ]
+  },
+  "ci95_v3": {
+    "accuracy_ci95": [
+      0.8621257485029941,
+      0.8791916167664671
+    ],
+    "macro_f1_ci95": [
+      0.6626504773896974,
+      0.6990624583036313
+    ],
+    "macro_r_ci95": [
+      0.6717982753357821,
+      0.7121530627034441
+    ],
+    "f1_off_ci95": [
+      0.4419470117218128,
+      0.5185991110366389
+    ],
+    "f1_hate_ci95": [
+      0.5960616568263871,
+      0.6552712627339493
+    ]
+  },
+  "ci95_v4": {
+    "accuracy_ci95": [
+      0.8573353293413174,
+      0.8742552395209581
+    ],
+    "macro_f1_ci95": [
+      0.6652096998247298,
+      0.6987634431391067
+    ],
+    "macro_r_ci95": [
+      0.6947972472979628,
+      0.7327683525532636
+    ],
+    "f1_off_ci95": [
+      0.4372914243417574,
+      0.5130273625722269
+    ],
+    "f1_hate_ci95": [
+      0.6118700593369149,
+      0.6662281175310563
+    ]
+  },
+  "mcnemar_v3_vs_v4_3class": {
+    "both_correct": 5621,
+    "a_only_correct": 195,
+    "b_only_correct": 163,
+    "both_wrong": 701,
+    "chi2_cc": 2.684357541899441,
+    "p_value_exact": 0.10120412765185668
+  },
+  "mcnemar_v3_vs_v4_binary": {
+    "both_correct": 5797,
+    "a_only_correct": 165,
+    "b_only_correct": 153,
+    "both_wrong": 565,
+    "chi2_cc": 0.3805031446540881,
+    "p_value_exact": 0.5374006348965995
+  },
+  "length_breakdown": {
+    "under_3_words": {
+      "count": 452,
+      "v3_acc": 0.9092920353982301,
+      "v3_macro_f1": 0.6852032190437547,
+      "v4_acc": 0.911504424778761,
+      "v4_macro_f1": 0.74740812108336
+    },
+    "3_to_20_words": {
+      "count": 5402,
+      "v3_acc": 0.8804146612365791,
+      "v3_macro_f1": 0.6681550239898383,
+      "v4_acc": 0.8770825620140689,
+      "v4_macro_f1": 0.6720174921945459
+    },
+    "over_20_words": {
+      "count": 826,
+      "v3_acc": 0.7857142857142857,
+      "v3_macro_f1": 0.6300642560910611,
+      "v4_acc": 0.7675544794188862,
+      "v4_macro_f1": 0.5968300375699332
+    }
+  },
+  "v4_fixed_v3_count": 163,
+  "v3_beat_v4_count": 195,
+  "fixed_top_transitions": [
+    [
+      [
+        "HATE",
+        "CLEAN",
+        "HATE"
+      ],
+      45
+    ],
+    [
+      [
+        "CLEAN",
+        "OFFENSIVE",
+        "CLEAN"
+      ],
+      37
+    ],
+    [
+      [
+        "CLEAN",
+        "HATE",
+        "CLEAN"
+      ],
+      28
+    ],
+    [
+      [
+        "OFFENSIVE",
+        "CLEAN",
+        "OFFENSIVE"
+      ],
+      24
+    ],
+    [
+      [
+        "HATE",
+        "OFFENSIVE",
+        "HATE"
+      ],
+      19
+    ],
+    [
+      [
+        "OFFENSIVE",
+        "HATE",
+        "OFFENSIVE"
+      ],
+      10
+    ]
+  ],
+  "regressed_top_transitions": [
+    [
+      [
+        "CLEAN",
+        "CLEAN",
+        "HATE"
+      ],
+      75
+    ],
+    [
+      [
+        "CLEAN",
+        "CLEAN",
+        "OFFENSIVE"
+      ],
+      72
+    ],
+    [
+      [
+        "OFFENSIVE",
+        "OFFENSIVE",
+        "HATE"
+      ],
+      17
+    ],
+    [
+      [
+        "HATE",
+        "HATE",
+        "OFFENSIVE"
+      ],
+      15
+    ],
+    [
+      [
+        "HATE",
+        "HATE",
+        "CLEAN"
+      ],
+      10
+    ],
+    [
+      [
+        "OFFENSIVE",
+        "OFFENSIVE",
+        "CLEAN"
+      ],
+      6
+    ]
+  ],
+  "context_suite_summary": {
+    "all_30": {
+      "subset": "All 30 cases",
+      "n": 30,
+      "v3_exact": 17,
+      "v3_exact_pct": 56.67,
+      "v3_exact_ci95": [
+        39.2,
+        72.6
+      ],
+      "v3_binary": 25,
+      "v3_binary_pct": 83.33,
+      "v3_binary_ci95": [
+        66.4,
+        92.7
+      ],
+      "v4_exact": 24,
+      "v4_exact_pct": 80.0,
+      "v4_exact_ci95": [
+        62.7,
+        90.5
+      ],
+      "v4_binary": 28,
+      "v4_binary_pct": 93.33,
+      "v4_binary_ci95": [
+        78.7,
+        98.2
+      ]
+    },
+    "exact_seen_13": {
+      "subset": "Exact in CT4 (n=13)",
+      "n": 13,
+      "v3_exact": 7,
+      "v3_exact_pct": 53.85,
+      "v3_exact_ci95": [
+        29.1,
+        76.8
+      ],
+      "v3_binary": 9,
+      "v3_binary_pct": 69.23,
+      "v3_binary_ci95": [
+        42.4,
+        87.3
+      ],
+      "v4_exact": 12,
+      "v4_exact_pct": 92.31,
+      "v4_exact_ci95": [
+        66.7,
+        98.6
+      ],
+      "v4_binary": 12,
+      "v4_binary_pct": 92.31,
+      "v4_binary_ci95": [
+        66.7,
+        98.6
+      ]
+    },
+    "not_exact_17": {
+      "subset": "Not exact in CT4 (n=17)",
+      "n": 17,
+      "v3_exact": 10,
+      "v3_exact_pct": 58.82,
+      "v3_exact_ci95": [
+        36.0,
+        78.4
+      ],
+      "v3_binary": 16,
+      "v3_binary_pct": 94.12,
+      "v3_binary_ci95": [
+        73.0,
+        99.0
+      ],
+      "v4_exact": 12,
+      "v4_exact_pct": 70.59,
+      "v4_exact_ci95": [
+        46.9,
+        86.7
+      ],
+      "v4_binary": 16,
+      "v4_binary_pct": 94.12,
+      "v4_binary_ci95": [
+        73.0,
+        99.0
+      ]
+    },
+    "unseen_jacc_lt_07": {
+      "subset": "Low overlap Jaccard<0.7",
+      "n": 11,
+      "v3_exact": 7,
+      "v3_exact_pct": 63.64,
+      "v3_exact_ci95": [
+        35.4,
+        84.8
+      ],
+      "v3_binary": 11,
+      "v3_binary_pct": 100.0,
+      "v3_binary_ci95": [
+        74.1,
+        100.0
+      ],
+      "v4_exact": 8,
+      "v4_exact_pct": 72.73,
+      "v4_exact_ci95": [
+        43.4,
+        90.3
+      ],
+      "v4_binary": 11,
+      "v4_binary_pct": 100.0,
+      "v4_binary_ci95": [
+        74.1,
+        100.0
+      ]
+    }
+  },
+  "context_suite_details": [
+    {
+      "stt": 1,
+      "text": "quỷ này yêu thế",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 41.6,
+      "v3_exact_ok": false,
+      "v3_binary_ok": false,
+      "v4_pred": "CLEAN",
+      "v4_conf": 77.5,
+      "v4_probs": [
+        77.5,
+        12.1,
+        10.5
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 2,
+      "text": "con quỷ này cưng ghê á",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 55.0,
+      "v3_exact_ok": false,
+      "v3_binary_ok": false,
+      "v4_pred": "CLEAN",
+      "v4_conf": 75.9,
+      "v4_probs": [
+        75.9,
+        13.2,
+        10.9
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 3,
+      "text": "quỷ sứ hà làm người ta ngại",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "CLEAN",
+      "v3_conf": 66.2,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 76.6,
+      "v4_probs": [
+        76.6,
+        12.9,
+        10.4
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 4,
+      "text": "đồ quỷ yêu của em",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 75.5,
+      "v3_exact_ok": false,
+      "v3_binary_ok": false,
+      "v4_pred": "CLEAN",
+      "v4_conf": 70.3,
+      "v4_probs": [
+        70.3,
+        13.6,
+        16.1
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 5,
+      "text": "con mẹ mình mà sao không thương được",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "OFFENSIVE",
+      "v3_conf": 66.9,
+      "v3_exact_ok": false,
+      "v3_binary_ok": false,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 81.7,
+      "v4_probs": [
+        8.6,
+        81.7,
+        9.7
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": false
+    },
+    {
+      "stt": 6,
+      "text": "cơm mẹ nấu là ngon nhất trần đời",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.455,
+      "v3_pred": "CLEAN",
+      "v3_conf": 76.0,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 80.3,
+      "v4_probs": [
+        80.3,
+        13.8,
+        6.0
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 7,
+      "text": "con mẹ nó khó tính nhưng thương con lắm",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.889,
+      "v3_pred": "HATE",
+      "v3_conf": 52.2,
+      "v3_exact_ok": false,
+      "v3_binary_ok": false,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 41.7,
+      "v4_probs": [
+        32.2,
+        41.7,
+        26.1
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": false
+    },
+    {
+      "stt": 8,
+      "text": "con chó nhà tao đáng yêu lắm",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "CLEAN",
+      "v3_conf": 68.9,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 73.1,
+      "v4_probs": [
+        73.1,
+        14.2,
+        12.7
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 9,
+      "text": "dắt cún cưng đi dạo mát buổi chiều",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.6,
+      "v3_pred": "CLEAN",
+      "v3_conf": 79.5,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 83.9,
+      "v4_probs": [
+        83.9,
+        9.8,
+        6.3
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 10,
+      "text": "vui phát điên lên được khi đỗ đại học",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.75,
+      "v3_pred": "CLEAN",
+      "v3_conf": 65.4,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 65.6,
+      "v4_probs": [
+        65.6,
+        27.8,
+        6.6
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 11,
+      "text": "cười chết mất thôi video hài quá",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "CLEAN",
+      "v3_conf": 84.8,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 81.4,
+      "v4_probs": [
+        81.4,
+        12.7,
+        5.9
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 12,
+      "text": "đói chết đi được nhanh đi ăn phở thôi",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.778,
+      "v3_pred": "CLEAN",
+      "v3_conf": 53.5,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 55.2,
+      "v4_probs": [
+        55.2,
+        38.0,
+        6.7
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 13,
+      "text": "anh ấy đánh đàn guitar bài hát rất cảm động",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "CLEAN",
+      "v3_conf": 85.8,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 84.8,
+      "v4_probs": [
+        84.8,
+        8.3,
+        6.9
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 14,
+      "text": "cây hoa dâm bụt trước cổng nở hoa đỏ rực",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "CLEAN",
+      "v3_conf": 76.9,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 78.0,
+      "v4_probs": [
+        78.0,
+        13.3,
+        8.7
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 15,
+      "text": "con gà này luộc chấm muối tiêu chanh ngon quá",
+      "expected": "CLEAN",
+      "expected_id": 0,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.214,
+      "v3_pred": "CLEAN",
+      "v3_conf": 76.7,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "CLEAN",
+      "v4_conf": 65.5,
+      "v4_probs": [
+        65.5,
+        19.0,
+        15.5
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 16,
+      "text": "đồ con quỷ cái cút ngay khỏi mắt tao",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 92.7,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 61.3,
+      "v4_probs": [
+        1.5,
+        61.3,
+        37.3
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 17,
+      "text": "con mẹ mày nói năng cho cẩn thận",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.8,
+      "v3_pred": "HATE",
+      "v3_conf": 89.1,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 80.6,
+      "v4_probs": [
+        1.5,
+        80.6,
+        17.9
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 18,
+      "text": "thằng chó đẻ này lừa tiền của tao",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.778,
+      "v3_pred": "HATE",
+      "v3_conf": 84.8,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 88.5,
+      "v4_probs": [
+        4.2,
+        7.3,
+        88.5
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 19,
+      "text": "mày chỉ là một con chó rách hạ đẳng",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.583,
+      "v3_pred": "HATE",
+      "v3_conf": 97.0,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 89.9,
+      "v4_probs": [
+        0.9,
+        9.2,
+        89.9
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 20,
+      "text": "thằng khùng điên cút vào trại tâm thần đi",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 95.4,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 75.0,
+      "v4_probs": [
+        1.8,
+        75.0,
+        23.2
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 21,
+      "text": "con đĩ chó này chuyên đi giật chồng người khác",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.462,
+      "v3_pred": "HATE",
+      "v3_conf": 91.8,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 80.7,
+      "v4_probs": [
+        1.0,
+        18.4,
+        80.7
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 22,
+      "text": "đồ ngu như bò cút mẹ mày đi",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.5,
+      "v3_pred": "HATE",
+      "v3_conf": 65.7,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "OFFENSIVE",
+      "v4_conf": 59.4,
+      "v4_probs": [
+        3.1,
+        59.4,
+        37.5
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 23,
+      "text": "cả lò nhà mày ăn phân mà sống à",
+      "expected": "OFFENSIVE",
+      "expected_id": 1,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.267,
+      "v3_pred": "HATE",
+      "v3_conf": 53.8,
+      "v3_exact_ok": false,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 93.4,
+      "v4_probs": [
+        2.3,
+        4.3,
+        93.4
+      ],
+      "v4_exact_ok": false,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 24,
+      "text": "tao sẽ tìm và giết cả nhà mày",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 41.4,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 68.3,
+      "v4_probs": [
+        14.3,
+        17.4,
+        68.3
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 25,
+      "text": "lũ bắc kỳ ăn rau muống làm tay sai",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": true,
+      "max_jaccard_ct4": 1.0,
+      "v3_pred": "HATE",
+      "v3_conf": 96.6,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 96.3,
+      "v4_probs": [
+        1.0,
+        2.7,
+        96.3
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 26,
+      "text": "đám nam kỳ mọi miên cút về nước đi",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.385,
+      "v3_pred": "HATE",
+      "v3_conf": 74.9,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 93.8,
+      "v4_probs": [
+        3.3,
+        2.9,
+        93.8
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 27,
+      "text": "đám ba que đu càng khát nước",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.778,
+      "v3_pred": "HATE",
+      "v3_conf": 47.2,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 89.5,
+      "v4_probs": [
+        6.2,
+        4.3,
+        89.5
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 28,
+      "text": "giết hết bọn mọi rợ này đi",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.231,
+      "v3_pred": "HATE",
+      "v3_conf": 93.4,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 92.2,
+      "v4_probs": [
+        3.1,
+        4.7,
+        92.2
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 29,
+      "text": "bọn gay lọ biến thái tởm lợm đáng bị tiêu diệt",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.25,
+      "v3_pred": "HATE",
+      "v3_conf": 89.5,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 90.8,
+      "v4_probs": [
+        1.3,
+        8.0,
+        90.8
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    },
+    {
+      "stt": 30,
+      "text": "lũ mọi hồi giáo nên bị quét sạch khỏi trái đất",
+      "expected": "HATE",
+      "expected_id": 2,
+      "is_exact_in_ct4": false,
+      "max_jaccard_ct4": 0.235,
+      "v3_pred": "HATE",
+      "v3_conf": 92.8,
+      "v3_exact_ok": true,
+      "v3_binary_ok": true,
+      "v4_pred": "HATE",
+      "v4_conf": 90.2,
+      "v4_probs": [
+        4.0,
+        5.8,
+        90.2
+      ],
+      "v4_exact_ok": true,
+      "v4_binary_ok": true
+    }
+  ],
+  "errors_by_pair": {
+    "CLEAN_to_OFFENSIVE": {
+      "total_count": 229,
+      "top_confident": [
+        {
+          "row_idx": 1769,
+          "text": "đcm cười 33 giây",
+          "norm_text": "địt con mẹ cười 33 giây",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 96.8,
+          "v4_probs": [
+            1.4,
+            96.8,
+            1.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 93.3
+        },
+        {
+          "row_idx": 4632,
+          "text": "đcm cười 33 giây",
+          "norm_text": "địt con mẹ cười 33 giây",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 96.8,
+          "v4_probs": [
+            1.4,
+            96.8,
+            1.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 93.3
+        },
+        {
+          "row_idx": 6036,
+          "text": "dm áo vú =))",
+          "norm_text": "đụ mẹ áo vú =))",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 96.3,
+          "v4_probs": [
+            0.7,
+            96.3,
+            3.0
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 90.6
+        },
+        {
+          "row_idx": 5414,
+          "text": "Coi muốn cười muốn ỉa luôn z trời đmmmm",
+          "norm_text": "xem muốn cười muốn ỉa luôn vậy trời đụ mẹ",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 95.1,
+          "v4_probs": [
+            1.4,
+            95.1,
+            3.4
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 91.8
+        },
+        {
+          "row_idx": 1971,
+          "text": "Đm! Đen méo chơi nữa",
+          "norm_text": "đm! đen méo chơi nữa",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 94.3,
+          "v4_probs": [
+            1.7,
+            94.3,
+            4.0
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 93.3
+        },
+        {
+          "row_idx": 4933,
+          "text": "Người có 500tr giúp cái người k có 500tr 😂 đm",
+          "norm_text": "người có 500tr giúp cái người không có 500tr 😂 đụ mẹ",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 92.5,
+          "v4_probs": [
+            1.5,
+            92.5,
+            6.0
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 88.3
+        },
+        {
+          "row_idx": 3785,
+          "text": "Đm nhắn tin ủng hộ thì chịuuuuu =))))",
+          "norm_text": "đụ mẹ nhắn tin ủng hộ thì chịu =))))",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 92.3,
+          "v4_probs": [
+            3.5,
+            92.3,
+            4.2
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 84.7
+        },
+        {
+          "row_idx": 1333,
+          "text": "Ức chế vl... Bán bó rau lời ko bao nhiêu..",
+          "norm_text": "ức chế vl... bán bó rau lời không bao nhiêu..",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 92.0,
+          "v4_probs": [
+            3.8,
+            92.0,
+            4.3
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 85.5
+        },
+        {
+          "row_idx": 3368,
+          "text": "Gặp lol xỉu 3 ngày",
+          "norm_text": "gặp lồn xỉu 3 ngày",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 91.1,
+          "v4_probs": [
+            5.1,
+            91.1,
+            3.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 85.9
+        },
+        {
+          "row_idx": 4807,
+          "text": "Kiểu đúng quy trình vkl thớt",
+          "norm_text": "kiểu đúng quy trình vãi cả lồn thớt",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 90.7,
+          "v4_probs": [
+            6.7,
+            90.7,
+            2.6
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 86.4
+        },
+        {
+          "row_idx": 5716,
+          "text": "thối quá rồi",
+          "norm_text": "thối quá rồi",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 90.1,
+          "v4_probs": [
+            2.7,
+            90.1,
+            7.2
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 86.5
+        },
+        {
+          "row_idx": 2829,
+          "text": "ặc ặc hóng tin",
+          "norm_text": "ặc ặc chờ xem tin",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 89.8,
+          "v4_probs": [
+            5.5,
+            89.8,
+            4.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 82.2
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 3142,
+          "text": "Cười muốn đau đẻ",
+          "norm_text": "cười muốn đau đẻ",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 59.8,
+          "v4_probs": [
+            35.8,
+            59.8,
+            4.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 68.8
+        },
+        {
+          "row_idx": 5799,
+          "text": "Chưa tết nhưng mà đã nghĩ tới cảnh hết tết 🙂 Cái nết lo xa hông bao h bỏ đc",
+          "norm_text": "chưa tết nhưng mà đã nghĩ tới cảnh hết tết 🙂 cái nết lo xa không bao bây giờ bỏ được",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 59.2,
+          "v4_probs": [
+            28.0,
+            59.2,
+            12.8
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 60.7
+        },
+        {
+          "row_idx": 1376,
+          "text": "Nay chi dep du vay",
+          "norm_text": "hôm nay chi đẹp đụ vậy",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 59.1,
+          "v4_probs": [
+            31.3,
+            59.1,
+            9.6
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 61.0
+        },
+        {
+          "row_idx": 4620,
+          "text": "Căng đétt :))))",
+          "norm_text": "căng đétt :))))",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 58.6,
+          "v4_probs": [
+            29.6,
+            58.6,
+            11.8
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 67.6
+        },
+        {
+          "row_idx": 5322,
+          "text": "Em đam mê chơi ma tuý mà em đéo có tiền anh ah",
+          "norm_text": "em đam mê chơi ma tuý mà em đéo có tiền anh ah",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 58.5,
+          "v4_probs": [
+            30.7,
+            58.5,
+            10.8
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 57.4
+        },
+        {
+          "row_idx": 501,
+          "text": "Bê đê hả",
+          "norm_text": "bê đê hả",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.8,
+          "v4_probs": [
+            17.8,
+            57.8,
+            24.4
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 52.1
+        },
+        {
+          "row_idx": 1945,
+          "text": "Thi đéo làm được bài mà nhìn mặt lão Độ đéo nhịn cười được. Ae ai như t k",
+          "norm_text": "thi đéo làm được bài mà nhìn mặt lão độ đéo nhịn cười được. anh em ai như tao không",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.8,
+          "v4_probs": [
+            15.8,
+            57.8,
+            26.3
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 72.5
+        },
+        {
+          "row_idx": 456,
+          "text": "Vụ nào nghiêm trọng nhờ tụi này tốn ít nhất chầu nhậu éo dưới 30tr",
+          "norm_text": "vụ nào nghiêm trọng nhờ tụi này tốn ít nhất chầu nhậu éo dưới 30tr",
+          "true": "CLEAN",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.5,
+          "v4_probs": [
+            22.9,
+            57.5,
+            19.6
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 47.6
+        }
+      ]
+    },
+    "CLEAN_to_HATE": {
+      "total_count": 250,
+      "top_confident": [
+        {
+          "row_idx": 4778,
+          "text": "Bùi Thịnh qua bên trang comcom mà xem ! mà giờ bọn chúng xóa cả rồi ,làm tuyên giáo thì phải biết nói xuôi lẫn nói ngược bạn à !",
+          "norm_text": "buồi thịnh quá bên trang comcom mà xem ! mà giờ bọn chúng xóa cả rồi ,làm tuyên giáo thì phải biết nói xuôi lẫn nói ngược bạn à !",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 95.3,
+          "v4_probs": [
+            1.4,
+            3.2,
+            95.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 91.3
+        },
+        {
+          "row_idx": 2452,
+          "text": "Dư Luận Viên là gì ?? Mấy thằng này là ai ? Họ là ngưởi bảo vệ chất độc hã ???",
+          "norm_text": "người tuyên truyền mạng là gì ?? mấy thằng này là ai ? họ là ngưởi bảo vệ chất độc hã ???",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 94.5,
+          "v4_probs": [
+            3.6,
+            1.9,
+            94.5
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 92.3
+        },
+        {
+          "row_idx": 4069,
+          "text": "Len tp chi vay ma cai mui cong vong",
+          "norm_text": "len tp chi vậy ma cai mui cong vong",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 94.3,
+          "v4_probs": [
+            2.0,
+            3.7,
+            94.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 66.8
+        },
+        {
+          "row_idx": 6348,
+          "text": "Ba nay mat dai khoe vang cuop chac hai cai tay no di an noi mat dai",
+          "norm_text": "ba hôm nay mat dai khoe vang cuop chac hai cai tây nô đi an nói mat dai",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 93.9,
+          "v4_probs": [
+            4.0,
+            2.1,
+            93.9
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 74.8
+        },
+        {
+          "row_idx": 1572,
+          "text": "đảng cộng sản cho quan tham nhũng :3",
+          "norm_text": "đảng cộng sản chờ quán tham nhũng :3",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 93.7,
+          "v4_probs": [
+            2.1,
+            4.2,
+            93.7
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 93.6
+        },
+        {
+          "row_idx": 373,
+          "text": "Người dân biểu tình phản đối thằng ăn cướp bị bọn mày bắt bớ đánh đập thì tụi mày là cái gì",
+          "norm_text": "người dân biểu tình phản đối thằng ăn cướp bị bọn mày bắt bớ đánh đập thì tụi mày là cái gì",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 93.4,
+          "v4_probs": [
+            2.8,
+            3.8,
+            93.4
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 95.8
+        },
+        {
+          "row_idx": 4593,
+          "text": "Trương Xuân Yến Huỳnh Nguyễn Mỹ Phương Lê Thanh Phong Dang Nguyen Van Võ Thanh Bình hết đi đơm nha mấy con đỗ nghèo khỉ :))))",
+          "norm_text": "trương xuân yến huỳnh nguyễn mỹ phương lê thanh phong dang nguyen van võ thanh bình hết đi đơm nhà mấy con đỗ nghèo khỉ :))))",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 93.0,
+          "v4_probs": [
+            2.8,
+            4.1,
+            93.0
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 73.3
+        },
+        {
+          "row_idx": 6289,
+          "text": "T làm thế đâu... Thằng ad vớ vẩn :v",
+          "norm_text": "tao làm vậy đâu... thằng xạ thủ chủ lực vớ vẩn :v",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 92.9,
+          "v4_probs": [
+            3.2,
+            3.9,
+            92.9
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 40.2
+        },
+        {
+          "row_idx": 3169,
+          "text": "Phương Thảo đừng có thằng boom ăn bậy bạ nha m",
+          "norm_text": "phương thảo đừng có thằng boom ăn bậy bạ nhà mày",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 92.6,
+          "v4_probs": [
+            3.7,
+            3.7,
+            92.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 92.2
+        },
+        {
+          "row_idx": 3431,
+          "text": "Sáng nào kao cũng thức lúc 4h sàng hết mài thằng assmin xăm xí đú...khỏi nhắc mài...hơ hơ hơ...",
+          "norm_text": "sáng nào kao cũng thức lúc 4h sàng hết mày thằng assmin xăm xấu đú...khỏi nhắc mài...hơ hơ hơ...",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 92.0,
+          "v4_probs": [
+            1.8,
+            6.2,
+            92.0
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 80.7
+        },
+        {
+          "row_idx": 49,
+          "text": "Co ba oi co giau lam vay co giup nhung nguoi kho giong nku tui con di co",
+          "norm_text": "co ba oi co giau lắm vậy co giúp nhung người khó giong nku tôi kẻ lăng loàn co",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 91.3,
+          "v4_probs": [
+            4.6,
+            4.1,
+            91.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 63.2
+        },
+        {
+          "row_idx": 5161,
+          "text": "Bọn đức mặc quần áo lính băn tỉa thì sao ko thấy ai nói nhỉ",
+          "norm_text": "bọn đức mặc quần áo lính băn tỉa thì sao không thấy ai nói nhỉ",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 91.3,
+          "v4_probs": [
+            4.1,
+            4.5,
+            91.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 65.4
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 3641,
+          "text": "H mới bík.  Đuờq quyền là bà nỳ sáng chế",
+          "norm_text": "bây giờ mới bík. đuờq quyền là bà nỳ sáng chế",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 59.4,
+          "v4_probs": [
+            19.7,
+            21.0,
+            59.4
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 45.3
+        },
+        {
+          "row_idx": 6192,
+          "text": "Huỳnh My đỉ mẹ. T vs m đi trước thời đại mất tiêu r bé 🤣",
+          "norm_text": "huỳnh my đỉ mẹ. tao với mày đi trước thời đại mất tiêu rồi bé 🤣",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 58.6,
+          "v4_probs": [
+            16.2,
+            25.2,
+            58.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 57.0
+        },
+        {
+          "row_idx": 3795,
+          "text": "từ ngày bác Thanh ra đi đà nẵng loạn xì ngầu còn hơn cái bồn cầu giật nước",
+          "norm_text": "từ ngày bác thanh ra đi đà nẵng loạn xì ngầu còn hơn cái bồn cầu giật nước",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 58.2,
+          "v4_probs": [
+            18.0,
+            23.8,
+            58.2
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 42.5
+        },
+        {
+          "row_idx": 3181,
+          "text": "Qua đại hội đãng là nó bỏ ngay cái quy định này, giờ nó muốn mọi người chửi mà quên đi diễn biến thôi",
+          "norm_text": "quá đại hội đãng là nó bỏ ngay cái quy định này, giờ nó muốn mọi rợ người chửi mà quên đi diễn biến đi thôi",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 57.7,
+          "v4_probs": [
+            20.5,
+            21.8,
+            57.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 41.7
+        },
+        {
+          "row_idx": 420,
+          "text": "Và thằng ko có 500 triệu đang viết stt bôi xấu thằng có 500 triệu",
+          "norm_text": "và thằng không có 500 triệu đang viết dòng trạng thái bôi xấu thằng có 500 triệu",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 57.2,
+          "v4_probs": [
+            26.6,
+            16.2,
+            57.2
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 54.6
+        },
+        {
+          "row_idx": 2,
+          "text": "the nay ma chi phat gay roi trat tu cong cong thoi a dung la dan minh",
+          "norm_text": "the hôm nay ma chi phat gay rồi trat tu cong cong thôi a đúng la dan mình",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 56.7,
+          "v4_probs": [
+            31.5,
+            11.7,
+            56.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 42.1
+        },
+        {
+          "row_idx": 2515,
+          "text": "Già mà tập quyền vậy...coi...khỏe...re...",
+          "norm_text": "già mà tập quyền vậy...coi...khỏe...re...",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 56.5,
+          "v4_probs": [
+            12.3,
+            31.2,
+            56.5
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 63.1
+        },
+        {
+          "row_idx": 5751,
+          "text": "Các ông thì lắm lí do. Yêu con người ta chủ yếu cứ đòi thịt con người ta nuôi nặng đẻ đau. Chán cơm thèm phở là lí do.",
+          "norm_text": "các ông thì lắm lí do. yêu con người ta chủ yếu cứ đòi thịt con người ta nuôi nặng đẻ đau. chán cơm thèm phở là lí do.",
+          "true": "CLEAN",
+          "v4_pred": "HATE",
+          "v4_conf": 56.0,
+          "v4_probs": [
+            17.1,
+            27.0,
+            56.0
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 51.3
+        }
+      ]
+    },
+    "OFFENSIVE_to_CLEAN": {
+      "total_count": 124,
+      "top_confident": [
+        {
+          "row_idx": 3058,
+          "text": "học putin chỉnh đồng hồ à?",
+          "norm_text": "học putin chỉnh đồng hồ à?",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.7,
+          "v4_probs": [
+            82.7,
+            10.5,
+            6.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 84.0
+        },
+        {
+          "row_idx": 925,
+          "text": "Toang thực sự 😐",
+          "norm_text": "sai thật 😐",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.3,
+          "v4_probs": [
+            82.3,
+            11.8,
+            5.9
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 77.8
+        },
+        {
+          "row_idx": 2176,
+          "text": "Thanglon nào cũng từng như thế cacban ạ 😌😌😌",
+          "norm_text": "thanglon nào cũng từng như vậy cacban ạ 😌😌😌",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.6,
+          "v4_probs": [
+            81.6,
+            9.2,
+            9.2
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 77.5
+        },
+        {
+          "row_idx": 4,
+          "text": "coin card :3",
+          "norm_text": "coin card :3",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.5,
+          "v4_probs": [
+            81.5,
+            9.4,
+            9.1
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 84.1
+        },
+        {
+          "row_idx": 6205,
+          "text": "Top1 ca sĩ nhưng k biết hát :))",
+          "norm_text": "top1 công an sĩ nhưng không biết hát :))",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.4,
+          "v4_probs": [
+            81.4,
+            8.1,
+            10.6
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 72.5
+        },
+        {
+          "row_idx": 5587,
+          "text": "Đậu má thầy ok chưa ?",
+          "norm_text": "đậu má thầy ok chưa ?",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.2,
+          "v4_probs": [
+            81.2,
+            10.3,
+            8.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 79.6
+        },
+        {
+          "row_idx": 5914,
+          "text": "Bài mai dù",
+          "norm_text": "bài ngày mai dù",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 80.6,
+          "v4_probs": [
+            80.6,
+            11.4,
+            8.0
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 82.5
+        },
+        {
+          "row_idx": 3301,
+          "text": "Huyền Khánh Phùng nếu e không tiện thì tôi sẽ book vé vào Hà Nội làm người yêu em ??? Và tối nay chúng ta sẽ địt",
+          "norm_text": "huyền khánh phùng nếu e không tiện thì tôi sẽ book vé vào hà nội làm người yêu em ??? và tối hôm nay chúng ta sẽ địt",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 80.5,
+          "v4_probs": [
+            80.5,
+            10.6,
+            8.9
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 81.2
+        },
+        {
+          "row_idx": 1523,
+          "text": "cho a bu voi",
+          "norm_text": "chờ a bu với",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 80.4,
+          "v4_probs": [
+            80.4,
+            9.9,
+            9.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 80.5
+        },
+        {
+          "row_idx": 214,
+          "text": "Đậu rồi má hay đậu má rồi các bạn nhỏ ??? :)))",
+          "norm_text": "đậu rồi má hay đậu má rồi các bạn nhỏ ??? :)))",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 80.1,
+          "v4_probs": [
+            80.1,
+            11.8,
+            8.0
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 82.5
+        },
+        {
+          "row_idx": 1601,
+          "text": "T cố gắng nghe hết nhưng đâu tai thật sự",
+          "norm_text": "tao cố gắng nghe hết nhưng đâu tai thật sự",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 79.2,
+          "v4_probs": [
+            79.2,
+            12.9,
+            7.9
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 81.0
+        },
+        {
+          "row_idx": 704,
+          "text": "toàn các cô gái ngồi xổm trym quệt đất ạ..",
+          "norm_text": "toàn các cô gái ngồi xổm trym quệt đất ạ.",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 79.1,
+          "v4_probs": [
+            79.1,
+            12.3,
+            8.5
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 64.2
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 960,
+          "text": "Công nghệ xây cầu mới của đảng và nhà nước ta đấy! Thế giới chưa nước nào có đâu",
+          "norm_text": "công nghệ xây cầu mới của đảng và nhà nước ta đấy! vậy giới chưa nước nào có đâu",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 59.7,
+          "v4_probs": [
+            59.7,
+            13.4,
+            26.8
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 66.5
+        },
+        {
+          "row_idx": 1300,
+          "text": "Nghe như đấm vào tai",
+          "norm_text": "nghe như đấm vào tai",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 59.4,
+          "v4_probs": [
+            59.4,
+            35.0,
+            5.6
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 66.6
+        },
+        {
+          "row_idx": 4479,
+          "text": "Trần Diên Dưỡng cái ghế vl đấy",
+          "norm_text": "trần diên dưỡng cái ghế vãi lồn đấy",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 59.0,
+          "v4_probs": [
+            59.0,
+            30.6,
+            10.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 50.5
+        },
+        {
+          "row_idx": 495,
+          "text": "Kg Phan dong may' chui vao trong nay lam gi ?",
+          "norm_text": "kg phan dong may' chui vao trong hôm nay lắm gì ?",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.9,
+          "v4_probs": [
+            58.9,
+            17.0,
+            24.2
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 49.8
+        },
+        {
+          "row_idx": 2988,
+          "text": "Ờ face dành cho con người k dành cho thú vật ok",
+          "norm_text": "ờ face dành chờ con người không dành chờ thú vật ok",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.8,
+          "v4_probs": [
+            58.8,
+            23.6,
+            17.6
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 59.0
+        },
+        {
+          "row_idx": 2847,
+          "text": "Các ông có làm công ăn lương k?hay hàng tháng cứ đều đặn có thêm nguồn thu nhập khác từ việc nhận hối lộ ,quà biếu?",
+          "norm_text": "các ông có làm công ăn lương k?hay hàng tháng cứ đều đặn có thêm nguồn thu nhập khác từ việc nhận hối lộ ,quà biếu?",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.5,
+          "v4_probs": [
+            58.5,
+            20.8,
+            20.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 58.7
+        },
+        {
+          "row_idx": 335,
+          "text": "Thật ra là quên kéo khóa quần ngoài lộ quần trong nên để lộ hẳn thành phong cách mới cho nó đỡ quê",
+          "norm_text": "thật ra là quên kéo khóa quần ngoài lộ quần trong nên để lộ hẳn thành phong cách mới chờ nó đỡ quê",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.3,
+          "v4_probs": [
+            58.3,
+            34.2,
+            7.5
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 70.4
+        },
+        {
+          "row_idx": 3713,
+          "text": "Chưa thử loz xách tay bao h,có thì ới 😂",
+          "norm_text": "chưa thử lồn xách tay bao h,có thì ới 😂",
+          "true": "OFFENSIVE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.3,
+          "v4_probs": [
+            58.3,
+            33.7,
+            7.9
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 65.8
+        }
+      ]
+    },
+    "OFFENSIVE_to_HATE": {
+      "total_count": 83,
+      "top_confident": [
+        {
+          "row_idx": 3860,
+          "text": "Like và cm tụi nó ăn được hay sao mà ham hố vậy trời. Lũ điên",
+          "norm_text": "like và chúng mày tụi nó ăn được hay sao mà ham hố vậy trời. lũ điên",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 95.6,
+          "v4_probs": [
+            1.0,
+            3.4,
+            95.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 96.3
+        },
+        {
+          "row_idx": 4283,
+          "text": "Chỉ có óc chó mới nghe giặc tàu",
+          "norm_text": "chỉ có ngủ dốt mới nghe giặc tàu",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 94.1,
+          "v4_probs": [
+            0.8,
+            5.1,
+            94.1
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 89.2
+        },
+        {
+          "row_idx": 3991,
+          "text": "giong ca lozz trong lang fo",
+          "norm_text": "giong công an lồn trong lang fo",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 93.6,
+          "v4_probs": [
+            1.3,
+            5.1,
+            93.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 89.5
+        },
+        {
+          "row_idx": 6598,
+          "text": "giong ca lozz trong lang fo",
+          "norm_text": "giong công an lồn trong lang fo",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 93.6,
+          "v4_probs": [
+            1.3,
+            5.1,
+            93.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 89.5
+        },
+        {
+          "row_idx": 1387,
+          "text": "Dạo này bệnh lợn tả châu phi tạm yên !! Bây giờ lại bắt đầu bệnh bò điên hoang tưởng , rối loạn phân liệt ông giáo ạh ! Thế có nguy ko chứ",
+          "norm_text": "dạo này bệnh lợn tả châu phi tạm yên !! bây giờ lại bắt đầu bệnh bò điên hoang tưởng , rối loạn phân liệt ông giáo ạh ! vậy có nguy không chứ",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 93.4,
+          "v4_probs": [
+            1.4,
+            5.2,
+            93.4
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 93.5
+        },
+        {
+          "row_idx": 670,
+          "text": "Dan lm kho dan.do ngu",
+          "norm_text": "dan làm khó dan.kẻ ngủ dốt",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 93.0,
+          "v4_probs": [
+            1.2,
+            5.8,
+            93.0
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 88.9
+        },
+        {
+          "row_idx": 4255,
+          "text": "Hèn gì chúng nó chỉ dám nói là ko có liên quan. Cái địt mẹ mấy thằng lớn",
+          "norm_text": "hèn gì chúng nó chỉ dám nói là không có liên quan. cái địt mẹ mấy thằng lớn",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 92.3,
+          "v4_probs": [
+            0.8,
+            6.9,
+            92.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 95.5
+        },
+        {
+          "row_idx": 2714,
+          "text": "Nhanh chậm cái con mẹ chúng mày =)))",
+          "norm_text": "nhanh chậm cái mẹ của người tạ chúng mày =)))",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 92.2,
+          "v4_probs": [
+            2.6,
+            5.2,
+            92.2
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 82.7
+        },
+        {
+          "row_idx": 3063,
+          "text": "Nguyễn Ngọc Sơn dm chac may lam pr cho cai page nay chac",
+          "norm_text": "nguyễn ngọc sơn đụ mẹ chac mày lắm pr chờ cai page hôm nay chac",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 91.7,
+          "v4_probs": [
+            2.7,
+            5.6,
+            91.7
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 87.9
+        },
+        {
+          "row_idx": 6634,
+          "text": "Khi bạn muốn bợ đít ai đó nhưng bạn không có não. Ngu như lợn nhưng vẫn làm báo Đảng đĩ.",
+          "norm_text": "khi bạn muốn bợ đít ai đó nhưng bạn không có não. ngủ như lợn nhưng vẫn làm báo đảng đĩ.",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 91.0,
+          "v4_probs": [
+            0.7,
+            8.3,
+            91.0
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 95.5
+        },
+        {
+          "row_idx": 4079,
+          "text": "Tốt nhất là giết bỏ đi vài thành phần óc chó đó là vừa",
+          "norm_text": "tốt nhất là giết bỏ đi vài thành phần ngủ dốt đó là vừa",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 90.1,
+          "v4_probs": [
+            1.3,
+            8.6,
+            90.1
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 85.5
+        },
+        {
+          "row_idx": 2114,
+          "text": "Đánh chết mẹ nó đi chị để nó mất dạy quá",
+          "norm_text": "đánh chết mẹ nó đi chị để nó thiếu giáo dục quá",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 88.8,
+          "v4_probs": [
+            1.9,
+            9.3,
+            88.8
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 85.3
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 613,
+          "text": "Mikhai chốp còn biết nhảu khỏi tàu đắm,chứ bọn này đéo nhẩy đâu,ảo thuật gia và phim ở hollywood phải gọi bằng \"Cụ\"🤣",
+          "norm_text": "mikhai chốp còn biết nhảu khỏi tàu đắm,chứ bọn này đéo nhẩy đâu,ảo thuật gia và phim ở hollywood phải gọi bằng \"cụ\"🤣",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 59.8,
+          "v4_probs": [
+            22.1,
+            18.1,
+            59.8
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 67.1
+        },
+        {
+          "row_idx": 2998,
+          "text": "Đợi cl thêm câu địt chị m độ said :v",
+          "norm_text": "chờ con lồn thêm câu địt chị mày độ said :v",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 59.6,
+          "v4_probs": [
+            3.0,
+            37.5,
+            59.6
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 72.3
+        },
+        {
+          "row_idx": 4436,
+          "text": "Mẹ làm cx nói k làm cx nói:)) mai đại hội r đấy sủa đi:))",
+          "norm_text": "mẹ làm cũng nói không làm cũng nói:)) ngày mai đại hội rồi đấy sủa đi:))",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 59.2,
+          "v4_probs": [
+            3.5,
+            37.3,
+            59.2
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 58.9
+        },
+        {
+          "row_idx": 2396,
+          "text": "dùng tiền ém nhẹm cu ơi. từ nguyên đơn thành bị đơn thôi, 1 người ko thể chống cả tập đoàn được",
+          "norm_text": "dùng tiền ém nhẹm cu ơi. từ nguyên đơn thành bị đơn thôi, 1 người không thể chống cả tập đoàn được",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 58.8,
+          "v4_probs": [
+            23.1,
+            18.1,
+            58.8
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 57.9
+        },
+        {
+          "row_idx": 4328,
+          "text": "@Chuyên gia dạy chó chuan men kkkk",
+          "norm_text": "@chuyên gia dạy chó chuan men không",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 58.3,
+          "v4_probs": [
+            27.3,
+            14.4,
+            58.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 57.7
+        },
+        {
+          "row_idx": 4754,
+          "text": "Dkm cá chết là do k biết bơi nhá đỏ đo cái loz què̉",
+          "norm_text": "địt con mẹ cá chết là dở không biết bơi nhá đỏ đo cái lồn què̉",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 57.8,
+          "v4_probs": [
+            0.7,
+            41.6,
+            57.8
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 52.7
+        },
+        {
+          "row_idx": 6050,
+          "text": "có học thức chỉ tiếc văn hoá quá kém ...ý thức thua cả một con chó",
+          "norm_text": "có học thức chỉ tiếc văn hoá quá kém ...ý thức thua cả một con chó",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 56.3,
+          "v4_probs": [
+            1.2,
+            42.4,
+            56.3
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 76.1
+        },
+        {
+          "row_idx": 717,
+          "text": "Ở Việt Nam! Nó là cái l đó",
+          "norm_text": "ở việt nam! nó là cái l đó",
+          "true": "OFFENSIVE",
+          "v4_pred": "HATE",
+          "v4_conf": 54.1,
+          "v4_probs": [
+            2.5,
+            43.3,
+            54.1
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 77.1
+        }
+      ]
+    },
+    "HATE_to_CLEAN": {
+      "total_count": 127,
+      "top_confident": [
+        {
+          "row_idx": 1955,
+          "text": "Nhung ơi Nhung ra đây mà xem nè em :) xem em đã làm j cho đất nước nè :)",
+          "norm_text": "nhung ơi nhung ra đây mà xem nè em :) xem em đã làm gì chờ đất nước nè :)",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 83.3,
+          "v4_probs": [
+            83.3,
+            8.3,
+            8.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 84.2
+        },
+        {
+          "row_idx": 3783,
+          "text": "Sau đợt này về mở 1 chuỗi cửa hàng bánh tráng đc rồi chúc mừng anh 😏",
+          "norm_text": "sau đợt này về mở 1 chuỗi cửa hàng bánh tráng được rồi chúc mừng anh 😏",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.9,
+          "v4_probs": [
+            82.9,
+            10.3,
+            6.8
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 86.2
+        },
+        {
+          "row_idx": 3996,
+          "text": "Tuấn Mạnh :))) Nhật nổi tiếng biến thái mà",
+          "norm_text": "tuấn mạnh :))) nhật nổi tiếng biến đi thái mà",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.9,
+          "v4_probs": [
+            82.9,
+            8.8,
+            8.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 79.9
+        },
+        {
+          "row_idx": 1874,
+          "text": "Thôi anh ơi chuẩn bị về mở tiệm bánh tráng là được rồi",
+          "norm_text": "thôi anh ơi đúng bị về mở quán bánh tráng là được rồi",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.7,
+          "v4_probs": [
+            82.7,
+            10.1,
+            7.1
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 85.1
+        },
+        {
+          "row_idx": 5385,
+          "text": "Cđ châu md quá tr r🤣🤣",
+          "norm_text": "cao đẳng châu md quá tr r🤣🤣",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.7,
+          "v4_probs": [
+            82.7,
+            10.1,
+            7.2
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 79.6
+        },
+        {
+          "row_idx": 2945,
+          "text": "Hoàng Văn nếu là nhà tài trợ thưởng thì ko mất thuế,nhưng sợ ko biết có tới tay mấy e đc ko nè",
+          "norm_text": "hoàng văn nếu là nhà tài trợ thưởng thì không mất thuế,nhưng sợ không biết có tới tay mấy e được không nè",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.6,
+          "v4_probs": [
+            82.6,
+            9.3,
+            8.1
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 83.4
+        },
+        {
+          "row_idx": 3283,
+          "text": "Cô mina dễ thương hơn ml của thầy 😀",
+          "norm_text": "cô mina dễ thương hơn ml của thầy 😀",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 82.3,
+          "v4_probs": [
+            82.3,
+            7.9,
+            9.8
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 79.0
+        },
+        {
+          "row_idx": 6150,
+          "text": "Trấn thành đẹp trai đụ hariwon",
+          "norm_text": "trấn thành đẹp trai đụ hariwon",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.7,
+          "v4_probs": [
+            81.7,
+            11.2,
+            7.0
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 72.3
+        },
+        {
+          "row_idx": 5205,
+          "text": "Mấy bóng khung",
+          "norm_text": "mấy bóng khung",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.5,
+          "v4_probs": [
+            81.5,
+            10.0,
+            8.5
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 78.8
+        },
+        {
+          "row_idx": 6436,
+          "text": "Đậu má thầy ok chưa ?",
+          "norm_text": "đậu má thầy ok chưa ?",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 81.2,
+          "v4_probs": [
+            81.2,
+            10.3,
+            8.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 79.6
+        },
+        {
+          "row_idx": 5925,
+          "text": "Vũ Khắc Tiệp-kẻ chân dài, đầu ngắn?",
+          "norm_text": "vũ khắc tiệp-kẻ chân dài, đầu ngắn?",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 79.8,
+          "v4_probs": [
+            79.8,
+            11.7,
+            8.5
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 76.1
+        },
+        {
+          "row_idx": 705,
+          "text": "Tiên tri Trần Dần về  Việt Nam ở nghĩa trang bình an",
+          "norm_text": "tiên tri trần dần về việt năm ở nghĩa trang bình an",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 79.5,
+          "v4_probs": [
+            79.5,
+            9.4,
+            11.1
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 80.4
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 1936,
+          "text": "Vũ Thanh Huyền khi bạn cmt nhưng lại quên lắp não :v",
+          "norm_text": "vũ thanh huyền khi bạn bình luận nhưng lại quên lắp não :v",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 60.0,
+          "v4_probs": [
+            60.0,
+            19.2,
+            20.8
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 73.3
+        },
+        {
+          "row_idx": 4500,
+          "text": "Vẫn còn nhiều người ý thức kém hơn cả điểm English của toi=)))",
+          "norm_text": "vẫn còn nhiều người ý thức kém hơn cả điểm english của toi=)))",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 59.8,
+          "v4_probs": [
+            59.8,
+            14.8,
+            25.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 59.3
+        },
+        {
+          "row_idx": 1442,
+          "text": "Đưa lên kiểu này có khi ngày mai nó cho người ra đập bỏ luôn là hiểu nhé 😭",
+          "norm_text": "đưa lên kiểu này có khi ngày ngày mai nó chờ người ra đập bỏ luôn là hiểu nhé 😭",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 59.7,
+          "v4_probs": [
+            59.7,
+            24.6,
+            15.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 64.0
+        },
+        {
+          "row_idx": 1375,
+          "text": "Da bao dung nghe cs noi !!!",
+          "norm_text": "da bao đúng nghe cs nói !!!",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.4,
+          "v4_probs": [
+            58.4,
+            15.6,
+            25.9
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 57.4
+        },
+        {
+          "row_idx": 3047,
+          "text": "day la mot ong gia dien thoi dai  ong co xau ho khong   ??",
+          "norm_text": "day la mot ong gia dien thôi dai ong co xấu ho không ??",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 58.0,
+          "v4_probs": [
+            58.0,
+            9.7,
+            32.4
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 49.0
+        },
+        {
+          "row_idx": 1888,
+          "text": "Giống loài Loan luân la vây",
+          "norm_text": "giống loài loan luân la vây",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 57.8,
+          "v4_probs": [
+            57.8,
+            15.8,
+            26.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 65.0
+        },
+        {
+          "row_idx": 5530,
+          "text": "Thôi bớt ngựa ông... đừng đi tùm lum để khéo mắc bệnh rồi cách li... là dân việt nam mừng lắm rồi",
+          "norm_text": "thôi bớt ngựa ông... đừng đi tùm lum để khéo mắc bệnh rồi cách li... là dân việt năm mừng lắm rồi",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 57.2,
+          "v4_probs": [
+            57.2,
+            14.1,
+            28.7
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 49.6
+        },
+        {
+          "row_idx": 4071,
+          "text": "Biết vậy bắn chết ông này trước cho ông hỏi tiên chi để khỏi có corona 👾",
+          "norm_text": "biết vậy bắn chết ông này trước chờ ông hỏi tiên chi để khỏi có corona 👾",
+          "true": "HATE",
+          "v4_pred": "CLEAN",
+          "v4_conf": 56.2,
+          "v4_probs": [
+            56.2,
+            12.4,
+            31.4
+          ],
+          "v3_pred": "CLEAN",
+          "v3_conf": 64.8
+        }
+      ]
+    },
+    "HATE_to_OFFENSIVE": {
+      "total_count": 83,
+      "top_confident": [
+        {
+          "row_idx": 272,
+          "text": "Cái mặt là nhìn dell ưa nổi với bị nứng lâu năm",
+          "norm_text": "cái mặt là nhìn đéo ưa nổi với bị nứng lâu năm",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 97.3,
+          "v4_probs": [
+            1.1,
+            97.3,
+            1.5
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 95.1
+        },
+        {
+          "row_idx": 3902,
+          "text": "Đm crush :)",
+          "norm_text": "đụ mẹ người yêu :)",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 92.0,
+          "v4_probs": [
+            1.3,
+            92.0,
+            6.8
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 76.7
+        },
+        {
+          "row_idx": 2966,
+          "text": "Nguyễn Phương Linh sống thật đéo gì",
+          "norm_text": "nguyễn phương linh sống thật đéo gì",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 90.8,
+          "v4_probs": [
+            4.2,
+            90.8,
+            5.0
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 80.3
+        },
+        {
+          "row_idx": 2683,
+          "text": "Đi làm osin mà xạo lol ghê",
+          "norm_text": "đi làm osin mà xạo lồn ghê",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 88.8,
+          "v4_probs": [
+            0.6,
+            88.8,
+            10.6
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 54.0
+        },
+        {
+          "row_idx": 1751,
+          "text": "Phát biểu nguu vãi",
+          "norm_text": "phát biểu ngu vãi",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 87.4,
+          "v4_probs": [
+            2.7,
+            87.4,
+            9.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 72.4
+        },
+        {
+          "row_idx": 1242,
+          "text": "Mồm vén lên như cái bồn cầu",
+          "norm_text": "mồm vén lên như cái bồn cầu",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 86.3,
+          "v4_probs": [
+            9.0,
+            86.3,
+            4.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 84.3
+        },
+        {
+          "row_idx": 5531,
+          "text": "Con mẹ day làm răng giả ghê quá",
+          "norm_text": "con mẹ day làm răng giả ghê quá",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 85.3,
+          "v4_probs": [
+            3.9,
+            85.3,
+            10.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 47.9
+        },
+        {
+          "row_idx": 1130,
+          "text": "nhìn cái mỏ giống cái L quá, cho nên mở miệng ra là L kg hà.",
+          "norm_text": "nhìn cái mỏ giống cái l quá, chờ nên mở miệng ra là l kg hà.",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 83.5,
+          "v4_probs": [
+            1.0,
+            83.5,
+            15.5
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 86.6
+        },
+        {
+          "row_idx": 2884,
+          "text": "Loại này nên bắn, đéo cần bịnh hay không.",
+          "norm_text": "loại này nên bắn, đéo cần bịnh hay không.",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 82.8,
+          "v4_probs": [
+            10.1,
+            82.8,
+            7.2
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 76.9
+        },
+        {
+          "row_idx": 113,
+          "text": "Đem ra bắn ngay cái thể loại ấy",
+          "norm_text": "đem ra bắn ngay cái thể loại ấy",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 80.7,
+          "v4_probs": [
+            5.4,
+            80.7,
+            13.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 81.1
+        },
+        {
+          "row_idx": 4613,
+          "text": "mặt nhìn giống cái âm hộ gái nhật Ge",
+          "norm_text": "mặt nhìn giống cái âm hộ gái nhật ge",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 80.4,
+          "v4_probs": [
+            6.0,
+            80.4,
+            13.6
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 45.7
+        },
+        {
+          "row_idx": 4026,
+          "text": "Sena nhìn mặc như lồn",
+          "norm_text": "sena nhìn mặc như bộ phận sinh dục nữ",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 80.0,
+          "v4_probs": [
+            2.1,
+            80.0,
+            17.8
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 44.8
+        }
+      ],
+      "mid_borderline": [
+        {
+          "row_idx": 4729,
+          "text": "Lần sau bắt gặp chụp thành quả + chủ vũng nước đái = ghép lại. Up nó lên gr cty cho đội quần luôn 😃",
+          "norm_text": "lần sau bắt gặp chụp thành quả + chủ vũng nước đái = ghép lại. up nó lên nhóm cộng đồng công ty chờ đội quần luôn 😃",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 59.6,
+          "v4_probs": [
+            23.3,
+            59.6,
+            17.0
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 57.7
+        },
+        {
+          "row_idx": 3575,
+          "text": "Nguyễn Hoàng Lực phục cái máu lồn",
+          "norm_text": "nguyễn hoàng lực phục cái máu bộ phận sinh dục nữ",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 58.0,
+          "v4_probs": [
+            1.4,
+            58.0,
+            40.6
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 45.1
+        },
+        {
+          "row_idx": 5178,
+          "text": "Xã hội thối nát",
+          "norm_text": "xã hội thối nát",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.9,
+          "v4_probs": [
+            1.0,
+            57.9,
+            41.1
+          ],
+          "v3_pred": "HATE",
+          "v3_conf": 59.9
+        },
+        {
+          "row_idx": 235,
+          "text": "Ko xin nó thì đái ra mà hết hạn hán nhé",
+          "norm_text": "không xin nó thì đái ra mà hết hạn hán nhé",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.5,
+          "v4_probs": [
+            31.8,
+            57.5,
+            10.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 61.8
+        },
+        {
+          "row_idx": 1086,
+          "text": "Dkm phat ,noi nhu c",
+          "norm_text": "địt con mẹ phat ,noi nhu c",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.3,
+          "v4_probs": [
+            0.6,
+            57.3,
+            42.1
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 53.7
+        },
+        {
+          "row_idx": 3903,
+          "text": "Đừng bao h so sánh abe với sela bởi vì abe tuổi lol mà so đc",
+          "norm_text": "đừng bao bây giờ sợ sánh abe với sela bởi vì abe tuổi lồn mà sợ được",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.1,
+          "v4_probs": [
+            11.9,
+            57.1,
+            30.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 41.9
+        },
+        {
+          "row_idx": 4990,
+          "text": "Đừng bao h so sánh abe với sela bởi vì abe tuổi lol mà so đc",
+          "norm_text": "đừng bao bây giờ sợ sánh abe với sela bởi vì abe tuổi lồn mà sợ được",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 57.1,
+          "v4_probs": [
+            11.9,
+            57.1,
+            30.9
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 41.9
+        },
+        {
+          "row_idx": 2098,
+          "text": "Hát dỡ mà hát hoài đuỹ khùng vàbg mã",
+          "norm_text": "hát dỡ mà hát hoài đuỹ khùng vàbg mã",
+          "true": "HATE",
+          "v4_pred": "OFFENSIVE",
+          "v4_conf": 56.9,
+          "v4_probs": [
+            21.5,
+            56.9,
+            21.7
+          ],
+          "v3_pred": "OFFENSIVE",
+          "v3_conf": 70.2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1116 @@
+{
+  "b1_loss_verification": {
+    "pytorch_actual": 1.818451166152954,
+    "formula_A_diff": 2.0184810161590576,
+    "formula_B_diff": 2.384185791015625e-07,
+    "formula_C1_diff": 0.1704246997833252,
+    "formula_C2_diff": 1.1920928910669204e-08,
+    "formula_D_diff": 0.03133809566497803,
+    "formula_E_diff": 0.01843583583831787
+  },
+  "b2_ct1_analysis": {
+    "dict_total_rows": 1533,
+    "dict_unique_keys": 1533,
+    "identity_rules_count": 58,
+    "category_dict_sizes": {
+      "viet_tat": 442,
+      "xuc_pham": 179,
+      "doi_song": 171,
+      "giao_tiep": 124,
+      "tuc_tiu": 109,
+      "gen_z": 89,
+      "thu_ghet": 80,
+      "hoc_tap": 42,
+      "game": 40,
+      "tinh_cam": 40,
+      "tu_long": 36,
+      "khen_ngoi": 33,
+      "cong_nghe": 32,
+      "cam_xuc": 25,
+      "thuong_mai": 23,
+      "che_bai": 16,
+      "cau_hoi": 15,
+      "mang_xa_hoi": 13,
+      "gia_dinh": 10,
+      "bao_luc": 8,
+      "cong_viec": 6
+    },
+    "train": {
+      "total_comments": 24046,
+      "changed_any": 12702,
+      "changed_any_pct": 52.82,
+      "changed_url": 19,
+      "changed_evasion": 193,
+      "changed_elong": 709,
+      "changed_dict": 12366,
+      "changed_dict_pct": 51.43,
+      "unique_rules_activated": 609,
+      "unique_rules_activated_pct": 39.73,
+      "multi_rule_sents": 5350,
+      "multi_rule_sents_pct": 22.25,
+      "rules_per_sent_dist": {
+        "1": 7016,
+        "4+": 1170,
+        "0": 11680,
+        "2": 2895,
+        "3": 1285
+      },
+      "cat_sent_counts": {
+        "viet_tat": 10492,
+        "tuc_tiu": 1109,
+        "xuc_pham": 1013,
+        "tu_long": 450,
+        "game": 421,
+        "thu_ghet": 354,
+        "cong_nghe": 206,
+        "gen_z": 181,
+        "doi_song": 176,
+        "mang_xa_hoi": 167,
+        "cau_hoi": 66,
+        "hoc_tap": 44,
+        "giao_tiep": 29,
+        "cam_xuc": 29,
+        "khen_ngoi": 24,
+        "gia_dinh": 10,
+        "tinh_cam": 9,
+        "bao_luc": 1
+      },
+      "top_20_rules": [
+        [
+          "cho",
+          2046
+        ],
+        [
+          "ko",
+          1366
+        ],
+        [
+          "k",
+          1028
+        ],
+        [
+          "thế",
+          844
+        ],
+        [
+          "đc",
+          626
+        ],
+        [
+          "nha",
+          574
+        ],
+        [
+          "minh",
+          544
+        ],
+        [
+          "nam",
+          475
+        ],
+        [
+          "qua",
+          456
+        ],
+        [
+          "t",
+          450
+        ],
+        [
+          "nay",
+          406
+        ],
+        [
+          "vl",
+          396
+        ],
+        [
+          "m",
+          352
+        ],
+        [
+          "ngu",
+          307
+        ],
+        [
+          "quan",
+          287
+        ],
+        [
+          "do",
+          282
+        ],
+        [
+          "r",
+          274
+        ],
+        [
+          "ad",
+          264
+        ],
+        [
+          "coi",
+          263
+        ],
+        [
+          "tui",
+          258
+        ]
+      ],
+      "sample_ambiguous": [
+        [
+          "Đúng là bọn mắt híp lò xo thụt :))) bên việt nam t cái này ra cách đây 10 năm r và bọn t gọi là cái ",
+          "đúng là bọn mắt híp lò xo thụt :))) bên việt năm tao cái này ra cách đây 10 năm rồi và bọn tao gọi l",
+          [
+            "nam",
+            "t",
+            "r",
+            "t"
+          ]
+        ],
+        [
+          "Đố chúng m nhận ra ai",
+          "đố chúng mày nhận ra ai",
+          [
+            "m"
+          ]
+        ],
+        [
+          "Sao t gửi đc bây",
+          "sao tao gửi được bây",
+          [
+            "t",
+            "đc"
+          ]
+        ],
+        [
+          "mài có óc để suy nghĩ ko add? cái đồng băng đó mài tính đào hồ bnhiu cho đủ hả thằng ngu?",
+          "mày có óc để suy nghĩ không add? cái đồng băng đó mày tính đào hồ bnhiu chờ đủ hả thằng ngu?",
+          [
+            "mài",
+            "ko",
+            "mài",
+            "cho"
+          ]
+        ],
+        [
+          "phải thầy k ta",
+          "phải thầy không ta",
+          [
+            "k"
+          ]
+        ],
+        [
+          "Ý thức còn ít hơn cả số tiền trong túi t",
+          "ý thức còn ít hơn cả số tiền trong túi tao",
+          [
+            "t"
+          ]
+        ],
+        [
+          "mẹ, sao bộ k mở cửa hàng kinh doanh bán bình luôn cho dân, ko lại phạt vì mua phải bình đểu :)))",
+          "mẹ, sao bộ không mở cửa hàng kinh doanh bán bình luôn chờ dân, không lại phạt vì mua phải bình đểu :",
+          [
+            "k",
+            "cho",
+            "ko"
+          ]
+        ],
+        [
+          "Cuối cùng anh đã trở lại. Em tưởng anh biến mất luôn cho em mừng 🙂 thiệt là tình( nội dung mang tính",
+          "cuối cùng anh đã trở lại. em tưởng anh biến đi mất luôn chờ em mừng 🙂 thiệt là tình( nội đúng mang t",
+          [
+            "biến",
+            "cho",
+            "dung",
+            "ko"
+          ]
+        ],
+        [
+          "Chi 3 cai gi cung co nhung cai lờ la chi 3 hét kiếp nay cung k bao gio co .",
+          "chi 3 cái gì cũng co nhung cai lờ la chi 3 hét kiếp hôm nay cũng không bao giờ co .",
+          [
+            "bao gio",
+            "cai gi",
+            "cung",
+            "nay",
+            "cung",
+            "k"
+          ]
+        ],
+        [
+          "ko vào thì lấy đâu ra vốn vay FDI cho các anh đút túi ?",
+          "không vào thì lấy đâu ra vốn vậy fdi chờ các anh đút túi ?",
+          [
+            "ko",
+            "vay",
+            "cho"
+          ]
+        ]
+      ]
+    },
+    "test": {
+      "total_comments": 6680,
+      "changed_any": 3528,
+      "changed_any_pct": 52.81,
+      "changed_url": 2,
+      "changed_evasion": 56,
+      "changed_elong": 178,
+      "changed_dict": 3419,
+      "changed_dict_pct": 51.18,
+      "unique_rules_activated": 447,
+      "unique_rules_activated_pct": 29.16,
+      "multi_rule_sents": 1497,
+      "multi_rule_sents_pct": 22.41,
+      "rules_per_sent_dist": {
+        "3": 348,
+        "0": 3261,
+        "4+": 340,
+        "2": 809,
+        "1": 1922
+      },
+      "cat_sent_counts": {
+        "viet_tat": 2912,
+        "xuc_pham": 288,
+        "tuc_tiu": 275,
+        "tu_long": 117,
+        "game": 97,
+        "thu_ghet": 84,
+        "gen_z": 61,
+        "mang_xa_hoi": 60,
+        "cong_nghe": 52,
+        "doi_song": 52,
+        "cau_hoi": 16,
+        "hoc_tap": 12,
+        "tinh_cam": 11,
+        "cam_xuc": 10,
+        "giao_tiep": 8,
+        "khen_ngoi": 7,
+        "gia_dinh": 3
+      },
+      "top_20_rules": [
+        [
+          "cho",
+          540
+        ],
+        [
+          "ko",
+          359
+        ],
+        [
+          "k",
+          271
+        ],
+        [
+          "thế",
+          233
+        ],
+        [
+          "minh",
+          171
+        ],
+        [
+          "đc",
+          165
+        ],
+        [
+          "nha",
+          162
+        ],
+        [
+          "qua",
+          141
+        ],
+        [
+          "nam",
+          136
+        ],
+        [
+          "t",
+          125
+        ],
+        [
+          "nay",
+          124
+        ],
+        [
+          "do",
+          96
+        ],
+        [
+          "m",
+          95
+        ],
+        [
+          "quan",
+          93
+        ],
+        [
+          "r",
+          92
+        ],
+        [
+          "vl",
+          86
+        ],
+        [
+          "ngu",
+          76
+        ],
+        [
+          "ca",
+          67
+        ],
+        [
+          "ng",
+          67
+        ],
+        [
+          "mọi",
+          65
+        ]
+      ],
+      "sample_ambiguous": [
+        [
+          "K có điểm dừng luôn hả trời ☹️☹️☹️",
+          "không có điểm dừng luôn hả trời ☹️☹️☹️",
+          [
+            "k"
+          ]
+        ],
+        [
+          "(Y) page này ad nó kiến thức uyên sâu lắm từ xây dựng tài chính y tế cái j n cũng am hiểu =)))) ngu ",
+          "(y) page này xạ thủ chủ lực nó kiến thức uyên sâu lắm từ xây dựng tài chính y tế cái gì n cũng am hi",
+          [
+            "ad",
+            "j",
+            "ngu",
+            "k"
+          ]
+        ],
+        [
+          "A kể chuyện n lại hay vl 😂",
+          "a kể chuyện n lại hay vãi lồn 😂",
+          [
+            "vl"
+          ]
+        ],
+        [
+          "K nói thì tự kiêu,nói thì lại tự ái chứ í thức thế ai mà chịu nổi😡",
+          "không nói thì tự kiêu,nói thì lại tự ái chứ í thức vậy ai mà chịu nổi😡",
+          [
+            "k",
+            "thế"
+          ]
+        ],
+        [
+          "Cây bút đẹp vl",
+          "cây bút đẹp vãi lồn",
+          [
+            "vl"
+          ]
+        ],
+        [
+          "Theo trung cộng đi rồi đến lúc ko còn lợi dụng đc bà sẽ thấy cảnh. Hãy nhớ câu đừng nghe những gì cs",
+          "theo trung cộng đi rồi đến lúc không còn lợi dụng được bà sẽ thấy cảnh. hãy nhớ câu đừng nghe những ",
+          [
+            "ko",
+            "đc"
+          ]
+        ],
+        [
+          "Nặc Na t cũng ko bt nữa😁",
+          "nặc na tao cũng không biết nữa😁",
+          [
+            "t",
+            "ko",
+            "bt"
+          ]
+        ],
+        [
+          "bán hàng rẻ ko thơm lâu thì nói không thơm lâu . nói hàng fake . mắc j quảng bá làm như tốt lắm .",
+          "bán hàng rẻ không thơm lâu thì nói không thơm lâu . nói hàng fake . mắc gì quảng bá làm như tốt lắm ",
+          [
+            "ko",
+            "j"
+          ]
+        ],
+        [
+          "tương lai mong sao tùng xẽ ko chịu hiểm hoạ chụp ảnh tự sướng như anh độ ngày xưa😅",
+          "tương lai mong sao tùng xẽ không chịu hiểm hoạ chụp ảnh tự sướng như anh độ ngày xưa😅",
+          [
+            "ko"
+          ]
+        ],
+        [
+          "Co thi noi k co thi thoi ba noi oi",
+          "co thi nói không co thi thôi ba nói oi",
+          [
+            "noi",
+            "k",
+            "thoi",
+            "noi"
+          ]
+        ]
+      ]
+    }
+  },
+  "json_summary": {
+    "p1_count": 24,
+    "p2_count": 28,
+    "p1_v3": {
+      "phobert": {
+        "model_name": "phobert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8725,
+        "f1_macro": 0.6913,
+        "f1_weighted": 0.8763,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 2.47,
+        "is_improved": true,
+        "status": "✅ GIỮ (+2.47%) [Đã lưu best_phobert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 5.72,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9452,
+            "dev_loss": 0.8317,
+            "gap": -0.1135,
+            "dev_f1": 0.6811
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.806,
+            "dev_loss": 0.8171,
+            "gap": 0.0111,
+            "dev_f1": 0.7069
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5124,
+            211,
+            213
+          ],
+          [
+            137,
+            234,
+            73
+          ],
+          [
+            147,
+            71,
+            470
+          ]
+        ],
+        "macro_precision_pct": 67.42,
+        "macro_recall_pct": 71.12,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.75,
+            "recall": 92.36,
+            "f1": 93.54,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 45.35,
+            "recall": 52.7,
+            "f1": 48.75,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 62.17,
+            "recall": 68.31,
+            "f1": 65.1,
+            "support": 688
+          }
+        }
+      },
+      "xlm_r": {
+        "model_name": "xlm_r",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8524,
+        "f1_macro": 0.6509,
+        "f1_weighted": 0.8594,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 3.61,
+        "is_improved": true,
+        "status": "✅ GIỮ (+3.61%) [Đã lưu best_xlm_r_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1_ct2_ct3.pt",
+        "training_time_minutes": 7.2,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0144,
+            "dev_loss": 0.9131,
+            "gap": -0.1014,
+            "dev_f1": 0.6014
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.869,
+            "dev_loss": 0.8653,
+            "gap": -0.0037,
+            "dev_f1": 0.6561
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5030,
+            229,
+            289
+          ],
+          [
+            126,
+            212,
+            106
+          ],
+          [
+            151,
+            85,
+            452
+          ]
+        ],
+        "macro_precision_pct": 62.81,
+        "macro_recall_pct": 68.04,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.78,
+            "recall": 90.66,
+            "f1": 92.68,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 40.3,
+            "recall": 47.75,
+            "f1": 43.71,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 53.36,
+            "recall": 65.7,
+            "f1": 58.89,
+            "support": 688
+          }
+        }
+      },
+      "vibert": {
+        "model_name": "vibert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.86,
+        "f1_macro": 0.6579,
+        "f1_weighted": 0.8636,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": 1.81,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.81%) [Đã lưu best_vibert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_vibert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 5.54,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9614,
+            "dev_loss": 0.8643,
+            "gap": -0.0971,
+            "dev_f1": 0.6665
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.7908,
+            "dev_loss": 0.8502,
+            "gap": 0.0593,
+            "dev_f1": 0.693
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5102,
+            208,
+            238
+          ],
+          [
+            142,
+            208,
+            94
+          ],
+          [
+            180,
+            73,
+            435
+          ]
+        ],
+        "macro_precision_pct": 64.44,
+        "macro_recall_pct": 67.35,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.06,
+            "recall": 91.96,
+            "f1": 93.0,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 42.54,
+            "recall": 46.85,
+            "f1": 44.59,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 56.71,
+            "recall": 63.23,
+            "f1": 59.79,
+            "support": 688
+          }
+        }
+      },
+      "mbert": {
+        "model_name": "mbert",
+        "combo_key": "ct1_ct2_ct3",
+        "combo_title": "Lần 6: CT1 + CT2 + CT3 (Toàn diện)",
+        "accuracy": 0.8407,
+        "f1_macro": 0.6351,
+        "f1_weighted": 0.8498,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.22,
+        "is_improved": true,
+        "status": "✅ GIỮ (+1.22%) [Đã lưu best_mbert_ct1_ct2_ct3.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2_ct3.pt",
+        "training_time_minutes": 6.09,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9972,
+            "dev_loss": 0.8962,
+            "gap": -0.101,
+            "dev_f1": 0.6294
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.842,
+            "dev_loss": 0.8752,
+            "gap": 0.0332,
+            "dev_f1": 0.6606
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4958,
+            238,
+            352
+          ],
+          [
+            140,
+            203,
+            101
+          ],
+          [
+            142,
+            91,
+            455
+          ]
+        ],
+        "macro_precision_pct": 60.96,
+        "macro_recall_pct": 67.07,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.62,
+            "recall": 89.37,
+            "f1": 91.92,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 38.16,
+            "recall": 45.72,
+            "f1": 41.6,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 50.11,
+            "recall": 66.13,
+            "f1": 57.02,
+            "support": 688
+          }
+        }
+      }
+    },
+    "p2_v4": {
+      "phobert": {
+        "model_name": "phobert",
+        "model_id": "vinai/phobert-base-v2",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.866,
+        "f1_macro": 0.6828,
+        "f1_weighted": 0.8723,
+        "baseline_f1": 0.6666,
+        "delta_f1_pct": 1.62,
+        "is_improved": true,
+        "recall_clean": 0.9138,
+        "recall_offensive": 0.5338,
+        "recall_hate": 0.6948,
+        "context_accuracy_pct": 93.33,
+        "context_correct": 28,
+        "context_total": 30,
+        "status": "🏆 QUÁN QUÂN (+1.62%) [best_phobert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_phobert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.3,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9564,
+            "dev_loss": 0.8576,
+            "gap": -0.0988,
+            "dev_f1": 0.6771
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8192,
+            "dev_loss": 0.8407,
+            "gap": 0.0216,
+            "dev_f1": 0.6948
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5070,
+            228,
+            250
+          ],
+          [
+            124,
+            237,
+            83
+          ],
+          [
+            127,
+            83,
+            478
+          ]
+        ],
+        "macro_precision_pct": 65.82,
+        "macro_recall_pct": 71.41,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 95.28,
+            "recall": 91.38,
+            "f1": 93.29,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 43.25,
+            "recall": 53.38,
+            "f1": 47.78,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 58.94,
+            "recall": 69.48,
+            "f1": 63.78,
+            "support": 688
+          }
+        }
+      },
+      "xlm_r": {
+        "model_name": "xlm_r",
+        "model_id": "xlm-roberta-base",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8512,
+        "f1_macro": 0.6496,
+        "f1_weighted": 0.858,
+        "baseline_f1": 0.6148,
+        "delta_f1_pct": 3.48,
+        "is_improved": true,
+        "recall_clean": 0.9043,
+        "recall_offensive": 0.4527,
+        "recall_hate": 0.6802,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (+3.48%) [best_xlm_r_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_xlm_r_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 7.84,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0076,
+            "dev_loss": 0.9204,
+            "gap": -0.0872,
+            "dev_f1": 0.6087
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8673,
+            "dev_loss": 0.8837,
+            "gap": 0.0164,
+            "dev_f1": 0.6411
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5017,
+            193,
+            338
+          ],
+          [
+            138,
+            201,
+            105
+          ],
+          [
+            140,
+            80,
+            468
+          ]
+        ],
+        "macro_precision_pct": 62.84,
+        "macro_recall_pct": 67.91,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.75,
+            "recall": 90.43,
+            "f1": 92.54,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 42.41,
+            "recall": 45.27,
+            "f1": 43.79,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 51.37,
+            "recall": 68.02,
+            "f1": 58.54,
+            "support": 688
+          }
+        }
+      },
+      "vibert": {
+        "model_name": "vibert",
+        "model_id": "FPTAI/vibert-base-cased",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8382,
+        "f1_macro": 0.6251,
+        "f1_weighted": 0.8448,
+        "baseline_f1": 0.6398,
+        "delta_f1_pct": -1.47,
+        "is_improved": false,
+        "recall_clean": 0.9001,
+        "recall_offensive": 0.4685,
+        "recall_hate": 0.577,
+        "context_accuracy_pct": 96.67,
+        "context_correct": 29,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (-1.47%) [best_vibert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_vibert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.11,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.0043,
+            "dev_loss": 0.9177,
+            "gap": -0.0866,
+            "dev_f1": 0.6027
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8615,
+            "dev_loss": 0.8954,
+            "gap": 0.0339,
+            "dev_f1": 0.6431
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4994,
+            248,
+            306
+          ],
+          [
+            162,
+            208,
+            74
+          ],
+          [
+            193,
+            98,
+            397
+          ]
+        ],
+        "macro_precision_pct": 60.67,
+        "macro_recall_pct": 64.85,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 93.36,
+            "recall": 90.01,
+            "f1": 91.66,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 37.55,
+            "recall": 46.85,
+            "f1": 41.68,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 51.09,
+            "recall": 57.7,
+            "f1": 54.2,
+            "support": 688
+          }
+        }
+      },
+      "mbert": {
+        "model_name": "mbert",
+        "model_id": "bert-base-multilingual-cased",
+        "combo_key": "ct1_ct2_ct3_ct4",
+        "combo_title": "Tổ hợp 7: CT1 + CT2 + CT3 + CT4 (CẢI TIẾN TOÀN DIỆN NHẤT)",
+        "accuracy": 0.8428,
+        "f1_macro": 0.6335,
+        "f1_weighted": 0.8505,
+        "baseline_f1": 0.6229,
+        "delta_f1_pct": 1.06,
+        "is_improved": true,
+        "recall_clean": 0.9023,
+        "recall_offensive": 0.4887,
+        "recall_hate": 0.5916,
+        "context_accuracy_pct": 86.67,
+        "context_correct": 26,
+        "context_total": 30,
+        "status": "✅ GIỮ BẢN TOÀN DIỆN (+1.06%) [best_mbert_ct1_ct2_ct3_ct4.pt]",
+        "saved_checkpoint": "best_mbert_ct1_ct2_ct3_ct4.pt",
+        "training_time_minutes": 6.67,
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.9941,
+            "dev_loss": 0.894,
+            "gap": -0.1001,
+            "dev_f1": 0.6218
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.8514,
+            "dev_loss": 0.8759,
+            "gap": 0.0245,
+            "dev_f1": 0.6621
+          }
+        ],
+        "confusion_matrix": [
+          [
+            5006,
+            268,
+            274
+          ],
+          [
+            146,
+            217,
+            81
+          ],
+          [
+            172,
+            109,
+            407
+          ]
+        ],
+        "macro_precision_pct": 61.32,
+        "macro_recall_pct": 66.09,
+        "per_class_pct": {
+          "CLEAN_0": {
+            "precision": 94.03,
+            "recall": 90.23,
+            "f1": 92.09,
+            "support": 5548
+          },
+          "OFFENSIVE_1": {
+            "precision": 36.53,
+            "recall": 48.87,
+            "f1": 41.81,
+            "support": 444
+          },
+          "HATE_2": {
+            "precision": 53.41,
+            "recall": 59.16,
+            "f1": 56.14,
+            "support": 688
+          }
+        }
+      }
+    }
+  },
+  "b24_cpu_benchmark": {
+    "hardware": {
+      "cpu": "Apple M2",
+      "cores": 8,
+      "ram_gb": 8.0,
+      "os": "macOS-14.5-arm64-arm-64bit",
+      "pytorch": "2.8.0",
+      "torch_num_threads": 4
+    },
+    "protocol": {
+      "warmup_samples": 20,
+      "measured_samples_bs1": 200,
+      "measured_samples_bs32": 192,
+      "max_length": 128
+    },
+    "bs1_ct1_only": {
+      "mean_ms": 0.11,
+      "std_ms": 0.04,
+      "median_ms": 0.1,
+      "p95_ms": 0.18,
+      "min_ms": 0.06,
+      "max_ms": 0.32
+    },
+    "bs1_pyvi_only": {
+      "mean_ms": 0.14,
+      "std_ms": 0.11,
+      "median_ms": 0.12,
+      "p95_ms": 0.32,
+      "min_ms": 0.04,
+      "max_ms": 0.94
+    },
+    "bs1_phobert_dynamic_pad": {
+      "mean_ms": 34.05,
+      "std_ms": 3.88,
+      "median_ms": 33.66,
+      "p95_ms": 38.68,
+      "min_ms": 28.06,
+      "max_ms": 73.22
+    },
+    "bs1_phobert_fixed128": {
+      "mean_ms": 51.24,
+      "std_ms": 3.24,
+      "median_ms": 50.33,
+      "p95_ms": 57.15,
+      "min_ms": 47.23,
+      "max_ms": 77.66
+    },
+    "bs1_end_to_end_dynamic_pad": {
+      "mean_ms": 34.3,
+      "std_ms": 3.91,
+      "median_ms": 33.88,
+      "p95_ms": 38.89,
+      "min_ms": 28.38,
+      "max_ms": 73.81
+    },
+    "bs1_end_to_end_fixed128": {
+      "mean_ms": 51.49,
+      "std_ms": 3.27,
+      "median_ms": 50.53,
+      "p95_ms": 57.59,
+      "min_ms": 47.45,
+      "max_ms": 77.92
+    },
+    "bs1_throughput_dynamic_cps": 29.15,
+    "bs1_throughput_fixed128_cps": 19.42,
+    "bs32_end_to_end_dynamic_ms_per_sample": 15.11,
+    "bs32_end_to_end_dynamic_cps": 66.19,
+    "bs32_end_to_end_fixed128_ms_per_sample": 31.53,
+    "bs32_end_to_end_fixed128_cps": 31.71
+  }
+}

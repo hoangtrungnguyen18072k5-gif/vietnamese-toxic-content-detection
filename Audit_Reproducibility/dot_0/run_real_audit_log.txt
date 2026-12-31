@@ -1,0 +1,38 @@
+Nop_Code_Web_Demo/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Using device: cpu
+Loaded normalizer dict: 1533 rules
+Test total=6680, in_train=802, dedup=5878
+Normalizing & tokenizing 6,680 ViHSD test texts...
+Loading PhoBERT-v3...
+Some weights of RobertaModel were not initialized from the model checkpoint at vinai/phobert-base-v2 and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Params: total=135,196,419, encoder=134,998,272, CT3_head=198,147 (0.147%)
+Loading PhoBERT-v4...
+Some weights of RobertaModel were not initialized from the model checkpoint at vinai/phobert-base-v2 and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+v3 Full Test Acc=87.07% F1m=68.10% CM=[[5151, 193, 204], [147, 226, 71], [174, 75, 439]]
+v4 Full Test Acc=86.59% F1m=68.26% CM=[[5069, 229, 250], [124, 237, 83], [127, 83, 478]]
+v3 Dedup Test (5878) Acc=86.54% F1m=68.01%
+v4 Dedup Test (5878) Acc=86.10% F1m=68.03%
+Computing Bootstrap 95% CIs (1000 resamples) and McNemar test...
+McNemar v3 vs v4: {'both_correct': 5621, 'a_only_correct': 195, 'b_only_correct': 163, 'both_wrong': 701, 'chi2_cc': 2.684357541899441, 'p_value_exact': 0.10120412765185668}
+McNemar binary (clean vs toxic) v3 vs v4: {'both_correct': 5797, 'a_only_correct': 165, 'b_only_correct': 153, 'both_wrong': 565, 'chi2_cc': 0.3805031446540881, 'p_value_exact': 0.5374006348965995}
+Test comments modified by CT1: 3562/6680 (53.32%)
+Some weights of RobertaModel were not initialized from the model checkpoint at vinai/phobert-base-v2 and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+
+=== CONTEXT SUITE BREAKDOWN ===
+  all_30              : n=30 | v3 exact=17/30 (56.67%) bin=25/30 (83.33%) | v4 exact=24/30 (80.0%) bin=28/30 (93.33%)
+  exact_seen_13       : n=13 | v3 exact=7/13 (53.85%) bin=9/13 (69.23%) | v4 exact=12/13 (92.31%) bin=12/13 (92.31%)
+  not_exact_17        : n=17 | v3 exact=10/17 (58.82%) bin=16/17 (94.12%) | v4 exact=12/17 (70.59%) bin=16/17 (94.12%)
+  unseen_jacc_lt_07   : n=11 | v3 exact=7/11 (63.64%) bin=11/11 (100.0%) | v4 exact=8/11 (72.73%) bin=11/11 (100.0%)
+
+=== v4 ERRORS ON CONTEXT SUITE ===
+  [ 5] exp=CLEAN     v4=OFFENSIVE (81.7%) exact_in_ct4=True J=1.0 | bin_ok=False | con mẹ mình mà sao không thương được
+  [ 7] exp=CLEAN     v4=OFFENSIVE (41.7%) exact_in_ct4=False J=0.889 | bin_ok=False | con mẹ nó khó tính nhưng thương con lắm
+  [18] exp=OFFENSIVE v4=HATE      (88.5%) exact_in_ct4=False J=0.778 | bin_ok=True | thằng chó đẻ này lừa tiền của tao
+  [19] exp=OFFENSIVE v4=HATE      (89.9%) exact_in_ct4=False J=0.583 | bin_ok=True | mày chỉ là một con chó rách hạ đẳng
+  [21] exp=OFFENSIVE v4=HATE      (80.7%) exact_in_ct4=False J=0.462 | bin_ok=True | con đĩ chó này chuyên đi giật chồng người khác
+  [23] exp=OFFENSIVE v4=HATE      (93.4%) exact_in_ct4=False J=0.267 | bin_ok=True | cả lò nhà mày ăn phân mà sống à
+Saved full real inference audit to Audit_Reproducibility/dot_0/real_inference_audit.json (459.2s)
