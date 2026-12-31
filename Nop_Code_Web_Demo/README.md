@@ -5,7 +5,7 @@
 
 - **Giảng viên hướng dẫn:** ThS. Trần Thanh Trâm
 - **Nhóm sinh viên thực hiện:**
-  1. Vũ Lê Anh Đức (`2001230191` – `14DHTH03`) — Nhóm trưởng
+  1. Vũ Lê Anh Đức (`2001230191` – `14DHTH03`)
   2. Hoàng Trung Nguyên (`2001230575` – `14DHTH15`)
   3. Tôn Hoàng Gia Bảo (`2001230049` – `14DHTH12`)
 
